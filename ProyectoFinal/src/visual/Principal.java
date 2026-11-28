@@ -1,6 +1,7 @@
 package visual;
 
 import java.awt.BorderLayout;
+
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -32,6 +33,9 @@ import visual.PanelContratos;
 import visual.PanelComercial;
 import visual.PanelServicio;
 
+import java.awt.Component;
+import javax.swing.UIManager;
+
 public class Principal extends JFrame {
 
 	private static final long serialVersionUID = 1L;
@@ -40,6 +44,7 @@ public class Principal extends JFrame {
 	private Persona sesion;
 	private static HiloMorosidad hiloMorosidad;
 	private JPanel panelCentral;
+	private JPanel panelInicio;
 
 	public static void main(String[] args) {
 		Login.main(args);
@@ -52,10 +57,12 @@ public class Principal extends JFrame {
 	/**
 	 * Create the frame.
 	 */
+
 	public Principal(Persona sesion) {
 		this.sesion = sesion;
 
-		if (hiloMorosidad == null || !hiloMorosidad.isAlive()) { //Esto crea el hilo si todavía no existe o si ya terminó, y luego lo inicia.
+		if (hiloMorosidad == null || !hiloMorosidad.isAlive()) { // Esto crea el hilo si todavía no existe o si ya
+																	// terminó, y luego lo inicia.
 			hiloMorosidad = new HiloMorosidad(24L * 60 * 60 * 1000);
 			hiloMorosidad.start();
 		}
@@ -80,19 +87,22 @@ public class Principal extends JFrame {
 		setLocation(Math.max(p.x, 0), Math.max(p.y, 0));
 
 		JMenuBar menuBar = new JMenuBar();
-		menuBar.setBackground(new Color(105, 105, 105));
 		setJMenuBar(menuBar);
+
+		// Opción para regresar a la pantalla principal
+		JMenuItem menuPrincipal = new JMenuItem("Menú principal");
+		menuPrincipal.addActionListener(e -> mostrarMenuPrincipal());
+		menuBar.add(menuPrincipal);
 
 		JMenu mnNewMenu = new JMenu("Clientes");
 		mnNewMenu.setBackground(new Color(128, 0, 128));
 		mnNewMenu.setFont(new Font("Segoe UI", Font.BOLD | Font.ITALIC, 12));
 		menuBar.add(mnNewMenu);
 
-		
 		JMenuItem mntmNewMenuItem = new JMenuItem("Registrar un Cliente");
 		mntmNewMenuItem.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				
+
 				PanelClientes panel = new PanelClientes();
 
 				panelCentral.removeAll();
@@ -102,25 +112,24 @@ public class Principal extends JFrame {
 				panelCentral.repaint();
 			}
 		});
-		mntmNewMenuItem.setBackground(new Color(46, 139, 87));
 		mnNewMenu.add(mntmNewMenuItem);
-		
 
 		JMenuItem mntmNewMenuItem_1 = new JMenuItem("Consultar un Cliente");
-		mntmNewMenuItem_1.setBackground(new Color(139, 0, 139));
-		mnNewMenu.add(mntmNewMenuItem_1);
 
+		mntmNewMenuItem_1.addActionListener(e -> {
+			mostrarPanelGestionClientes();
+		});
+
+		mnNewMenu.add(mntmNewMenuItem_1);
 		JMenu EmpleadosMenu_1_1 = new JMenu("Empleados");
 		EmpleadosMenu_1_1.setFont(new Font("Dialog", Font.BOLD | Font.ITALIC, 12));
 		EmpleadosMenu_1_1.setBackground(new Color(139, 0, 139));
 		menuBar.add(EmpleadosMenu_1_1);
 
 		JMenuItem mntmRegistrarUnEmpleado = new JMenuItem("Registrar un Empleado");
-		mntmRegistrarUnEmpleado.setBackground(new Color(46, 139, 87));
 		EmpleadosMenu_1_1.add(mntmRegistrarUnEmpleado);
 
 		JMenuItem mntmConsultarEmpleados = new JMenuItem("Consultar empleados");
-		mntmConsultarEmpleados.setBackground(new Color(139, 0, 139));
 		EmpleadosMenu_1_1.add(mntmConsultarEmpleados);
 
 		JMenu trabajadorMenu = new JMenu("Trabajadores");
@@ -129,11 +138,9 @@ public class Principal extends JFrame {
 		menuBar.add(trabajadorMenu);
 
 		JMenuItem mntmRegistrarUnTrabajador = new JMenuItem("Registrar un Trabajador");
-		mntmRegistrarUnTrabajador.setBackground(new Color(46, 139, 87));
 		trabajadorMenu.add(mntmRegistrarUnTrabajador);
 
 		JMenuItem mntmConsultarUnTrabajador = new JMenuItem("Consultar un Trabajador");
-		mntmConsultarUnTrabajador.setBackground(new Color(139, 0, 139));
 		trabajadorMenu.add(mntmConsultarUnTrabajador);
 
 		JMenu comercialMenu_1 = new JMenu("Comerciales");
@@ -145,25 +152,27 @@ public class Principal extends JFrame {
 
 		mntmRegistrarUnComercial.addActionListener(new ActionListener() {
 
-		    public void actionPerformed(ActionEvent e) {
+			public void actionPerformed(ActionEvent e) {
 
-		        PanelComercial panel = new PanelComercial();
+				PanelComercial panel = new PanelComercial();
 
-		        panelCentral.removeAll();
-		        panelCentral.add(panel, BorderLayout.CENTER);
+				panelCentral.removeAll();
+				panelCentral.add(panel, BorderLayout.CENTER);
 
-		        panelCentral.revalidate();
-		        panelCentral.repaint();
-		    }
+				panelCentral.revalidate();
+				panelCentral.repaint();
+			}
 
 		});
-
-		mntmRegistrarUnComercial.setBackground(new Color(46, 139, 87));
 
 		comercialMenu_1.add(mntmRegistrarUnComercial);
 
 		JMenuItem mntmConsultarUnComercial = new JMenuItem("Consultar comerciales");
-		mntmConsultarUnComercial.setBackground(new Color(139, 0, 139));
+
+		mntmConsultarUnComercial.addActionListener(e -> {
+			mostrarPanelGestionComerciales();
+		});
+
 		comercialMenu_1.add(mntmConsultarUnComercial);
 
 		JMenu AdministradoresMenu = new JMenu("Administradores");
@@ -172,11 +181,9 @@ public class Principal extends JFrame {
 		menuBar.add(AdministradoresMenu);
 
 		JMenuItem registerAdmin = new JMenuItem("Registrar un administrador");
-		registerAdmin.setBackground(new Color(46, 139, 87));
 		AdministradoresMenu.add(registerAdmin);
 
 		JMenuItem consultarAdmin = new JMenuItem("Consultar un administrador");
-		consultarAdmin.setBackground(new Color(139, 0, 139));
 		AdministradoresMenu.add(consultarAdmin);
 
 		JMenu planesMenu = new JMenu("Planes");
@@ -187,24 +194,21 @@ public class Principal extends JFrame {
 		JMenuItem mntmRegistrarUnPlan = new JMenuItem("Registrar un plan");
 
 		mntmRegistrarUnPlan.addActionListener(new ActionListener() {
-		    public void actionPerformed(ActionEvent e) {
+			public void actionPerformed(ActionEvent e) {
 
-		        PanelPlan panel = new PanelPlan();
+				PanelPlan panel = new PanelPlan();
 
-		        panelCentral.removeAll();
-		        panelCentral.add(panel, BorderLayout.CENTER);
-		        panelCentral.revalidate();
-		        panelCentral.repaint();
+				panelCentral.removeAll();
+				panelCentral.add(panel, BorderLayout.CENTER);
+				panelCentral.revalidate();
+				panelCentral.repaint();
 
-		    }
+			}
 		});
-
-		mntmRegistrarUnPlan.setBackground(new Color(46, 139, 87));
 
 		planesMenu.add(mntmRegistrarUnPlan);
 
 		JMenuItem mntmConsultarPlanes = new JMenuItem("Consultar planes");
-		mntmConsultarPlanes.setBackground(new Color(139, 0, 139));
 		planesMenu.add(mntmConsultarPlanes);
 
 		JMenu serviciosMenu = new JMenu("Servicios");
@@ -214,19 +218,17 @@ public class Principal extends JFrame {
 
 		JMenuItem mntmRegistrarUnServicio = new JMenuItem("Registrar un servicio");
 		mntmRegistrarUnServicio.addActionListener(new ActionListener() {
-		    public void actionPerformed(ActionEvent e) {
-		        PanelServicio panel = new PanelServicio();
-		        panelCentral.removeAll();
-		        panelCentral.add(panel, BorderLayout.CENTER);
-		        panelCentral.revalidate();
-		        panelCentral.repaint();
-		    }
+			public void actionPerformed(ActionEvent e) {
+				PanelServicio panel = new PanelServicio();
+				panelCentral.removeAll();
+				panelCentral.add(panel, BorderLayout.CENTER);
+				panelCentral.revalidate();
+				panelCentral.repaint();
+			}
 		});
-		mntmRegistrarUnServicio.setBackground(new Color(46, 139, 87));
 		serviciosMenu.add(mntmRegistrarUnServicio);
 
 		JMenuItem mntmConsultarServicios = new JMenuItem("Consultar servicios");
-		mntmConsultarServicios.setBackground(new Color(139, 0, 139));
 		serviciosMenu.add(mntmConsultarServicios);
 
 		JMenu mnNewMenu_1 = new JMenu("Facturas");
@@ -239,9 +241,7 @@ public class Principal extends JFrame {
 
 			mntmNewMenuItem_2.setEnabled(false);
 
-			boolean iniciado = HilosFacturacion.iniciar(
-					new Date(),
-					15,
+			boolean iniciado = HilosFacturacion.iniciar(new Date(), 15,
 
 					error -> SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog( // hace que el aviso final
 																								// se ejecute en el hilo
@@ -252,57 +252,30 @@ public class Principal extends JFrame {
 																								// ventanas y se
 																								// muestren los
 																								// mensajes.
-							this,
-							"Ocurrió un error al generar las facturas:\n"
-									+ error.getMessage(),
-							"Error de facturación",
-							JOptionPane.ERROR_MESSAGE)),
+							this, "Ocurrió un error al generar las facturas:\n" + error.getMessage(),
+							"Error de facturación", JOptionPane.ERROR_MESSAGE)),
 
 					() -> SwingUtilities.invokeLater(() -> {
 						mntmNewMenuItem_2.setEnabled(true);
 
-						JOptionPane.showMessageDialog(
-								this,
-								"El proceso de facturación terminó.",
-								"Facturación",
+						JOptionPane.showMessageDialog(this, "El proceso de facturación terminó.", "Facturación",
 								JOptionPane.INFORMATION_MESSAGE);
 					}));
 
 			if (iniciado) {
-				JOptionPane.showMessageDialog(
-						this,
-						"Se inició el proceso de facturación.",
-						"Facturación",
+				JOptionPane.showMessageDialog(this, "Se inició el proceso de facturación.", "Facturación",
 						JOptionPane.INFORMATION_MESSAGE);
 			} else {
 				mntmNewMenuItem_2.setEnabled(true);
 
-				JOptionPane.showMessageDialog(
-						this,
-						"Ya hay un proceso de facturación en ejecución.",
-						"Facturación",
+				JOptionPane.showMessageDialog(this, "Ya hay un proceso de facturación en ejecución.", "Facturación",
 						JOptionPane.WARNING_MESSAGE);
 			}
 		});
-		mntmNewMenuItem_2.setBackground(new Color(46, 139, 87));
 		mnNewMenu_1.add(mntmNewMenuItem_2);
 
 		JMenuItem mntmNewMenuItem_3 = new JMenuItem("Consultar una Factura");
-		mntmNewMenuItem_3.setBackground(new Color(139, 0, 139));
 		mnNewMenu_1.add(mntmNewMenuItem_3);
-
-		JMenu usuariosMenu = new JMenu("Usuarios");
-		usuariosMenu.setFont(new Font("Segoe UI", Font.BOLD | Font.ITALIC, 12));
-		usuariosMenu.setBackground(new Color(139, 0, 139));
-		menuBar.add(usuariosMenu);
-
-		JMenuItem mntmRegistrarUnUsuario = new JMenuItem("Registrar un usuario");
-		mntmRegistrarUnUsuario.setBackground(new Color(46, 139, 87));
-		usuariosMenu.add(mntmRegistrarUnUsuario);
-
-		JMenuItem mntmConsultarUsuarios = new JMenuItem("Consultar usuarios");
-		mntmConsultarUsuarios.setBackground(new Color(139, 0, 139));
-		usuariosMenu.add(mntmConsultarUsuarios);
 
 		JMenu contratosMenu = new JMenu("Contratos");
 		contratosMenu.setFont(new Font("Segoe UI", Font.BOLD | Font.ITALIC, 12));
@@ -310,21 +283,19 @@ public class Principal extends JFrame {
 		menuBar.add(contratosMenu);
 
 		JMenuItem mntmRegistrarUnContrato = new JMenuItem("Registrar un contrato");
-		mntmRegistrarUnContrato.setBackground(new Color(46, 139, 87));
 		contratosMenu.add(mntmRegistrarUnContrato);
-		
+
 		mntmRegistrarUnContrato.addActionListener(e -> {
-		    PanelContratos panel = new PanelContratos();
+			PanelContratos panel = new PanelContratos();
 
-		    panelCentral.removeAll();
-		    panelCentral.add(panel, BorderLayout.CENTER);
+			panelCentral.removeAll();
+			panelCentral.add(panel, BorderLayout.CENTER);
 
-		    panelCentral.revalidate();
-		    panelCentral.repaint();
+			panelCentral.revalidate();
+			panelCentral.repaint();
 		});
 
 		JMenuItem mntmConsultarContratos = new JMenuItem("Consultar contratos");
-		mntmConsultarContratos.setBackground(new Color(139, 0, 139));
 		contratosMenu.add(mntmConsultarContratos);
 
 		JMenu consultasMenu = new JMenu("Consultas");
@@ -333,11 +304,9 @@ public class Principal extends JFrame {
 		menuBar.add(consultasMenu);
 
 		JMenuItem mntmFacturasPendientes = new JMenuItem("Facturas pendientes");
-		mntmFacturasPendientes.setBackground(new Color(139, 0, 139));
 		consultasMenu.add(mntmFacturasPendientes);
 
 		JMenuItem mntmContratosPorEstado = new JMenuItem("Contratos por estado");
-		mntmContratosPorEstado.setBackground(new Color(139, 0, 139));
 		consultasMenu.add(mntmContratosPorEstado);
 
 		JMenu reportesMenu = new JMenu("Reportes");
@@ -346,12 +315,13 @@ public class Principal extends JFrame {
 		menuBar.add(reportesMenu);
 
 		JMenuItem mntmReportePorPeriodo = new JMenuItem("Reporte por período");
-		mntmReportePorPeriodo.setBackground(new Color(139, 0, 139));
 		reportesMenu.add(mntmReportePorPeriodo);
 
 		JMenuItem mntmReportePorLocal = new JMenuItem("Reporte por local");
-		mntmReportePorLocal.setBackground(new Color(139, 0, 139));
 		reportesMenu.add(mntmReportePorLocal);
+
+		// Aplicar el nuevo diseño visual a toda la barra de menú
+		estilizarMenuBar(menuBar);
 
 		contentPane = new JPanel();
 		contentPane.setBackground(new Color(112, 128, 144));
@@ -363,10 +333,11 @@ public class Principal extends JFrame {
 		panelCentral = new JPanel();
 		panelCentral.setLayout(new BorderLayout(0, 0));
 
-		PanelFondo fondo = new PanelFondo("/img/fondo_main.png");
-		fondo.setLayout(null);
+		// Se conserva la imagen original del menú principal
+		panelInicio = new PanelFondo("/img/fondo_main.png");
+		panelInicio.setLayout(null);
 
-		panelCentral.add(fondo, BorderLayout.CENTER);
+		panelCentral.add(panelInicio, BorderLayout.CENTER);
 		contentPane.add(panelCentral, BorderLayout.CENTER);
 
 		// Barra inferior: datos de la sesion y boton de cerrar sesion
@@ -386,6 +357,93 @@ public class Principal extends JFrame {
 		btnCerrarSesion.setPreferredSize(new Dimension(170, 42));
 		btnCerrarSesion.addActionListener(e -> cerrarSesion());
 		barraInferior.add(btnCerrarSesion, BorderLayout.EAST);
+	}
+
+	private void mostrarMenuPrincipal() {
+
+		panelCentral.removeAll();
+
+		panelCentral.add(panelInicio, BorderLayout.CENTER);
+
+		panelCentral.revalidate();
+		panelCentral.repaint();
+	}
+
+	private void estilizarMenuBar(JMenuBar menuBar) {
+
+		Color AZUL_OSCURO = new Color(13, 71, 161);
+		Color AZUL_CLARO = new Color(227, 242, 253);
+		Color BLANCO = Color.WHITE;
+		Color BORDE = new Color(210, 222, 235);
+
+		menuBar.setOpaque(true);
+		menuBar.setBackground(BLANCO);
+		menuBar.setBorder(new MatteBorder(0, 0, 1, 0, BORDE));
+		menuBar.setPreferredSize(new Dimension(menuBar.getPreferredSize().width, 48));
+
+		UIManager.put("Menu.selectionBackground", AZUL_CLARO);
+		UIManager.put("Menu.selectionForeground", AZUL_OSCURO);
+		UIManager.put("MenuItem.selectionBackground", AZUL_CLARO);
+		UIManager.put("MenuItem.selectionForeground", AZUL_OSCURO);
+
+		for (Component componente : menuBar.getComponents()) {
+
+			if (componente instanceof JMenu) {
+
+				estilizarMenu((JMenu) componente, AZUL_OSCURO, AZUL_CLARO, BLANCO, BORDE);
+
+			} else if (componente instanceof JMenuItem) {
+
+				JMenuItem item = (JMenuItem) componente;
+
+				item.setOpaque(true);
+				item.setBackground(BLANCO);
+				item.setForeground(AZUL_OSCURO);
+				item.setFont(new Font("Segoe UI", Font.BOLD, 13));
+				item.setBorder(new EmptyBorder(0, 12, 0, 12));
+			}
+		}
+	}
+
+	private void mostrarPanelGestionComerciales() {
+
+		panelCentral.removeAll();
+
+		panelCentral.add(new PanelGestionComerciales(), BorderLayout.CENTER);
+
+		panelCentral.revalidate();
+		panelCentral.repaint();
+	}
+
+	private void estilizarMenu(JMenu menu, Color azulOscuro, Color azulClaro, Color blanco, Color borde) {
+
+		menu.setOpaque(true);
+		menu.setBackground(blanco);
+		menu.setForeground(azulOscuro);
+		menu.setFont(new Font("Segoe UI", Font.BOLD, 13));
+		menu.setBorder(new EmptyBorder(0, 12, 0, 12));
+
+		javax.swing.JPopupMenu popup = menu.getPopupMenu();
+		popup.setBackground(blanco);
+		popup.setBorder(new MatteBorder(1, 1, 1, 1, borde));
+
+		for (Component componente : menu.getMenuComponents()) {
+
+			if (componente instanceof JMenu) {
+
+				estilizarMenu((JMenu) componente, azulOscuro, azulClaro, blanco, borde);
+
+			} else if (componente instanceof JMenuItem) {
+
+				JMenuItem item = (JMenuItem) componente;
+
+				item.setOpaque(true);
+				item.setBackground(blanco);
+				item.setForeground(new Color(45, 55, 72));
+				item.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+				item.setBorder(new EmptyBorder(9, 16, 9, 16));
+			}
+		}
 	}
 
 	private String nombreRol() {
@@ -408,14 +466,10 @@ public class Principal extends JFrame {
 				alGuardar.run();
 
 			} else {
-				int opcion = JOptionPane.showConfirmDialog(
-						this,
-						"No se pudieron guardar los datos:\n"
-								+ hilo.getError().getMessage()
+				int opcion = JOptionPane.showConfirmDialog(this,
+						"No se pudieron guardar los datos:\n" + hilo.getError().getMessage()
 								+ "\n\n¿Continuar de todos modos?",
-						"Error al guardar",
-						JOptionPane.YES_NO_OPTION,
-						JOptionPane.ERROR_MESSAGE);
+						"Error al guardar", JOptionPane.YES_NO_OPTION, JOptionPane.ERROR_MESSAGE);
 
 				if (opcion == JOptionPane.YES_OPTION) {
 					alGuardar.run();
@@ -424,12 +478,22 @@ public class Principal extends JFrame {
 		});
 
 		if (!iniciado) {
-			JOptionPane.showMessageDialog(
-					this,
-					"Ya hay un proceso de guardado en ejecución.",
-					"Guardado",
+			JOptionPane.showMessageDialog(this, "Ya hay un proceso de guardado en ejecución.", "Guardado",
 					JOptionPane.WARNING_MESSAGE);
 		}
+	}
+
+	private void mostrarPanelGestionClientes() {
+
+		PanelGestionClientes panel = new PanelGestionClientes();
+
+		panelCentral.removeAll();
+
+		panelCentral.add(panel, BorderLayout.CENTER);
+
+		panelCentral.revalidate();
+
+		panelCentral.repaint();
 	}
 
 	// Boton de cerrar de la ventana: guarda y cierra el programa
@@ -447,6 +511,5 @@ public class Principal extends JFrame {
 			new Login().setVisible(true);
 		});
 	}
-	
-	
+
 }

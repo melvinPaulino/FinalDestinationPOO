@@ -212,49 +212,47 @@ public class Altice implements Serializable {
 	// Registra una persona solo si sus credenciales estan configuradas y son
 	// unicas.
 
-public boolean registrarPersona(Persona nueva) {
+	public boolean registrarPersona(Persona nueva) {
 
-    return conEscritura(() -> {
+		return conEscritura(() -> {
 
-        if (nueva == null) {
-            System.out.println("RECHAZADO: Persona nula.");
-            return false;
-        }
+			if (nueva == null) {
+				System.out.println("RECHAZADO: Persona nula.");
+				return false;
+			}
 
-        if (nueva.getUsuario() == null || nueva.getUsuario().trim().isEmpty()) {
-            System.out.println("RECHAZADO: Usuario vacío.");
-            return false;
-        }
+			if (nueva.getUsuario() == null || nueva.getUsuario().trim().isEmpty()) {
+				System.out.println("RECHAZADO: Usuario vacío.");
+				return false;
+			}
 
-        if (nueva.getCedula() == null || nueva.getCedula().trim().isEmpty()) {
-            System.out.println("RECHAZADO: Cédula vacía.");
-            return false;
-        }
+			if (nueva.getCedula() == null || nueva.getCedula().trim().isEmpty()) {
+				System.out.println("RECHAZADO: Cédula vacía.");
+				return false;
+			}
 
-        for (Persona p : lasPersonas) {
+			for (Persona p : lasPersonas) {
 
-            if (p.getUsuario() != null &&
-                    p.getUsuario().equalsIgnoreCase(nueva.getUsuario())) {
+				if (p.getUsuario() != null && p.getUsuario().equalsIgnoreCase(nueva.getUsuario())) {
 
-                System.out.println("RECHAZADO: Usuario repetido: " + nueva.getUsuario());
-                return false;
-            }
+					System.out.println("RECHAZADO: Usuario repetido: " + nueva.getUsuario());
+					return false;
+				}
 
-            if (p.getCedula() != null &&
-                    soloDigitos(p.getCedula()).equals(soloDigitos(nueva.getCedula()))) {
+				if (p.getCedula() != null && soloDigitos(p.getCedula()).equals(soloDigitos(nueva.getCedula()))) {
 
-                System.out.println("RECHAZADO: Cédula repetida: " + nueva.getCedula());
-                return false;
-            }
-        }
+					System.out.println("RECHAZADO: Cédula repetida: " + nueva.getCedula());
+					return false;
+				}
+			}
 
-        lasPersonas.add(nueva);
+			lasPersonas.add(nueva);
 
-        System.out.println("PERSONA REGISTRADA CORRECTAMENTE.");
+			System.out.println("PERSONA REGISTRADA CORRECTAMENTE.");
 
-        return true;
-    });
-}
+			return true;
+		});
+	}
 
 	private static String soloDigitos(String valor) {
 		return valor.replaceAll("[^0-9]", "");
@@ -422,6 +420,34 @@ public boolean registrarPersona(Persona nueva) {
 			empleado.setCorreo(correo);
 			empleado.setDireccion(direccion);
 			empleado.setSalarioBase(salarioBase);
+
+			return true;
+		});
+	} 
+	
+	// MODIFICAR COMERCIAL UN TIPO DE EMPLEADO.
+	public boolean modificarComercial(String identificador, String nombre, String apellido, String telefono,
+			String correo, String direccion, float salarioBase, float metaMensual, float porcientoComision) {
+
+		return conEscritura(() -> {
+
+			Empleado empleado = buscarEmpleado(identificador);
+
+			if (!(empleado instanceof Comercial)) {
+				return false;
+			}
+
+			boolean modificado = modificarEmpleado(identificador, nombre, apellido, telefono, correo, direccion,
+					salarioBase);
+
+			if (!modificado) {
+				return false;
+			}
+
+			Comercial comercial = (Comercial) empleado;
+
+			comercial.setMetaMensual(metaMensual);
+			comercial.setPorcientoComision(porcientoComision);
 
 			return true;
 		});
@@ -609,7 +635,7 @@ public boolean registrarPersona(Persona nueva) {
 		});
 	}
 
-	private boolean modificarCliente(String identificador, String nombre, String apellido, String telefono,
+	public boolean modificarCliente(String identificador, String nombre, String apellido, String telefono,
 			String correo, String direccion) {
 		return conEscritura(() -> {
 			Cliente cliente = buscarCliente(identificador);
