@@ -8,6 +8,8 @@ import java.awt.Font;
 import java.awt.Point;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.awt.event.ContainerAdapter;
+import java.awt.event.ContainerEvent;
 import java.util.Date;
 
 import javax.swing.JFrame;
@@ -52,6 +54,7 @@ public class Principal extends JFrame {
 	private static HiloMorosidad hiloMorosidad;
 	private JPanel panelCentral;
 	private JPanel panelInicio;
+	private PanelDashboard panelDashboard;
 
 	public static void main(String[] args) {
 		Login.main(args);
@@ -88,7 +91,9 @@ public class Principal extends JFrame {
 			}
 		});
 
-		setSize(1920, 1080);
+		setMinimumSize(new Dimension(1024, 700));
+		setSize(1440, 900);
+		setExtendedState(JFrame.MAXIMIZED_BOTH);
 		setLocationRelativeTo(null);
 		Point p = getLocation();
 		setLocation(Math.max(p.x, 0), Math.max(p.y, 0));
@@ -100,6 +105,10 @@ public class Principal extends JFrame {
 		JMenuItem menuPrincipal = new JMenuItem("Menú principal");
 		menuPrincipal.addActionListener(e -> mostrarMenuPrincipal());
 		menuBar.add(menuPrincipal);
+
+		JMenuItem menuDashboard = new JMenuItem("Dashboard");
+		menuDashboard.addActionListener(e -> mostrarDashboard());
+		menuBar.add(menuDashboard);
 
 		JMenu mnNewMenu = new JMenu("Clientes");
 		mnNewMenu.setBackground(new Color(128, 0, 128));
@@ -134,9 +143,11 @@ public class Principal extends JFrame {
 		menuBar.add(EmpleadosMenu_1_1);
 
 		JMenuItem mntmRegistrarUnEmpleado = new JMenuItem("Registrar un Empleado");
+		mntmRegistrarUnEmpleado.addActionListener(e -> mostrarPanelPersonal());
 		EmpleadosMenu_1_1.add(mntmRegistrarUnEmpleado);
 
 		JMenuItem mntmConsultarEmpleados = new JMenuItem("Consultar empleados");
+		mntmConsultarEmpleados.addActionListener(e -> mostrarPanelPersonal());
 		EmpleadosMenu_1_1.add(mntmConsultarEmpleados);
 
 		JMenu trabajadorMenu = new JMenu("Trabajadores");
@@ -145,9 +156,11 @@ public class Principal extends JFrame {
 		menuBar.add(trabajadorMenu);
 
 		JMenuItem mntmRegistrarUnTrabajador = new JMenuItem("Registrar un Trabajador");
+		mntmRegistrarUnTrabajador.addActionListener(e -> mostrarPanelPersonal());
 		trabajadorMenu.add(mntmRegistrarUnTrabajador);
 
 		JMenuItem mntmConsultarUnTrabajador = new JMenuItem("Consultar un Trabajador");
+		mntmConsultarUnTrabajador.addActionListener(e -> mostrarPanelPersonal());
 		trabajadorMenu.add(mntmConsultarUnTrabajador);
 
 		JMenu comercialMenu_1 = new JMenu("Comerciales");
@@ -188,9 +201,11 @@ public class Principal extends JFrame {
 		menuBar.add(AdministradoresMenu);
 
 		JMenuItem registerAdmin = new JMenuItem("Registrar un administrador");
+		registerAdmin.addActionListener(e -> mostrarPanelPersonal());
 		AdministradoresMenu.add(registerAdmin);
 
 		JMenuItem consultarAdmin = new JMenuItem("Consultar un administrador");
+		consultarAdmin.addActionListener(e -> mostrarPanelPersonal());
 		AdministradoresMenu.add(consultarAdmin);
 
 		JMenu planesMenu = new JMenu("Planes");
@@ -315,6 +330,7 @@ public class Principal extends JFrame {
 		mnNewMenu_1.add(mntmNewMenuItem_2);
 
 		JMenuItem mntmNewMenuItem_3 = new JMenuItem("Consultar una Factura");
+		mntmNewMenuItem_3.addActionListener(e -> mostrarPanelFacturas("Todas", false));
 		mnNewMenu_1.add(mntmNewMenuItem_3);
 
 		JMenu contratosMenu = new JMenu("Contratos");
@@ -357,9 +373,11 @@ public class Principal extends JFrame {
 		menuBar.add(consultasMenu);
 
 		JMenuItem mntmFacturasPendientes = new JMenuItem("Facturas pendientes");
+		mntmFacturasPendientes.addActionListener(e -> mostrarPanelFacturas("Pendientes", false));
 		consultasMenu.add(mntmFacturasPendientes);
 
 		JMenuItem mntmContratosPorEstado = new JMenuItem("Contratos por estado");
+		mntmContratosPorEstado.addActionListener(e -> mostrarPanel(new PanelGestionContrato()));
 		consultasMenu.add(mntmContratosPorEstado);
 
 		JMenu reportesMenu = new JMenu("Reportes");
@@ -368,10 +386,18 @@ public class Principal extends JFrame {
 		menuBar.add(reportesMenu);
 
 		JMenuItem mntmReportePorPeriodo = new JMenuItem("Reporte por período");
+		mntmReportePorPeriodo.addActionListener(e -> mostrarPanelFacturas("Todas", true));
 		reportesMenu.add(mntmReportePorPeriodo);
 
 		JMenuItem mntmReportePorLocal = new JMenuItem("Reporte por local");
+		mntmReportePorLocal.addActionListener(e -> JOptionPane.showMessageDialog(this,
+				"El modelo actual no registra sucursales o locales. Para generar este reporte habría que ampliar el modelo de datos y su persistencia.",
+				"Reporte por local", JOptionPane.INFORMATION_MESSAGE));
 		reportesMenu.add(mntmReportePorLocal);
+
+		JMenuItem menuRespaldo = new JMenuItem("Respaldo por red");
+		menuRespaldo.addActionListener(e -> mostrarPanel(new PanelRespaldo()));
+		menuBar.add(menuRespaldo);
 
 		// Aplicar el nuevo diseño visual a toda la barra de menú
 		estilizarMenuBar(menuBar);
@@ -385,6 +411,17 @@ public class Principal extends JFrame {
 		// Panel central donde se mostrarán las diferentes pantallas
 		panelCentral = new JPanel();
 		panelCentral.setLayout(new BorderLayout(0, 0));
+		panelCentral.addContainerListener(new ContainerAdapter() {
+			@Override
+			public void componentRemoved(ContainerEvent e) {
+				if (e.getChild() instanceof PanelDashboard) {
+					((PanelDashboard) e.getChild()).detener();
+					if (panelDashboard == e.getChild()) {
+						panelDashboard = null;
+					}
+				}
+			}
+		});
 
 		// Se conserva la imagen original del menú principal
 		panelInicio = new PanelFondo("/img/fondo_main.png");
@@ -420,6 +457,31 @@ public class Principal extends JFrame {
 
 		panelCentral.revalidate();
 		panelCentral.repaint();
+	}
+
+	private void mostrarDashboard() {
+		panelDashboard = new PanelDashboard();
+		mostrarPanel(panelDashboard);
+	}
+
+	private void mostrarPanel(java.awt.Component panel) {
+		panelCentral.removeAll();
+		panelCentral.setLayout(new BorderLayout());
+		panelCentral.add(panel, BorderLayout.CENTER);
+		panelCentral.revalidate();
+		panelCentral.repaint();
+	}
+
+	private void mostrarPanelPersonal() {
+		PanelPersonal panel = new PanelPersonal(sesion);
+		panel.setSoloLectura(!esAdministrador());
+		mostrarPanel(panel);
+	}
+
+	private void mostrarPanelFacturas(String estado, boolean aplicarPeriodo) {
+		PanelFacturas panel = new PanelFacturas(estado, aplicarPeriodo);
+		panel.setSoloLectura(!esAdministrador());
+		mostrarPanel(panel);
 	}
 
 	private void estilizarMenuBar(JMenuBar menuBar) {
@@ -507,6 +569,10 @@ public class Principal extends JFrame {
 		return esAdmin ? "Administrador" : "Comercial";
 	}
 
+	private boolean esAdministrador() {
+		return sesion instanceof Empleado && ((Empleado) sesion).isEsAdmin();
+	}
+
 	// Intenta guardar los datos usando HilosGuardar, para que la interfaz no se
 	// quede bloqueada mientras se escribe el archivo. Cuando termina el guardado,
 	// decide si debe continuar con la acción que le pasaste, como cerrar el
@@ -552,17 +618,28 @@ public class Principal extends JFrame {
 	// Boton de cerrar de la ventana: guarda y cierra el programa
 	private void salir() {
 		guardarDatos(() -> {
+			detenerDashboard();
+			if (hiloMorosidad != null) {
+				hiloMorosidad.detenerHilo();
+			}
 			dispose();
 			System.exit(0);
-			hiloMorosidad.detenerHilo(); // Detiene el hilo de morosidad antes de salir del programa
 		});
 	}
 
 	private void cerrarSesion() {
 		guardarDatos(() -> {
+			detenerDashboard();
 			dispose();
 			new Login().setVisible(true);
 		});
+	}
+
+	private void detenerDashboard() {
+		if (panelDashboard != null) {
+			panelDashboard.detener();
+			panelDashboard = null;
+		}
 	}
 
 }

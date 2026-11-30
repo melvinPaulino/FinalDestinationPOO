@@ -1,0 +1,87 @@
+package red;
+
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+
+/** Cliente TCP que envía una copia de datos/altice.dat a ServidorRespaldo. */
+public final class ClienteRespaldo {
+
+	static final String PROTOCOLO = "ALTICE_BACKUP_V1";
+	static final long TAMANO_MAXIMO = 25L * 1024L * 1024L;
+
+	private ClienteRespaldo() {
+	}
+
+	public static String enviar(Path archivo, String host, int puerto) throws IOException {
+		if (archivo == null || !Files.isRegularFile(archivo)) {
+			throw new IOException("No se encontró el archivo de datos: " + archivo);
+		}
+		if (host == null || host.trim().isEmpty()) {
+			throw new IOException("Indica el nombre o la dirección del servidor.");
+		}
+		if (puerto < 1 || puerto > 65535) {
+			throw new IOException("El puerto debe estar entre 1 y 65535.");
+		}
+
+		long tamano = Files.size(archivo);
+		if (tamano < 1 || tamano > TAMANO_MAXIMO) {
+			throw new IOException("El archivo debe pesar entre 1 byte y 25 MB.");
+		}
+		String hash = sha256(archivo);
+
+		try (Socket socket = new Socket()) {
+			socket.connect(new InetSocketAddress(host.trim(), puerto), 5000);
+			socket.setSoTimeout(30000);
+			DataOutputStream salida = new DataOutputStream(socket.getOutputStream());
+			salida.writeUTF(PROTOCOLO);
+			salida.writeUTF("altice.dat");
+			salida.writeLong(tamano);
+			salida.writeUTF(hash);
+			try (InputStream entradaArchivo = Files.newInputStream(archivo)) {
+				byte[] bloque = new byte[8192];
+				int leidos;
+				while ((leidos = entradaArchivo.read(bloque)) != -1) {
+					salida.write(bloque, 0, leidos);
+				}
+			}
+			salida.flush();
+			socket.shutdownOutput();
+
+			DataInputStream respuesta = new DataInputStream(socket.getInputStream());
+			String mensaje = respuesta.readUTF();
+			if (!mensaje.startsWith("OK|")) {
+				throw new IOException(mensaje.startsWith("ERROR|") ? mensaje.substring(6)
+						: "El servidor devolvió una respuesta no válida.");
+			}
+			return mensaje.substring(3);
+		}
+	}
+
+	private static String sha256(Path archivo) throws IOException {
+		try {
+			MessageDigest digest = MessageDigest.getInstance("SHA-256");
+			try (InputStream entrada = Files.newInputStream(archivo)) {
+				byte[] bloque = new byte[8192];
+				int leidos;
+				while ((leidos = entrada.read(bloque)) != -1) {
+					digest.update(bloque, 0, leidos);
+				}
+			}
+			StringBuilder resultado = new StringBuilder();
+			for (byte valor : digest.digest()) {
+				resultado.append(String.format("%02x", valor & 0xff));
+			}
+			return resultado.toString();
+		} catch (NoSuchAlgorithmException e) {
+			throw new IllegalStateException("SHA-256 no está disponible.", e);
+		}
+	}
+}

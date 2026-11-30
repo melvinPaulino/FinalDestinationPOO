@@ -8,6 +8,7 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
+import java.io.File;
 import java.io.IOException;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -25,6 +26,7 @@ import javax.swing.text.AttributeSet;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.PlainDocument;
 import logico.Altice;
+import logico.Administrativo;
 import logico.Comercial;
 import logico.Empleado;
 import logico.Persona;
@@ -53,6 +55,12 @@ public class Login extends JFrame {
 	private JPasswordField txtClave;
 	private JCheckBox chkMostrar;
 	private BotonRedondeado btnIniciar;
+	private JTextField txtNuevoUsuario;
+	private JPasswordField txtNuevaClave;
+	private JPasswordField txtConfirmarClave;
+	private JTextArea txtMensajeInicial;
+	private BotonRedondeado btnCrearAdmin;
+	private Administrativo adminPendiente;
 	private char echoOriginal;
 	private Rol rolSeleccionado = Rol.ADMIN;
 
@@ -74,9 +82,10 @@ public class Login extends JFrame {
 				} catch (IOException | ClassNotFoundException e) {
 					JOptionPane.showMessageDialog(null,
 							"No se pudo leer el archivo de datos.\n"
-									+ "Se guardo una copia en datos/altice.dat.bak y el sistema iniciara sin datos.\n\n"
+									+ "Se guardó una copia en datos/altice.dat.bak. El sistema no iniciará para proteger los datos existentes.\n\n"
 									+ "Detalle: " + e.getMessage(),
 							"Altice", JOptionPane.WARNING_MESSAGE);
+					return;
 				}
 				try {
 					Login frame = new Login();
@@ -102,7 +111,18 @@ public class Login extends JFrame {
 		contentPane.setLayout(null);
 		setContentPane(contentPane);
 
-		// ---- Las dos divisiones: Admin y Comercial ----
+		if (Altice.getInstancia().existeAdministrador()) {
+			construirInicioNormal();
+		} else {
+			construirPrimerInicio();
+		}
+
+		pack();
+		setLocationRelativeTo(null);
+	}
+
+	private void construirInicioNormal() {
+		// Este modo se muestra después de que existe al menos un administrador guardado.
 		btnAdmin = new PestanaBoton("Admin");
 		btnAdmin.setBounds(157, 250, 213, 44);
 		btnAdmin.addActionListener(e -> cambiarRol(Rol.ADMIN));
@@ -166,8 +186,129 @@ public class Login extends JFrame {
 		getRootPane().setDefaultButton(btnIniciar);
 
 		actualizarModo();
-		pack();
-		setLocationRelativeTo(null);
+	}
+
+	private void construirPrimerInicio() {
+		JLabel insignia = new JLabel("CONFIGURACIÓN INICIAL");
+		insignia.setFont(new Font("Segoe UI", Font.BOLD, 12));
+		insignia.setForeground(AZUL);
+		insignia.setBounds(157, 238, 426, 20);
+		contentPane.add(insignia);
+
+		JLabel titulo = new JLabel("Crea la cuenta de administrador");
+		titulo.setFont(new Font("Segoe UI", Font.BOLD, 21));
+		titulo.setForeground(TEXTO);
+		titulo.setBounds(157, 262, 426, 30);
+		contentPane.add(titulo);
+
+		JTextArea descripcion = crearTextoAjustado(new Font("Segoe UI", Font.PLAIN, 12));
+		descripcion.setText("Esta será la cuenta administradora inicial. Desde ella se gestionarán los accesos del sistema.");
+		descripcion.setBounds(157, 296, 426, 34);
+		contentPane.add(descripcion);
+
+		agregarEtiquetaInicial("Usuario", 340);
+		txtNuevoUsuario = new JTextField();
+		txtNuevoUsuario.setDocument(new LimitadorDocumento(MAXIMO));
+		estilizarCampo(txtNuevoUsuario);
+		txtNuevoUsuario.setBounds(157, 356, 426, 38);
+		contentPane.add(txtNuevoUsuario);
+
+		agregarEtiquetaInicial("Contraseña", 400);
+		txtNuevaClave = new JPasswordField();
+		txtNuevaClave.setDocument(new LimitadorDocumento(MAXIMO));
+		estilizarCampo(txtNuevaClave);
+		txtNuevaClave.setBounds(157, 416, 426, 38);
+		contentPane.add(txtNuevaClave);
+
+		agregarEtiquetaInicial("Confirmar contraseña", 460);
+		txtConfirmarClave = new JPasswordField();
+		txtConfirmarClave.setDocument(new LimitadorDocumento(MAXIMO));
+		estilizarCampo(txtConfirmarClave);
+		txtConfirmarClave.setBounds(157, 476, 426, 38);
+		contentPane.add(txtConfirmarClave);
+
+		JCheckBox chkMostrarNueva = new JCheckBox("Mostrar contraseñas");
+		chkMostrarNueva.setOpaque(false);
+		chkMostrarNueva.setFocusPainted(false);
+		chkMostrarNueva.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+		chkMostrarNueva.setForeground(GRIS);
+		chkMostrarNueva.setBounds(153, 520, 200, 22);
+		char echo = txtNuevaClave.getEchoChar();
+		chkMostrarNueva.addActionListener(e -> {
+			char caracter = chkMostrarNueva.isSelected() ? (char) 0 : echo;
+			txtNuevaClave.setEchoChar(caracter);
+			txtConfirmarClave.setEchoChar(caracter);
+		});
+		contentPane.add(chkMostrarNueva);
+
+		txtMensajeInicial = crearTextoAjustado(new Font("Segoe UI", Font.BOLD, 12));
+		txtMensajeInicial.setForeground(ROJO);
+		txtMensajeInicial.setBounds(157, 548, 426, 46);
+		contentPane.add(txtMensajeInicial);
+
+		btnCrearAdmin = new BotonRedondeado("Crear cuenta e iniciar sesión", AZUL, Color.WHITE);
+		btnCrearAdmin.setBounds(157, 606, 426, 48);
+		btnCrearAdmin.addActionListener(e -> crearAdministradorInicial());
+		contentPane.add(btnCrearAdmin);
+		getRootPane().setDefaultButton(btnCrearAdmin);
+	}
+
+	private void agregarEtiquetaInicial(String texto, int y) {
+		JLabel etiqueta = new JLabel(texto);
+		etiqueta.setFont(new Font("Segoe UI", Font.BOLD, 13));
+		etiqueta.setForeground(TEXTO);
+		etiqueta.setBounds(157, y, 426, 16);
+		contentPane.add(etiqueta);
+	}
+
+	private void crearAdministradorInicial() {
+		String usuario = txtNuevoUsuario.getText().trim();
+		String clave = new String(txtNuevaClave.getPassword());
+		String confirmacion = new String(txtConfirmarClave.getPassword());
+
+		if (adminPendiente == null) {
+			if (usuario.length() < MINIMO || usuario.length() > MAXIMO || usuario.matches("[0-9]+")) {
+				mostrarErrorInicial("El usuario debe tener entre 5 y 30 caracteres y no puede ser solo números.");
+				txtNuevoUsuario.requestFocusInWindow();
+				return;
+			}
+			if (clave.length() < MINIMO || clave.length() > MAXIMO) {
+				mostrarErrorInicial("La contraseña debe tener entre 5 y 30 caracteres.");
+				txtNuevaClave.requestFocusInWindow();
+				return;
+			}
+			if (!clave.equals(confirmacion)) {
+				mostrarErrorInicial("Las contraseñas no coinciden.");
+				txtConfirmarClave.requestFocusInWindow();
+				return;
+			}
+			File carpetaDatos = new File("datos");
+			File carpetaComprobacion = carpetaDatos.exists() ? carpetaDatos : carpetaDatos.getAbsoluteFile().getParentFile();
+			if (carpetaComprobacion == null || !carpetaComprobacion.isDirectory() || !carpetaComprobacion.canWrite()) {
+				mostrarErrorInicial("No se puede guardar el archivo de datos en: " + carpetaDatos.getAbsolutePath());
+				return;
+			}
+
+			adminPendiente = Altice.getInstancia().registrarAdministradorInicial(usuario, clave);
+			if (adminPendiente == null) {
+				mostrarErrorInicial("No se pudo crear la cuenta. Puede que ya exista un administrador o ese usuario esté ocupado.");
+				return;
+			}
+		}
+
+		try {
+			Altice.getInstancia().guardarDatos();
+			dispose();
+			new Principal(adminPendiente).setVisible(true);
+		} catch (IOException e) {
+			btnCrearAdmin.setText("Reintentar guardado e iniciar sesión");
+			mostrarErrorInicial("La cuenta quedó pendiente de guardado. Corrige el acceso a datos y vuelve a intentarlo. "
+					+ e.getMessage());
+		}
+	}
+
+	private void mostrarErrorInicial(String mensaje) {
+		txtMensajeInicial.setText(mensaje);
 	}
 
 	private void cambiarRol(Rol rol) {
@@ -178,24 +319,12 @@ public class Login extends JFrame {
 	// Ajusta los textos segun la pestana elegida y segun si ya existe un administrador
 	private void actualizarModo() {
 		boolean esAdmin = rolSeleccionado == Rol.ADMIN;
-		boolean primerInicio = !Altice.getInstancia().existeAdministrador();
-
 		btnAdmin.setSeleccionada(esAdmin);
 		btnComercial.setSeleccionada(!esAdmin);
-
-		if (esAdmin && primerInicio) {
-			txtInfo.setForeground(AZUL);
-			txtInfo.setText("Primer inicio de sesión: los datos que ingreses crearán la cuenta de administrador.");
-			lblUsuario.setText("Usuario");
-		} else if (!esAdmin && primerInicio) {
-			txtInfo.setForeground(GRIS);
-			txtInfo.setText("Todavía no hay cuentas creadas. El primer inicio de sesión se hace en la pestaña Admin.");
-			lblUsuario.setText("Usuario o cédula");
-		} else {
-			txtInfo.setForeground(GRIS);
-			txtInfo.setText("Ingresa con tu usuario o tu cédula y tu contraseña.");
-			lblUsuario.setText("Usuario o cédula");
-		}
+		txtInfo.setForeground(GRIS);
+		txtInfo.setText(esAdmin ? "Acceso de administradores. Ingresa con tu usuario o con tu cédula."
+				: "Acceso del personal comercial. Ingresa con tu usuario o con tu cédula.");
+		lblUsuario.setText("Usuario o cédula");
 		txtMensaje.setText("");
 	}
 
@@ -212,30 +341,11 @@ public class Login extends JFrame {
 			return;
 		}
 
-		Altice altice = Altice.getInstancia();
-		Persona sesion;
-
-		if (rolSeleccionado == Rol.ADMIN && !altice.existeAdministrador()) {
-			// Primer inicio de sesion: estos datos se registran como la cuenta del primer administrador
-			sesion = altice.registrarAdministradorInicial(credencial, clave);
-			if (sesion == null) {
-				mostrarError("No se pudo crear la cuenta de administrador.");
-				return;
-			}
-			try {
-				altice.guardarDatos();
-			} catch (IOException e) {
-				JOptionPane.showMessageDialog(this,
-						"La cuenta se creó, pero no se pudo guardar en el archivo:\n" + e.getMessage(), "Altice",
-						JOptionPane.ERROR_MESSAGE);
-			}
-		} else {
-			sesion = autenticarSegunPestana(credencial, clave);
-			if (sesion == null) {
-				mostrarError("Usuario, cédula o contraseña incorrectos.");
-				txtClave.setText("");
-				return;
-			}
+		Persona sesion = autenticarSegunPestana(credencial, clave);
+		if (sesion == null) {
+			mostrarError("Usuario, cédula o contraseña incorrectos.");
+			txtClave.setText("");
+			return;
 		}
 
 		dispose();
