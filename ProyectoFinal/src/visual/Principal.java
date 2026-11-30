@@ -33,6 +33,13 @@ import visual.PanelContratos;
 import visual.PanelComercial;
 import visual.PanelServicio;
 
+import visual.PanelGestionClientes;
+import visual.PanelGestionComerciales;
+import visual.PanelGestionPlan;
+import visual.PanelGestionServicio;
+import visual.PanelGestionContrato;
+import java.awt.BorderLayout;
+
 import java.awt.Component;
 import javax.swing.UIManager;
 
@@ -209,6 +216,23 @@ public class Principal extends JFrame {
 		planesMenu.add(mntmRegistrarUnPlan);
 
 		JMenuItem mntmConsultarPlanes = new JMenuItem("Consultar planes");
+
+		mntmConsultarPlanes.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
+
+				PanelGestionPlan panel = new PanelGestionPlan();
+
+				panelCentral.removeAll();
+				panelCentral.setLayout(new BorderLayout());
+				panelCentral.add(panel, BorderLayout.CENTER);
+
+				panelCentral.revalidate();
+				panelCentral.repaint();
+			}
+
+		});
+
 		planesMenu.add(mntmConsultarPlanes);
 
 		JMenu serviciosMenu = new JMenu("Servicios");
@@ -229,8 +253,24 @@ public class Principal extends JFrame {
 		serviciosMenu.add(mntmRegistrarUnServicio);
 
 		JMenuItem mntmConsultarServicios = new JMenuItem("Consultar servicios");
-		serviciosMenu.add(mntmConsultarServicios);
 
+		mntmConsultarServicios.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
+
+				PanelGestionServicio panel = new PanelGestionServicio();
+
+				panelCentral.removeAll();
+				panelCentral.setLayout(new BorderLayout());
+				panelCentral.add(panel, BorderLayout.CENTER);
+
+				panelCentral.revalidate();
+				panelCentral.repaint();
+			}
+
+		});
+
+		serviciosMenu.add(mntmConsultarServicios);
 		JMenu mnNewMenu_1 = new JMenu("Facturas");
 		mnNewMenu_1.setFont(new Font("Segoe UI", Font.BOLD | Font.ITALIC, 12));
 		mnNewMenu_1.setBackground(new Color(139, 0, 139));
@@ -296,6 +336,19 @@ public class Principal extends JFrame {
 		});
 
 		JMenuItem mntmConsultarContratos = new JMenuItem("Consultar contratos");
+		mntmConsultarContratos.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+
+				PanelGestionContrato panel = new PanelGestionContrato();
+
+				panelCentral.removeAll();
+				panelCentral.setLayout(new BorderLayout());
+				panelCentral.add(panel, BorderLayout.CENTER);
+
+				panelCentral.revalidate();
+				panelCentral.repaint();
+			}
+		});
 		contratosMenu.add(mntmConsultarContratos);
 
 		JMenu consultasMenu = new JMenu("Consultas");
