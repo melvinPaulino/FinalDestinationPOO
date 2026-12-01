@@ -49,4 +49,10 @@ public class HiloMorosidad extends Thread {
             ejecutando = false;
         }
     }
+
+    // Detiene el hilo de forma segura (lo usa Principal al cerrar el programa).
+    public void detenerHilo() {
+        ejecutando = false;
+        interrupt();
+    }
 }
