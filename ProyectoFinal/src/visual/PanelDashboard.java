@@ -231,7 +231,7 @@ public class PanelDashboard extends JPanel {
 				if (cliente.isActivo()) {
 					r.clientesActivos++;
 				}
-				r.deuda += altice.calcularDeudaPendiente(cliente);
+				r.deuda += altice.calcularDeudaConRecargo(cliente);
 			} else if (p instanceof Empleado) {
 				Empleado empleado = (Empleado) p;
 				if (empleado.isActivo()) {

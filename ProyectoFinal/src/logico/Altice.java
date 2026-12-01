@@ -1224,6 +1224,126 @@ public class Altice implements Serializable {
 		});
 	}
 
+	// ---------------------------------------------------------------------
+	// Morosidad con recargo (modelo B)
+	// ---------------------------------------------------------------------
+
+	// Un cliente se suspende cuando acumula esta cantidad de facturas consecutivas
+	// sin pagar.
+	public static final int FACTURAS_CONSECUTIVAS_PARA_SUSPENDER = 3;
+
+	// Cuenta las facturas consecutivas sin pagar del cliente, empezando por la mas
+	// reciente. Las facturas se agrupan por periodo facturado (un periodo cuenta
+	// como sin pagar si alguna de sus facturas lo esta) y se cuentan solo los
+	// periodos cuya factura ya vencio: una factura recien emitida, que aun esta
+	// dentro de su plazo de pago, no cuenta todavia y no corta la cadena. Un
+	// periodo pagado corta la cadena.
+	public int contarFacturasConsecutivasSinPagar(Cliente cliente, Date fechaProceso) {
+		return conLectura(() -> {
+			if (cliente == null || fechaProceso == null) {
+				return 0;
+			}
+
+			// periodo (fecha fin) -> {facturas sin pagar, facturas sin pagar ya vencidas}
+			java.util.TreeMap<Long, int[]> periodos = new java.util.TreeMap<>(java.util.Collections.reverseOrder());
+
+			for (Factura factura : cliente.getLasFacturas()) {
+				if (factura.isAnulada() || factura.getPeriodoFin() == null) {
+					continue;
+				}
+
+				int[] estado = periodos.computeIfAbsent(factura.getPeriodoFin().getTime(), k -> new int[2]);
+
+				if (!factura.isPagada()) {
+					estado[0]++;
+
+					if (esFechaAnteriorAlDia(factura.getFechaVencimiento(), fechaProceso)) {
+						estado[1]++;
+					}
+				}
+			}
+
+			int consecutivas = 0;
+
+			for (int[] estado : periodos.values()) {
+				if (estado[0] == 0) {
+					break; // periodo pagado: se corta la cadena
+				}
+
+				if (estado[1] > 0) {
+					consecutivas++;
+				} else if (consecutivas > 0) {
+					break; // sin pagar pero dentro de plazo, detras de una vencida
+				}
+				// Si todavia no hay ninguna vencida, la factura reciente simplemente se salta.
+			}
+
+			return consecutivas;
+		});
+	}
+
+	// Deuda del cliente con el recargo por mora a la fecha indicada.
+	public float calcularDeudaConRecargo(Cliente cliente, Date fecha) {
+		return conLectura(() -> {
+			float deudaTotal = 0;
+
+			for (Factura factura : cliente.getLasFacturas()) {
+				if (!factura.isPagada() && !factura.isAnulada()) {
+					deudaTotal += factura.getTotalConRecargo(fecha);
+				}
+			}
+
+			return deudaTotal;
+		});
+	}
+
+	public float calcularDeudaConRecargo(Cliente cliente) {
+		return calcularDeudaConRecargo(cliente, new Date());
+	}
+
+	// Aplica el recargo por mora a todas las facturas vencidas y suspende los
+	// contratos de los clientes con 3 facturas consecutivas sin pagar. Se puede
+	// ejecutar todos los dias: el recargo se recalcula, no se acumula dos veces.
+	public void aplicarMorosidad(Date fechaProceso) {
+		ejecutarConEscritura(() -> {
+			if (fechaProceso == null) {
+				return;
+			}
+
+			for (Factura factura : lasFacturas) {
+				factura.aplicarRecargoMora(fechaProceso);
+			}
+
+			for (Cliente cliente : obtenerClientes()) {
+
+				if (contarFacturasConsecutivasSinPagar(cliente, fechaProceso) < FACTURAS_CONSECUTIVAS_PARA_SUSPENDER) {
+					continue;
+				}
+
+				boolean tieneContratosActivos = false;
+
+				for (Contrato contrato : cliente.getLosContratos()) {
+					if (contrato.estaActivo()) {
+						tieneContratosActivos = true;
+						break;
+					}
+				}
+
+				if (!tieneContratosActivos) {
+					continue; // ya estaba suspendido: no se repite el aviso
+				}
+
+				float deuda = calcularDeudaConRecargo(cliente, fechaProceso);
+
+				suspenderContratosCliente(cliente);
+
+				System.out.println("Cliente moroso: " + cliente.getNombre());
+
+				System.out.println("Deuda acumulada (con recargo por mora): RD$" + deuda);
+			}
+		});
+	}
+
 	// Primer inicio de sesion
 
 	// Crea la cuenta del primer administrador con el usuario y la clave ingresados
@@ -1750,6 +1870,7 @@ public class Altice implements Serializable {
 				return false;
 			}
 
+			factura.aplicarRecargoMora(new Date());
 			factura.registrarPago();
 			return true;
 		});

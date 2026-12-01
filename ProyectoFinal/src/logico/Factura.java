@@ -3,12 +3,20 @@ package logico;
 import java.io.Serializable;
 import java.util.Date;
 import java.util.ArrayList;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.temporal.ChronoUnit;
 
 public class Factura implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
 	public static final float TASA_ITBIS = 0.18f;
+
+	// Recargo por mora (modelo B): este porcentaje se aplica por cada mes (o fraccion
+	// de mes) de atraso, sobre el monto sin ITBIS, sin interes compuesto.
+	public static final float TASA_RECARGO_MORA_MENSUAL = 0.02f;
+	public static final int DIAS_POR_MES_MORA = 30;
 
 	private String codigo;
 	private Date fecha;
@@ -24,6 +32,8 @@ public class Factura implements Serializable {
 	private Date fechaPago;
 	private ArrayList<Contrato> contratos;
 	private boolean anulada;
+	// Recargo por mora acumulado. En facturas guardadas antes de esta version vale 0.
+	private float recargoMora;
 
 	public Factura(String codigo, Date fecha, Date fechaVencimiento, Date periodoInicio, Date periodoFin,
 			float subtotal, float descuento, float itbis, float total, Cliente cliente, boolean pagada, Date fechaPago,
@@ -181,5 +191,70 @@ public class Factura implements Serializable {
 		if (!pagada) {
 			this.anulada = true;
 		}
+	}
+
+	// ---------------------------------------------------------------------
+	// Recargo por mora (modelo B)
+	// ---------------------------------------------------------------------
+
+	public synchronized float getRecargoMora() {
+		return recargoMora;
+	}
+
+	// Meses (o fraccion de mes) de atraso a la fecha indicada: del 1.er al 30.o dia
+	// vencida cuenta 1 mes, del 31.o al 60.o cuenta 2, etc. Si la factura esta
+	// pagada, anulada o aun no vence, devuelve 0.
+	public synchronized int calcularMesesAtraso(Date fechaProceso) {
+		if (pagada || anulada || fechaVencimiento == null || fechaProceso == null) {
+			return 0;
+		}
+
+		LocalDate vencimiento = fechaVencimiento.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+		LocalDate proceso = fechaProceso.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+		long diasAtraso = ChronoUnit.DAYS.between(vencimiento, proceso);
+
+		if (diasAtraso <= 0) {
+			return 0;
+		}
+
+		return (int) ((diasAtraso + DIAS_POR_MES_MORA - 1) / DIAS_POR_MES_MORA);
+	}
+
+	// Recargo que le corresponde a la factura a la fecha indicada. La base es el
+	// monto sin ITBIS (subtotal - descuento): no se cobra mora sobre impuestos.
+	public synchronized float calcularRecargoMora(Date fechaProceso) {
+		int meses = calcularMesesAtraso(fechaProceso);
+
+		if (meses == 0) {
+			return 0;
+		}
+
+		float base = Math.max(0, subtotal - descuento);
+		return Math.round(base * TASA_RECARGO_MORA_MENSUAL * meses * 100f) / 100f;
+	}
+
+	// Guarda el recargo calculado. Se puede llamar todas las veces que se quiera:
+	// siempre se recalcula desde cero, asi que nunca se acumula dos veces. Una
+	// factura pagada conserva el recargo con el que se pago.
+	public synchronized void aplicarRecargoMora(Date fechaProceso) {
+		if (pagada || anulada) {
+			return;
+		}
+
+		this.recargoMora = calcularRecargoMora(fechaProceso);
+	}
+
+	// Recargo vigente a la fecha indicada (el guardado si esta pagada).
+	public synchronized float getRecargoActual(Date fecha) {
+		if (anulada) {
+			return 0;
+		}
+
+		return pagada ? recargoMora : calcularRecargoMora(fecha);
+	}
+
+	// Lo que realmente debe pagar el cliente: total + recargo por mora.
+	public synchronized float getTotalConRecargo(Date fecha) {
+		return total + getRecargoActual(fecha);
 	}
 }

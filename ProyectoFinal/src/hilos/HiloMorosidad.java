@@ -29,7 +29,7 @@ public class HiloMorosidad extends Thread {
 
                 Altice sistema = Altice.getInstancia();
 
-                sistema.verificarMorosidad(new Date());
+                sistema.aplicarMorosidad(new Date());
 
                 try {
                     sistema.guardarDatos();

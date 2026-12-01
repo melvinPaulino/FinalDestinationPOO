@@ -32,7 +32,7 @@ public class PanelFacturas extends PanelCrud {
 	public PanelFacturas() {
 		super("Facturación", "Facturas de los clientes: emisión, pagos, vencimientos y anulaciones.",
 				new String[] { "Código", "Cliente", "Contratos", "Emisión", "Período facturado", "Vence", "Subtotal",
-						"Descuento", "ITBIS", "Total", "Estado" },
+						"Descuento", "ITBIS", "Total", "Recargo mora", "Estado" },
 				true);
 
 		JLabel lbl = new JLabel("Estado:");
@@ -148,7 +148,8 @@ public class PanelFacturas extends PanelCrud {
 					contratos.toString(), Estilo.fecha(f.getFecha()),
 					Estilo.fecha(f.getPeriodoInicio()) + " - " + Estilo.fecha(f.getPeriodoFin()),
 					Estilo.fecha(f.getFechaVencimiento()), Estilo.dinero(f.getSubtotal()), Estilo.dinero(f.getDescuento()),
-					Estilo.dinero(f.getItbis()), Estilo.dinero(f.getTotal()), estado });
+					Estilo.dinero(f.getItbis()), Estilo.dinero(f.getTotal()),
+					Estilo.dinero(f.getRecargoActual(new Date())), estado });
 		}
 		return filas;
 	}
@@ -166,6 +167,11 @@ public class PanelFacturas extends PanelCrud {
 		texto.append("Subtotal ").append(Estilo.dinero(f.getSubtotal())).append("  -  descuento ")
 				.append(Estilo.dinero(f.getDescuento())).append("  +  ITBIS ").append(Estilo.dinero(f.getItbis()))
 				.append("  =  TOTAL ").append(Estilo.dinero(f.getTotal())).append("\n");
+		float recargo = f.getRecargoActual(new Date());
+		if (recargo > 0) {
+			texto.append("Recargo por mora ").append(Estilo.dinero(recargo)).append("  =  TOTAL CON RECARGO ")
+					.append(Estilo.dinero(f.getTotalConRecargo(new Date()))).append("\n");
+		}
 		texto.append("Contratos facturados:");
 		for (Contrato c : f.getContratos()) {
 			texto.append("\n   • ").append(c.getIdContrato()).append(" - ").append(c.getPlan().getNombre()).append("  ")
@@ -249,7 +255,8 @@ public class PanelFacturas extends PanelCrud {
 			return;
 		}
 
-		if (confirmar("¿Registrar el pago de la factura " + codigo + " por " + Estilo.dinero(f.getTotal()) + "?")
+		if (confirmar("¿Registrar el pago de la factura " + codigo + " por " + Estilo.dinero(f.getTotalConRecargo(new Date()))
+				+ (f.getRecargoActual(new Date()) > 0 ? " (incluye recargo por mora)" : "") + "?")
 				&& !Altice.getInstancia().registrarPagoFactura(codigo)) {
 			error("Esa factura ya está pagada o anulada.");
 		}
@@ -293,12 +300,12 @@ public class PanelFacturas extends PanelCrud {
 
 	private void verificarMorosidad() {
 		Altice altice = Altice.getInstancia();
-		if (!confirmar("Se suspenderán los contratos de los clientes que tengan facturas vencidas.\n¿Continuar?")) {
+		if (!confirmar("Se aplicará el recargo por mora a las facturas vencidas y se suspenderán los contratos de los clientes\ncon 3 facturas consecutivas sin pagar.\n¿Continuar?")) {
 			return;
 		}
 
 		int antes = altice.obtenerContratosPorEstado(Contrato.EstadoContrato.SUSPENDIDO).size();
-		altice.verificarMorosidad(new Date());
+		altice.aplicarMorosidad(new Date());
 		int despues = altice.obtenerContratosPorEstado(Contrato.EstadoContrato.SUSPENDIDO).size();
 		info(despues > antes ? (despues - antes) + " contrato(s) suspendido(s) por morosidad."
 				: "Ningún cliente cumple las condiciones de morosidad.");
