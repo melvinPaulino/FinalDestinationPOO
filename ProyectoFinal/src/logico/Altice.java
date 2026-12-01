@@ -423,8 +423,8 @@ public class Altice implements Serializable {
 
 			return true;
 		});
-	} 
-	
+	}
+
 	// MODIFICAR COMERCIAL UN TIPO DE EMPLEADO.
 	public boolean modificarComercial(String identificador, String nombre, String apellido, String telefono,
 			String correo, String direccion, float salarioBase, float metaMensual, float porcientoComision) {
@@ -1091,8 +1091,11 @@ public class Altice implements Serializable {
 
 					for (Factura factura : lasFacturas) {
 
-						if (factura.getCliente() == cliente && factura.getPeriodoInicio().equals(inicio)
-								&& factura.getPeriodoFin().equals(fin) && factura.getContratos().contains(contrato)) {
+						if (!factura.isAnulada() // hace que las facturas anuladas no cuenten como duplicados.
+								&& factura.getCliente() == cliente
+								&& factura.getPeriodoInicio().equals(inicio)
+								&& factura.getPeriodoFin().equals(fin)
+								&& factura.getContratos().contains(contrato)) {
 
 							existe = true;
 							break;
@@ -1121,19 +1124,27 @@ public class Altice implements Serializable {
 					// Registrar factura en el sistema y el cliente
 					lasFacturas.add(factura);
 					cliente.getLasFacturas().add(factura);
+
 				}
 			}
 		});
 	}
 
-	public ArrayList<Factura> obtenerFacturasVencidasCliente(Cliente cliente, Date fechaProceso) {
+	public ArrayList<Factura> obtenerFacturasVencidasCliente(
+			Cliente cliente, Date fechaProceso) {
+
 		return conLectura(() -> {
 			ArrayList<Factura> vencidas = new ArrayList<>();
 
-			for (Factura factura : cliente.getLasFacturas()) {
+			if (cliente == null || fechaProceso == null) {
+				return vencidas;
+			}
 
-				if (!factura.isPagada() && !factura.isAnulada() && factura.getFechaVencimiento() != null
-						&& factura.getFechaVencimiento().before(fechaProceso)) {
+			for (Factura factura : cliente.getLasFacturas()) {
+				if (!factura.isPagada()
+						&& !factura.isAnulada()
+						&& esFechaAnteriorAlDia(
+								factura.getFechaVencimiento(), fechaProceso)) {
 
 					vencidas.add(factura);
 				}
@@ -1141,6 +1152,30 @@ public class Altice implements Serializable {
 
 			return vencidas;
 		});
+	}
+
+	// Devuelve true si la fecha es anterior al día de referencia,
+	// sin tomar en cuenta la hora.
+	private boolean esFechaAnteriorAlDia(Date fecha, Date fechaProceso) {
+		if (fecha == null || fechaProceso == null) {
+			return false;
+		}
+
+		Calendar fechaComparar = Calendar.getInstance();
+		fechaComparar.setTime(fecha);
+		fechaComparar.set(Calendar.HOUR_OF_DAY, 0);
+		fechaComparar.set(Calendar.MINUTE, 0);
+		fechaComparar.set(Calendar.SECOND, 0);
+		fechaComparar.set(Calendar.MILLISECOND, 0);
+
+		Calendar diaProceso = Calendar.getInstance();
+		diaProceso.setTime(fechaProceso);
+		diaProceso.set(Calendar.HOUR_OF_DAY, 0);
+		diaProceso.set(Calendar.MINUTE, 0);
+		diaProceso.set(Calendar.SECOND, 0);
+		diaProceso.set(Calendar.MILLISECOND, 0);
+
+		return fechaComparar.before(diaProceso);
 	}
 
 	public float calcularDeudaPendiente(Cliente cliente) {
@@ -1647,9 +1682,16 @@ public class Altice implements Serializable {
 		return conLectura(() -> {
 			ArrayList<Factura> vencidas = new ArrayList<>();
 
+			if (fechaProceso == null) {
+				return vencidas;
+			}
+
 			for (Factura factura : lasFacturas) {
-				if (!factura.isPagada() && !factura.isAnulada() && factura.getFechaVencimiento() != null
-						&& factura.getFechaVencimiento().before(fechaProceso)) {
+				if (!factura.isPagada()
+						&& !factura.isAnulada()
+						&& esFechaAnteriorAlDia(
+								factura.getFechaVencimiento(), fechaProceso)) {
+
 					vencidas.add(factura);
 				}
 			}

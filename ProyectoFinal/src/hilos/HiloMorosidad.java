@@ -2,6 +2,7 @@ package hilos;
 
 import java.util.Date;
 import logico.Altice;
+import java.io.IOException;
 
 public class HiloMorosidad extends Thread {
 
@@ -26,10 +27,19 @@ public class HiloMorosidad extends Thread {
         try {
             while (ejecutando && !isInterrupted()) {
 
-                Altice.getInstancia().verificarMorosidad(new Date());
+                Altice sistema = Altice.getInstancia();
 
-                Thread.sleep(intervalo); // Suspende temporalmente la ejecución del hilo actual durante una cantidad
-                                         // determinada de milisegundos.
+                sistema.verificarMorosidad(new Date());
+
+                try {
+                    sistema.guardarDatos();
+                } catch (IOException e) {
+                    System.err.println(
+                            "No se pudieron guardar los cambios de morosidad.");
+                    e.printStackTrace();
+                }
+
+                Thread.sleep(intervalo);
             }
 
         } catch (InterruptedException e) {
@@ -38,14 +48,5 @@ public class HiloMorosidad extends Thread {
         } finally {
             ejecutando = false;
         }
-    }
-
-    public void detenerHilo() {
-        ejecutando = false;
-        interrupt();
-    }
-
-    public boolean isEjecutando() {
-        return ejecutando;
     }
 }
