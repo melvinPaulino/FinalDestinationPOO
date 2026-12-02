@@ -1,10 +1,15 @@
 
 package visual;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Cursor;
+import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
@@ -21,10 +26,13 @@ import javax.swing.JList;
 import javax.swing.DefaultListCellRenderer;
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
+import javax.swing.ListSelectionModel;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.TableColumn;
 
 import javax.swing.text.AbstractDocument;
 import javax.swing.text.AttributeSet;
@@ -41,37 +49,22 @@ public class PanelContratos extends JPanel {
 
     private static final long serialVersionUID = 1L;
 
-    // =============================================
-    // COLORES CORPORATIVOS
-    // =============================================
+    // ==========================================================
+    // PALETA DE COLORES
+    // ==========================================================
 
-    private static final Color AZUL_OSCURO =
-            new Color(13, 71, 161);
+    private final Color AZUL_OSCURO = new Color(13, 71, 161);
+    private final Color AZUL_PRINCIPAL = new Color(25, 118, 210);
+    private final Color AZUL_CLARO = new Color(227, 242, 253);
+    private final Color FONDO = new Color(243, 247, 252);
+    private final Color BLANCO = Color.WHITE;
+    private final Color TEXTO = new Color(45, 55, 72);
+    private final Color GRIS = new Color(110, 120, 135);
+    private final Color BORDE = new Color(215, 225, 238);
 
-    private static final Color AZUL =
-            new Color(25, 118, 210);
-
-    private static final Color AZUL_CLARO =
-            new Color(227, 242, 253);
-
-    private static final Color FONDO =
-            new Color(243, 247, 252);
-
-    private static final Color BLANCO =
-            Color.WHITE;
-
-    private static final Color TEXTO =
-            new Color(45, 55, 72);
-
-    private static final Color BORDE =
-            new Color(210, 222, 235);
-
-    private static final Color GRIS =
-            new Color(96, 125, 139);
-
-    // =============================================
+    // ==========================================================
     // COMPONENTES
-    // =============================================
+    // ==========================================================
 
     private JTextField txtDiaCorte;
 
@@ -83,345 +76,212 @@ public class PanelContratos extends JPanel {
 
     private Altice altice;
 
-    // =============================================
+    // ==========================================================
     // CONSTRUCTOR
-    // =============================================
+    // ==========================================================
 
     public PanelContratos() {
 
         altice = Altice.getInstancia();
 
-        setBorder(new EmptyBorder(0, 0, 0, 0));
-        setLayout(null);
+        setPreferredSize(new Dimension(1476, 710));
+        setMinimumSize(new Dimension(1050, 650));
+        setBorder(new EmptyBorder(15, 20, 15, 20));
+        setLayout(new BorderLayout(0, 15));
         setBackground(FONDO);
 
-        setPreferredSize(
-                new java.awt.Dimension(1050, 710)
-        );
-
-        setMinimumSize(
-                new java.awt.Dimension(1050, 710)
-        );
-
-        // =========================================
+        // ======================================================
         // ENCABEZADO
-        // =========================================
+        // ======================================================
 
         JPanel panelTitulo = new JPanel(null);
-        panelTitulo.setBounds(25, 18, 1000, 75);
-        panelTitulo.setBackground(BLANCO);
-        panelTitulo.setBorder(
-                new LineBorder(BORDE, 1, true)
-        );
-        add(panelTitulo);
+        panelTitulo.setPreferredSize(new Dimension(0, 75));
+        panelTitulo.setBackground(AZUL_OSCURO);
 
-        JLabel lblTitulo = new JLabel("Gestión de Contratos");
-        lblTitulo.setBounds(25, 10, 650, 35);
-        lblTitulo.setFont(
-                new Font("Segoe UI", Font.BOLD, 25)
-        );
-        lblTitulo.setForeground(AZUL_OSCURO);
+        JLabel lblTitulo = new JLabel("GESTIÓN DE CONTRATOS");
+        lblTitulo.setBounds(30, 12, 600, 32);
+        lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 25));
+        lblTitulo.setForeground(BLANCO);
         panelTitulo.add(lblTitulo);
 
         JLabel lblSubtitulo = new JLabel(
                 "Registre nuevos contratos y consulte los servicios contratados"
         );
-        lblSubtitulo.setBounds(27, 45, 750, 20);
-        lblSubtitulo.setFont(
-                new Font("Segoe UI", Font.PLAIN, 12)
-        );
-        lblSubtitulo.setForeground(
-                new Color(105, 117, 130)
-        );
+        lblSubtitulo.setBounds(32, 45, 850, 20);
+        lblSubtitulo.setFont(new Font("SansSerif", Font.PLAIN, 13));
+        lblSubtitulo.setForeground(new Color(210, 225, 245));
         panelTitulo.add(lblSubtitulo);
 
-        // =========================================
-        // TARJETA DE REGISTRO
-        // =========================================
+        add(panelTitulo, BorderLayout.NORTH);
 
-        JPanel panelRegistro = new JPanel(null);
-        panelRegistro.setBounds(25, 110, 1000, 235);
+        // ======================================================
+        // CONTENIDO CENTRAL
+        // ======================================================
+
+        JPanel panelCentro = new JPanel(new BorderLayout(0, 14));
+        panelCentro.setOpaque(false);
+
+        // ======================================================
+        // TARJETA DE REGISTRO
+        // ======================================================
+
+        JPanel panelRegistro = new JPanel(new BorderLayout(0, 8));
         panelRegistro.setBackground(BLANCO);
         panelRegistro.setBorder(
-                new LineBorder(BORDE, 1, true)
+                BorderFactory.createCompoundBorder(
+                        new LineBorder(BORDE, 1, true),
+                        new EmptyBorder(12, 20, 12, 20)
+                )
         );
-        add(panelRegistro);
+
+        panelRegistro.setPreferredSize(new Dimension(0, 225));
+        panelRegistro.setMinimumSize(new Dimension(0, 225));
+        panelRegistro.setMaximumSize(
+                new Dimension(Integer.MAX_VALUE, 225)
+        );
 
         JLabel lblRegistro = new JLabel(
                 "Información para el nuevo contrato"
         );
-        lblRegistro.setBounds(22, 12, 600, 28);
-        lblRegistro.setFont(
-                new Font("Segoe UI", Font.BOLD, 17)
-        );
+        lblRegistro.setFont(new Font("SansSerif", Font.BOLD, 17));
         lblRegistro.setForeground(AZUL_OSCURO);
-        panelRegistro.add(lblRegistro);
+        lblRegistro.setPreferredSize(new Dimension(0, 28));
 
-        JLabel lblIndicacion = new JLabel(
-                "Seleccione los datos correspondientes para formalizar el contrato"
-        );
-        lblIndicacion.setBounds(24, 39, 750, 20);
-        lblIndicacion.setFont(
-                new Font("Segoe UI", Font.PLAIN, 11)
-        );
-        lblIndicacion.setForeground(
-                new Color(110, 120, 135)
-        );
-        panelRegistro.add(lblIndicacion);
+        panelRegistro.add(lblRegistro, BorderLayout.NORTH);
 
-        // -----------------------------------------
-        // CLIENTE
-        // -----------------------------------------
+        // ======================================================
+        // CAMPOS DEL FORMULARIO
+        // ======================================================
 
-        agregarEtiqueta(
-                panelRegistro,
-                "Cliente:",
-                25, 82, 110
-        );
+        JPanel panelCampos = new JPanel(new GridBagLayout());
+        panelCampos.setOpaque(false);
 
-        comboCliente = crearCombo(
-                panelRegistro,
-                145, 78, 330, 36
-        );
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(9, 8, 9, 20);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.anchor = GridBagConstraints.WEST;
 
-        comboCliente.setRenderer(
-                new DefaultListCellRenderer() {
+        // FILA 1: CLIENTE Y PLAN
 
-                    private static final long serialVersionUID = 1L;
+        gbc.gridy = 0;
 
-                    @Override
-                    public Component getListCellRendererComponent(
-                            JList<?> list,
-                            Object value,
-                            int index,
-                            boolean isSelected,
-                            boolean cellHasFocus) {
+        agregarEtiquetaGrid(panelCampos, "Cliente:", 0, gbc);
 
-                        super.getListCellRendererComponent(
-                                list,
-                                value,
-                                index,
-                                isSelected,
-                                cellHasFocus
-                        );
+        comboCliente = crearComboGrid(panelCampos, 1, gbc);
+        configurarRendererCliente();
 
-                        if (value instanceof Cliente) {
+        agregarEtiquetaGrid(panelCampos, "Plan:", 2, gbc);
 
-                            Cliente cliente = (Cliente) value;
+        comboPlan = crearComboGrid(panelCampos, 3, gbc);
+        configurarRendererPlan();
 
-                            setText(
-                                    cliente.getNombre() + " "
-                                            + cliente.getApellido()
-                            );
-                        }
+        // FILA 2: COMERCIAL Y DÍA DE CORTE
 
-                        return this;
-                    }
-                }
-        );
+        gbc.gridy = 1;
 
-        // -----------------------------------------
-        // PLAN
-        // -----------------------------------------
+        agregarEtiquetaGrid(panelCampos, "Comercial:", 0, gbc);
 
-        agregarEtiqueta(
-                panelRegistro,
-                "Plan:",
-                520, 82, 110
-        );
+        comboComercial = crearComboGrid(panelCampos, 1, gbc);
+        configurarRendererComercial();
 
-        comboPlan = crearCombo(
-                panelRegistro,
-                640, 78, 320, 36
-        );
+        agregarEtiquetaGrid(panelCampos, "Día de corte:", 2, gbc);
 
-        comboPlan.setRenderer(
-                new DefaultListCellRenderer() {
-
-                    private static final long serialVersionUID = 1L;
-
-                    @Override
-                    public Component getListCellRendererComponent(
-                            JList<?> list,
-                            Object value,
-                            int index,
-                            boolean isSelected,
-                            boolean cellHasFocus) {
-
-                        super.getListCellRendererComponent(
-                                list,
-                                value,
-                                index,
-                                isSelected,
-                                cellHasFocus
-                        );
-
-                        if (value instanceof Plan) {
-
-                            Plan plan = (Plan) value;
-
-                            setText(plan.getNombre());
-                        }
-
-                        return this;
-                    }
-                }
-        );
-
-        // -----------------------------------------
-        // COMERCIAL
-        // -----------------------------------------
-
-        agregarEtiqueta(
-                panelRegistro,
-                "Comercial:",
-                25, 139, 110
-        );
-
-        comboComercial = crearCombo(
-                panelRegistro,
-                145, 135, 330, 36
-        );
-
-        comboComercial.setRenderer(
-                new DefaultListCellRenderer() {
-
-                    private static final long serialVersionUID = 1L;
-
-                    @Override
-                    public Component getListCellRendererComponent(
-                            JList<?> list,
-                            Object value,
-                            int index,
-                            boolean isSelected,
-                            boolean cellHasFocus) {
-
-                        super.getListCellRendererComponent(
-                                list,
-                                value,
-                                index,
-                                isSelected,
-                                cellHasFocus
-                        );
-
-                        if (value instanceof Comercial) {
-
-                            Comercial comercial = (Comercial) value;
-
-                            setText(
-                                    comercial.getNombre() + " "
-                                            + comercial.getApellido()
-                            );
-                        }
-
-                        return this;
-                    }
-                }
-        );
-
-        // -----------------------------------------
-        // DÍA DE CORTE
-        // -----------------------------------------
-
-        agregarEtiqueta(
-                panelRegistro,
-                "Día de corte:",
-                520, 139, 110
-        );
-
-        txtDiaCorte = crearCampo(
-                panelRegistro,
-                640, 135, 150, 36
-        );
-
+        txtDiaCorte = crearCampoGrid(panelCampos, 3, gbc);
         aplicarFiltroDiaCorte();
 
-        JLabel lblAyudaCorte = new JLabel(
-                "Del 1 al 28"
-        );
-        lblAyudaCorte.setBounds(800, 140, 130, 25);
-        lblAyudaCorte.setFont(
-                new Font("Segoe UI", Font.ITALIC, 11)
-        );
-        lblAyudaCorte.setForeground(
-                new Color(115, 125, 140)
-        );
-        panelRegistro.add(lblAyudaCorte);
+        panelRegistro.add(panelCampos, BorderLayout.CENTER);
 
-        // -----------------------------------------
-        // BOTÓN ORIGINAL: CREAR CONTRATO
-        // -----------------------------------------
+        // ======================================================
+        // INDICACIÓN Y BOTONES
+        // ======================================================
+
+        JPanel panelInferior = new JPanel(new BorderLayout());
+        panelInferior.setOpaque(false);
+
+        JLabel lblAyudaCorte = new JLabel(
+                "El día de corte debe estar comprendido entre el 1 y el 28."
+        );
+        lblAyudaCorte.setFont(new Font("SansSerif", Font.ITALIC, 11));
+        lblAyudaCorte.setForeground(GRIS);
+
+        panelInferior.add(lblAyudaCorte, BorderLayout.WEST);
+
+        JPanel panelBotones = new JPanel();
+        panelBotones.setOpaque(false);
 
         JButton btnCrear = new JButton("Crear contrato");
-        btnCrear.setBounds(640, 188, 155, 35);
-        configurarBoton(btnCrear, AZUL);
-        panelRegistro.add(btnCrear);
+        btnCrear.setPreferredSize(new Dimension(175, 40));
+        configurarBotonPrincipal(btnCrear);
 
-        // -----------------------------------------
-        // BOTÓN ORIGINAL: LIMPIAR
-        // -----------------------------------------
+        JButton btnLimpiar = new JButton("Limpiar");
+        btnLimpiar.setPreferredSize(new Dimension(155, 40));
+        configurarBotonSecundario(btnLimpiar);
 
-        JButton btnLimpiar = new JButton("Limpiar campos");
-        btnLimpiar.setBounds(810, 188, 150, 35);
-        configurarBoton(btnLimpiar, GRIS);
-        panelRegistro.add(btnLimpiar);
+        panelBotones.add(btnCrear);
+        panelBotones.add(btnLimpiar);
 
-        // =========================================
+        panelInferior.add(panelBotones, BorderLayout.EAST);
+
+        panelRegistro.add(panelInferior, BorderLayout.SOUTH);
+
+        panelCentro.add(panelRegistro, BorderLayout.NORTH);
+
+        // ======================================================
         // TARJETA DE CONTRATOS REGISTRADOS
-        // =========================================
+        // ======================================================
 
-        JPanel panelTabla = new JPanel(null);
-        panelTabla.setBounds(25, 365, 1000, 315);
-        panelTabla.setBackground(BLANCO);
-        panelTabla.setBorder(
-                new LineBorder(BORDE, 1, true)
+        JPanel panelListado = new JPanel(new BorderLayout(0, 8));
+        panelListado.setBackground(BLANCO);
+        panelListado.setBorder(
+                BorderFactory.createCompoundBorder(
+                        new LineBorder(BORDE, 1, true),
+                        new EmptyBorder(12, 18, 15, 18)
+                )
         );
-        add(panelTabla);
 
-        JLabel lblContratos = new JLabel(
-                "Contratos registrados"
-        );
-        lblContratos.setBounds(22, 12, 600, 28);
-        lblContratos.setFont(
-                new Font("Segoe UI", Font.BOLD, 17)
-        );
+        JLabel lblContratos = new JLabel("Contratos registrados");
+        lblContratos.setFont(new Font("SansSerif", Font.BOLD, 17));
         lblContratos.setForeground(AZUL_OSCURO);
-        panelTabla.add(lblContratos);
+        lblContratos.setPreferredSize(new Dimension(0, 28));
 
-        JLabel lblDetalle = new JLabel(
-                "Listado general de contratos y sus condiciones"
-        );
-        lblDetalle.setBounds(24, 39, 650, 20);
-        lblDetalle.setFont(
-                new Font("Segoe UI", Font.PLAIN, 11)
-        );
-        lblDetalle.setForeground(
-                new Color(110, 120, 135)
-        );
-        panelTabla.add(lblDetalle);
+        panelListado.add(lblContratos, BorderLayout.NORTH);
+
+        // ======================================================
+        // TABLA
+        // ======================================================
 
         JScrollPane scrollPane = new JScrollPane();
-        scrollPane.setBounds(18, 70, 964, 225);
-        scrollPane.setBorder(
-                new LineBorder(BORDE, 1)
+        scrollPane.setBorder(new LineBorder(BORDE, 1));
+
+        scrollPane.setHorizontalScrollBarPolicy(
+                JScrollPane.HORIZONTAL_SCROLLBAR_NEVER
         );
-        panelTabla.add(scrollPane);
+
+        scrollPane.setVerticalScrollBarPolicy(
+                JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED
+        );
 
         tablaContratos = new JTable();
         configurarTabla(tablaContratos);
 
         scrollPane.setViewportView(tablaContratos);
 
-        // =========================================
+        panelListado.add(scrollPane, BorderLayout.CENTER);
+
+        panelCentro.add(panelListado, BorderLayout.CENTER);
+
+        add(panelCentro, BorderLayout.CENTER);
+
+        // ======================================================
         // CARGA INICIAL
-        // =========================================
+        // ======================================================
 
         cargarCombos();
         cargarTabla();
 
-        // =========================================
-        // EVENTO ORIGINAL: CREAR
-        // =========================================
+        // ======================================================
+        // EVENTO CREAR CONTRATO
+        // ======================================================
 
         btnCrear.addActionListener(new ActionListener() {
 
@@ -431,9 +291,9 @@ public class PanelContratos extends JPanel {
             }
         });
 
-        // =========================================
-        // EVENTO ORIGINAL: LIMPIAR
-        // =========================================
+        // ======================================================
+        // EVENTO LIMPIAR CAMPOS
+        // ======================================================
 
         btnLimpiar.addActionListener(new ActionListener() {
 
@@ -444,198 +304,332 @@ public class PanelContratos extends JPanel {
         });
     }
 
-    // =============================================
-    // MÉTODOS DE PRESENTACIÓN
-    // =============================================
+    // ==========================================================
+    // CREAR ETIQUETAS EN GRID
+    // ==========================================================
 
-    private void agregarEtiqueta(
+    private void agregarEtiquetaGrid(
             JPanel panel,
             String texto,
-            int x,
-            int y,
-            int ancho) {
+            int columna,
+            GridBagConstraints base
+    ) {
 
         JLabel etiqueta = new JLabel(texto);
-
-        etiqueta.setBounds(x, y, ancho, 27);
-
-        etiqueta.setFont(
-                new Font("Segoe UI", Font.BOLD, 12)
-        );
-
+        etiqueta.setFont(new Font("SansSerif", Font.BOLD, 13));
         etiqueta.setForeground(TEXTO);
+        etiqueta.setHorizontalAlignment(SwingConstants.LEFT);
 
-        panel.add(etiqueta);
+        GridBagConstraints gbc = (GridBagConstraints) base.clone();
+
+        gbc.gridx = columna;
+        gbc.weightx = 0.0;
+        gbc.fill = GridBagConstraints.NONE;
+
+        gbc.insets = new Insets(
+                9,
+                columna == 0 ? 0 : 8,
+                9,
+                columna == 2 ? 8 : 20
+        );
+
+        panel.add(etiqueta, gbc);
     }
 
-    private JTextField crearCampo(
+    // ==========================================================
+    // CREAR COMBOBOX EN GRID
+    // ==========================================================
+
+    private <T> JComboBox<T> crearComboGrid(
             JPanel panel,
-            int x,
-            int y,
-            int ancho,
-            int alto) {
+            int columna,
+            GridBagConstraints base
+    ) {
 
-        JTextField campo = new JTextField();
+        JComboBox<T> combo = new JComboBox<T>();
 
-        campo.setBounds(x, y, ancho, alto);
-
-        campo.setFont(
-                new Font("Segoe UI", Font.PLAIN, 13)
-        );
-
-        campo.setForeground(TEXTO);
-        campo.setBackground(BLANCO);
-
-        campo.setBorder(
-                BorderFactory.createCompoundBorder(
-                        new LineBorder(BORDE, 1, true),
-                        new EmptyBorder(5, 9, 5, 9)
-                )
-        );
-
-        panel.add(campo);
-
-        return campo;
-    }
-
-    private JComboBox crearCombo(
-            JPanel panel,
-            int x,
-            int y,
-            int ancho,
-            int alto) {
-
-        JComboBox combo = new JComboBox();
-
-        combo.setBounds(x, y, ancho, alto);
-
-        combo.setFont(
-                new Font("Segoe UI", Font.PLAIN, 12)
-        );
-
-        combo.setForeground(TEXTO);
+        combo.setFont(new Font("SansSerif", Font.PLAIN, 13));
         combo.setBackground(BLANCO);
+        combo.setForeground(TEXTO);
+        combo.setBorder(new LineBorder(BORDE, 1, true));
+        combo.setPreferredSize(new Dimension(150, 36));
 
-        combo.setBorder(
-                new LineBorder(BORDE, 1, true)
-        );
+        GridBagConstraints gbc = (GridBagConstraints) base.clone();
 
-        panel.add(combo);
+        gbc.gridx = columna;
+        gbc.weightx = 1.0;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+
+        panel.add(combo, gbc);
 
         return combo;
     }
 
-    private void configurarBoton(
-            JButton boton,
-            Color color) {
+    // ==========================================================
+    // CREAR CAMPO EN GRID
+    // ==========================================================
 
-        boton.setBackground(color);
+    private JTextField crearCampoGrid(
+            JPanel panel,
+            int columna,
+            GridBagConstraints base
+    ) {
+
+        JTextField campo = new JTextField();
+
+        campo.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        campo.setForeground(TEXTO);
+        campo.setBackground(new Color(250, 252, 255));
+        campo.setBorder(new LineBorder(BORDE, 1, true));
+        campo.setMargin(new Insets(4, 10, 4, 10));
+        campo.setPreferredSize(new Dimension(0, 36));
+
+        GridBagConstraints gbc = (GridBagConstraints) base.clone();
+
+        gbc.gridx = columna;
+        gbc.weightx = 1.0;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+
+        panel.add(campo, gbc);
+
+        return campo;
+    }
+
+    // ==========================================================
+    // RENDERER DEL COMBO DE CLIENTES
+    // ==========================================================
+
+    private void configurarRendererCliente() {
+
+        comboCliente.setRenderer(new DefaultListCellRenderer() {
+
+            private static final long serialVersionUID = 1L;
+
+            @Override
+            public Component getListCellRendererComponent(
+                    JList<?> list,
+                    Object value,
+                    int index,
+                    boolean isSelected,
+                    boolean cellHasFocus
+            ) {
+
+                super.getListCellRendererComponent(
+                        list, value, index, isSelected, cellHasFocus
+                );
+
+                if (value instanceof Cliente) {
+                    Cliente cliente = (Cliente) value;
+
+                    setText(
+                            cliente.getNombre() + " "
+                                    + cliente.getApellido()
+                    );
+                }
+
+                return this;
+            }
+        });
+    }
+
+    // ==========================================================
+    // RENDERER DEL COMBO DE PLANES
+    // ==========================================================
+
+    private void configurarRendererPlan() {
+
+        comboPlan.setRenderer(new DefaultListCellRenderer() {
+
+            private static final long serialVersionUID = 1L;
+
+            @Override
+            public Component getListCellRendererComponent(
+                    JList<?> list,
+                    Object value,
+                    int index,
+                    boolean isSelected,
+                    boolean cellHasFocus
+            ) {
+
+                super.getListCellRendererComponent(
+                        list, value, index, isSelected, cellHasFocus
+                );
+
+                if (value instanceof Plan) {
+                    Plan plan = (Plan) value;
+                    setText(plan.getNombre());
+                }
+
+                return this;
+            }
+        });
+    }
+
+    // ==========================================================
+    // RENDERER DEL COMBO DE COMERCIALES
+    // ==========================================================
+
+    private void configurarRendererComercial() {
+
+        comboComercial.setRenderer(new DefaultListCellRenderer() {
+
+            private static final long serialVersionUID = 1L;
+
+            @Override
+            public Component getListCellRendererComponent(
+                    JList<?> list,
+                    Object value,
+                    int index,
+                    boolean isSelected,
+                    boolean cellHasFocus
+            ) {
+
+                super.getListCellRendererComponent(
+                        list, value, index, isSelected, cellHasFocus
+                );
+
+                if (value instanceof Comercial) {
+                    Comercial comercial = (Comercial) value;
+
+                    setText(
+                            comercial.getNombre() + " "
+                                    + comercial.getApellido()
+                    );
+                }
+
+                return this;
+            }
+        });
+    }
+
+    // ==========================================================
+    // BOTÓN PRINCIPAL
+    // ==========================================================
+
+    private void configurarBotonPrincipal(JButton boton) {
+
+        boton.setFont(new Font("SansSerif", Font.BOLD, 13));
         boton.setForeground(BLANCO);
-
-        boton.setFont(
-                new Font("Segoe UI", Font.BOLD, 12)
-        );
-
+        boton.setBackground(AZUL_PRINCIPAL);
         boton.setFocusPainted(false);
         boton.setBorderPainted(false);
         boton.setOpaque(true);
-
-        boton.setCursor(
-                new Cursor(Cursor.HAND_CURSOR)
-        );
+        boton.setCursor(new Cursor(Cursor.HAND_CURSOR));
     }
+
+    // ==========================================================
+    // BOTÓN SECUNDARIO
+    // ==========================================================
+
+    private void configurarBotonSecundario(JButton boton) {
+
+        boton.setFont(new Font("SansSerif", Font.BOLD, 13));
+        boton.setForeground(AZUL_OSCURO);
+        boton.setBackground(AZUL_CLARO);
+        boton.setFocusPainted(false);
+        boton.setBorderPainted(false);
+        boton.setOpaque(true);
+        boton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+    }
+
+    // ==========================================================
+    // CONFIGURAR TABLA
+    // ==========================================================
 
     private void configurarTabla(JTable tabla) {
 
-        tabla.setFont(
-                new Font("Segoe UI", Font.PLAIN, 11)
-        );
-
+        tabla.setFont(new Font("SansSerif", Font.PLAIN, 13));
         tabla.setForeground(TEXTO);
         tabla.setBackground(BLANCO);
+        tabla.setRowHeight(32);
 
-        tabla.setRowHeight(29);
+        tabla.setShowVerticalLines(false);
+        tabla.setShowHorizontalLines(true);
+        tabla.setGridColor(new Color(230, 236, 244));
 
         tabla.setSelectionBackground(AZUL_CLARO);
         tabla.setSelectionForeground(AZUL_OSCURO);
 
-        tabla.setGridColor(
-                new Color(232, 238, 245)
+        tabla.setSelectionMode(
+                ListSelectionModel.SINGLE_SELECTION
         );
 
-        tabla.setShowVerticalLines(false);
-        tabla.setShowHorizontalLines(true);
-
         tabla.setFillsViewportHeight(true);
-        tabla.setAutoCreateRowSorter(true);
+
+        // Sin ordenamiento automático de columnas.
+        tabla.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
 
         JTableHeader encabezado = tabla.getTableHeader();
 
-        encabezado.setFont(
-                new Font("Segoe UI", Font.BOLD, 11)
-        );
-
         encabezado.setBackground(AZUL_OSCURO);
         encabezado.setForeground(BLANCO);
+        encabezado.setFont(new Font("SansSerif", Font.BOLD, 12));
+        encabezado.setPreferredSize(new Dimension(0, 38));
+        encabezado.setReorderingAllowed(false);
+        encabezado.setResizingAllowed(false);
 
-        encabezado.setPreferredSize(
-                new java.awt.Dimension(0, 34)
-        );
+        DefaultTableCellRenderer renderizador =
+                new DefaultTableCellRenderer() {
 
-        tabla.setDefaultRenderer(
-                Object.class,
-                new javax.swing.table.DefaultTableCellRenderer() {
+            private static final long serialVersionUID = 1L;
 
-                    private static final long serialVersionUID = 1L;
+            @Override
+            public Component getTableCellRendererComponent(
+                    JTable table,
+                    Object value,
+                    boolean isSelected,
+                    boolean hasFocus,
+                    int row,
+                    int column
+            ) {
 
-                    @Override
-                    public Component getTableCellRendererComponent(
-                            JTable table,
-                            Object value,
-                            boolean isSelected,
-                            boolean hasFocus,
-                            int row,
-                            int column) {
+                super.getTableCellRendererComponent(
+                        table, value, isSelected, hasFocus, row, column
+                );
 
-                        Component componente =
-                                super.getTableCellRendererComponent(
-                                        table,
-                                        value,
-                                        isSelected,
-                                        hasFocus,
-                                        row,
-                                        column
-                                );
+                setBorder(new EmptyBorder(0, 8, 0, 8));
 
-                        if (isSelected) {
-
-                            componente.setBackground(AZUL_CLARO);
-                            componente.setForeground(AZUL_OSCURO);
-
-                        } else {
-
-                            componente.setBackground(
-                                    row % 2 == 0
-                                            ? BLANCO
-                                            : new Color(247, 250, 253)
-                            );
-
-                            componente.setForeground(TEXTO);
-                        }
-
-                        setBorder(
-                                new EmptyBorder(0, 7, 0, 7)
-                        );
-
-                        return componente;
+                if (isSelected) {
+                    setBackground(AZUL_CLARO);
+                    setForeground(AZUL_OSCURO);
+                } else {
+                    if (row % 2 == 0) {
+                        setBackground(BLANCO);
+                    } else {
+                        setBackground(new Color(246, 249, 253));
                     }
+
+                    setForeground(TEXTO);
                 }
-        );
+
+                return this;
+            }
+        };
+
+        tabla.setDefaultRenderer(Object.class, renderizador);
+
+        // Anchos preferidos para distribuir las columnas.
+
+        if (tabla.getColumnModel().getColumnCount() == 7) {
+
+            int[] anchos = {
+                    90, 190, 165, 190, 100, 140, 100
+            };
+
+            for (int i = 0; i < anchos.length; i++) {
+
+                TableColumn columna =
+                        tabla.getColumnModel().getColumn(i);
+
+                columna.setPreferredWidth(anchos[i]);
+                columna.setResizable(false);
+            }
+        }
     }
 
-    // =============================================
+    // ==========================================================
     // FILTRO DEL DÍA DE CORTE
-    // =============================================
+    // ==========================================================
 
     private void aplicarFiltroDiaCorte() {
 
@@ -649,14 +643,15 @@ public class PanelContratos extends JPanel {
                     FilterBypass fb,
                     int offset,
                     String texto,
-                    AttributeSet attr)
-                    throws BadLocationException {
+                    AttributeSet attr
+            ) throws BadLocationException {
 
-                if (texto == null) return;
+                if (texto == null) {
+                    return;
+                }
 
                 String actual = fb.getDocument().getText(
-                        0,
-                        fb.getDocument().getLength()
+                        0, fb.getDocument().getLength()
                 );
 
                 String nuevo = new StringBuilder(actual)
@@ -674,14 +669,15 @@ public class PanelContratos extends JPanel {
                     int offset,
                     int length,
                     String texto,
-                    AttributeSet attr)
-                    throws BadLocationException {
+                    AttributeSet attr
+            ) throws BadLocationException {
 
-                if (texto == null) texto = "";
+                if (texto == null) {
+                    texto = "";
+                }
 
                 String actual = fb.getDocument().getText(
-                        0,
-                        fb.getDocument().getLength()
+                        0, fb.getDocument().getLength()
                 );
 
                 StringBuilder nuevo = new StringBuilder(actual);
@@ -695,9 +691,9 @@ public class PanelContratos extends JPanel {
         });
     }
 
-    // =============================================
+    // ==========================================================
     // CARGAR COMBOS
-    // =============================================
+    // ==========================================================
 
     private void cargarCombos() {
 
@@ -710,7 +706,6 @@ public class PanelContratos extends JPanel {
         ArrayList<Cliente> clientes = altice.obtenerClientes();
 
         for (Cliente cliente : clientes) {
-
             if (cliente.isActivo()) {
                 comboCliente.addItem(cliente);
             }
@@ -721,10 +716,8 @@ public class PanelContratos extends JPanel {
         ArrayList<Plan> planes = altice.getLosPlanes();
 
         for (Plan plan : planes) {
-
             if (plan.isActivo()
                     && !plan.getLosServicios().isEmpty()) {
-
                 comboPlan.addItem(plan);
             }
         }
@@ -735,16 +728,15 @@ public class PanelContratos extends JPanel {
                 altice.obtenerEmpleadosPorTipo(Comercial.class);
 
         for (Comercial comercial : comerciales) {
-
             if (comercial.isActivo()) {
                 comboComercial.addItem(comercial);
             }
         }
     }
 
-    // =============================================
+    // ==========================================================
     // CREAR CONTRATO
-    // =============================================
+    // ==========================================================
 
     private void crearContrato() {
 
@@ -766,11 +758,9 @@ public class PanelContratos extends JPanel {
         int diaCorte;
 
         try {
-
             diaCorte = Integer.parseInt(
                     txtDiaCorte.getText().trim()
             );
-
         } catch (NumberFormatException e) {
 
             JOptionPane.showMessageDialog(
@@ -850,9 +840,9 @@ public class PanelContratos extends JPanel {
         }
     }
 
-    // =============================================
+    // ==========================================================
     // CARGAR TABLA
-    // =============================================
+    // ==========================================================
 
     private void cargarTabla() {
 
@@ -880,7 +870,6 @@ public class PanelContratos extends JPanel {
         for (Contrato contrato : contratos) {
 
             modelo.addRow(new Object[] {
-
                     contrato.getIdContrato(),
 
                     contrato.getCliente().getNombre() + " "
@@ -896,7 +885,6 @@ public class PanelContratos extends JPanel {
                     contrato.getCargoFijoMensual(),
 
                     contrato.getDiaCorte()
-
             });
         }
 
@@ -904,9 +892,9 @@ public class PanelContratos extends JPanel {
         configurarTabla(tablaContratos);
     }
 
-    // =============================================
+    // ==========================================================
     // LIMPIAR CAMPOS
-    // =============================================
+    // ==========================================================
 
     private void limpiarCampos() {
 

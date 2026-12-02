@@ -1,10 +1,14 @@
 
 package visual;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.math.BigDecimal;
@@ -24,11 +28,13 @@ import javax.swing.JTextField;
 import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 import javax.swing.ListSelectionModel;
+import javax.swing.ScrollPaneConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
+import javax.swing.table.TableColumn;
 import javax.swing.text.AbstractDocument;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.BadLocationException;
@@ -74,18 +80,24 @@ public class PanelComercial extends JPanel {
 
         altice = Altice.getInstancia();
 
-        setPreferredSize(new Dimension(1050, 710));
-        setMinimumSize(new Dimension(1050, 710));
+        setPreferredSize(new Dimension(1476, 710));
+        setMinimumSize(new Dimension(1050, 650));
         setBorder(new EmptyBorder(15, 20, 15, 20));
-        setLayout(null);
+        setLayout(new BorderLayout(0, 12));
         setBackground(FONDO);
+
+        construirInterfaz();
+    }
+
+    // CONSTRUIR INTERFAZ
+
+    private void construirInterfaz() {
 
         // ENCABEZADO
 
         JPanel panelTitulo = new JPanel(null);
-        panelTitulo.setBounds(25, 18, 1000, 75);
+        panelTitulo.setPreferredSize(new Dimension(0, 75));
         panelTitulo.setBackground(AZUL_OSCURO);
-        add(panelTitulo);
 
         JLabel lblTitulo = new JLabel("GESTIÓN DE COMERCIALES");
         lblTitulo.setBounds(30, 12, 600, 32);
@@ -101,60 +113,86 @@ public class PanelComercial extends JPanel {
         lblSubtitulo.setForeground(new Color(210, 225, 245));
         panelTitulo.add(lblSubtitulo);
 
-        // PANEL DEL FORMULARIO
+        add(panelTitulo, BorderLayout.NORTH);
 
-        JPanel panelFormulario = new JPanel(null);
-        panelFormulario.setBounds(25, 110, 1000, 330);
+        // CONTENIDO PRINCIPAL
+
+        JPanel panelContenido = new JPanel(new BorderLayout(0, 10));
+        panelContenido.setBackground(FONDO);
+
+        add(panelContenido, BorderLayout.CENTER);
+
+        // FORMULARIO
+
+        JPanel panelFormulario = new JPanel(new GridBagLayout());
         panelFormulario.setBackground(BLANCO);
-        panelFormulario.setBorder(new LineBorder(BORDE, 1, true));
-        add(panelFormulario);
+        panelFormulario.setBorder(
+                new LineBorder(BORDE, 1, true)
+        );
+        panelFormulario.setPreferredSize(new Dimension(0, 350));
+        panelFormulario.setMinimumSize(new Dimension(0, 350));
 
         JLabel lblDatos = new JLabel("Información del comercial");
-        lblDatos.setBounds(25, 12, 450, 28);
-        lblDatos.setFont(new Font("SansSerif", Font.BOLD, 17));
+        lblDatos.setFont(new Font("SansSerif", Font.BOLD, 18));
         lblDatos.setForeground(AZUL_OSCURO);
-        panelFormulario.add(lblDatos);
 
-        // COLUMNA IZQUIERDA: DATOS PERSONALES
+        GridBagConstraints gbcTitulo = new GridBagConstraints();
+        gbcTitulo.gridx = 0;
+        gbcTitulo.gridy = 0;
+        gbcTitulo.gridwidth = 4;
+        gbcTitulo.anchor = GridBagConstraints.WEST;
+        gbcTitulo.insets = new Insets(8, 12, 12, 12);
 
-        agregarEtiqueta(panelFormulario, "Cédula:", 30, 62);
-        txtCedula = crearCampo(panelFormulario, 165, 58, 305);
+        panelFormulario.add(lblDatos, gbcTitulo);
 
-        agregarEtiqueta(panelFormulario, "Nombre:", 30, 106);
-        txtNombre = crearCampo(panelFormulario, 165, 102, 305);
+        // COLUMNA IZQUIERDA
 
-        agregarEtiqueta(panelFormulario, "Apellido:", 30, 150);
-        txtApellido = crearCampo(panelFormulario, 165, 146, 305);
+        agregarEtiquetaGrid(panelFormulario, "Cédula:", 0, 1);
+        txtCedula = crearCampoGrid(panelFormulario, 1, 1);
 
-        agregarEtiqueta(panelFormulario, "Teléfono:", 30, 194);
-        txtTelefono = crearCampo(panelFormulario, 165, 190, 305);
+        agregarEtiquetaGrid(panelFormulario, "Nombre:", 0, 2);
+        txtNombre = crearCampoGrid(panelFormulario, 1, 2);
 
-        agregarEtiqueta(panelFormulario, "Correo electrónico:", 30, 238);
-        txtCorreo = crearCampo(panelFormulario, 165, 234, 305);
+        agregarEtiquetaGrid(panelFormulario, "Apellido:", 0, 3);
+        txtApellido = crearCampoGrid(panelFormulario, 1, 3);
 
-        agregarEtiqueta(panelFormulario, "Dirección:", 30, 282);
-        txtDireccion = crearCampo(panelFormulario, 165, 278, 305);
+        agregarEtiquetaGrid(panelFormulario, "Teléfono:", 0, 4);
+        txtTelefono = crearCampoGrid(panelFormulario, 1, 4);
 
-        // COLUMNA DERECHA: DATOS LABORALES Y ACCESO
+        agregarEtiquetaGrid(panelFormulario, "Correo electrónico:", 0, 5);
+        txtCorreo = crearCampoGrid(panelFormulario, 1, 5);
 
-        agregarEtiqueta(panelFormulario, "Salario base:", 510, 62);
-        txtSalarioBase = crearCampo(panelFormulario, 665, 58, 305);
+        agregarEtiquetaGrid(panelFormulario, "Dirección:", 0, 6);
+        txtDireccion = crearCampoGrid(panelFormulario, 1, 6);
 
-        agregarEtiqueta(panelFormulario, "Meta mensual:", 510, 106);
-        txtMetaMensual = crearCampo(panelFormulario, 665, 102, 305);
+        // COLUMNA DERECHA
 
-        agregarEtiqueta(panelFormulario, "Comisión (%):", 510, 150);
-        txtComision = crearCampo(panelFormulario, 665, 146, 305);
+        agregarEtiquetaGrid(panelFormulario, "Salario base:", 2, 1);
+        txtSalarioBase = crearCampoGrid(panelFormulario, 3, 1);
 
-        agregarEtiqueta(panelFormulario, "Usuario:", 510, 194);
-        txtUsuario = crearCampo(panelFormulario, 665, 190, 305);
+        agregarEtiquetaGrid(panelFormulario, "Meta mensual:", 2, 2);
+        txtMetaMensual = crearCampoGrid(panelFormulario, 3, 2);
 
-        agregarEtiqueta(panelFormulario, "Contraseña:", 510, 238);
+        agregarEtiquetaGrid(panelFormulario, "Comisión (%):", 2, 3);
+        txtComision = crearCampoGrid(panelFormulario, 3, 3);
+
+        agregarEtiquetaGrid(panelFormulario, "Usuario:", 2, 4);
+        txtUsuario = crearCampoGrid(panelFormulario, 3, 4);
+
+        agregarEtiquetaGrid(panelFormulario, "Contraseña:", 2, 5);
 
         txtClave = new JPasswordField();
         configurarCampo(txtClave);
-        txtClave.setBounds(665, 234, 305, 30);
-        panelFormulario.add(txtClave);
+
+        GridBagConstraints gbcClave = new GridBagConstraints();
+        gbcClave.gridx = 3;
+        gbcClave.gridy = 5;
+        gbcClave.weightx = 1;
+        gbcClave.fill = GridBagConstraints.HORIZONTAL;
+        gbcClave.insets = new Insets(9, 5, 9, 18);
+        gbcClave.ipady = 10;
+
+        panelFormulario.add(txtClave, gbcClave);
 
         // VALIDACIONES AL ESCRIBIR
 
@@ -171,38 +209,68 @@ public class PanelComercial extends JPanel {
 
         // BOTONES
 
-        JButton btnRegistrar = new JButton("Registrar comercial");
-        btnRegistrar.setBounds(685, 455, 190, 40);
-        configurarBotonPrincipal(btnRegistrar);
-        add(btnRegistrar);
+        JPanel panelBotones = new JPanel(
+                new java.awt.FlowLayout(
+                        java.awt.FlowLayout.RIGHT, 10, 0
+                )
+        );
+        panelBotones.setBackground(FONDO);
+        panelBotones.setPreferredSize(new Dimension(0, 48));
 
-        JButton btnLimpiar = new JButton("Limpiar campos");
-        btnLimpiar.setBounds(890, 455, 135, 40);
+        JButton btnRegistrar = new JButton("Registrar comercial");
+        configurarBotonPrincipal(btnRegistrar);
+        btnRegistrar.setPreferredSize(new Dimension(190, 40));
+        panelBotones.add(btnRegistrar);
+
+        JButton btnLimpiar = new JButton("Limpiar");
         configurarBotonSecundario(btnLimpiar);
-        add(btnLimpiar);
+        btnLimpiar.setPreferredSize(new Dimension(135, 40));
+        panelBotones.add(btnLimpiar);
+
+        // PANEL SUPERIOR
+
+        JPanel panelSuperior = new JPanel(new BorderLayout(0, 8));
+        panelSuperior.setBackground(FONDO);
+
+        panelSuperior.add(panelFormulario, BorderLayout.CENTER);
+        panelSuperior.add(panelBotones, BorderLayout.SOUTH);
+
+        panelContenido.add(panelSuperior, BorderLayout.NORTH);
 
         // PANEL DE LA TABLA
 
-        JPanel panelTabla = new JPanel(null);
-        panelTabla.setBounds(25, 510, 1000, 170);
+        JPanel panelTabla = new JPanel(new BorderLayout(0, 8));
         panelTabla.setBackground(BLANCO);
-        panelTabla.setBorder(new LineBorder(BORDE, 1, true));
-        add(panelTabla);
+        panelTabla.setBorder(
+                new EmptyBorder(12, 18, 12, 18)
+        );
 
         JLabel lblTabla = new JLabel("Comerciales registrados");
-        lblTabla.setBounds(25, 10, 450, 28);
         lblTabla.setFont(new Font("SansSerif", Font.BOLD, 17));
         lblTabla.setForeground(AZUL_OSCURO);
-        panelTabla.add(lblTabla);
+        panelTabla.add(lblTabla, BorderLayout.NORTH);
 
         JScrollPane scrollPane = new JScrollPane();
-        scrollPane.setBounds(18, 45, 964, 110);
-        scrollPane.setBorder(new LineBorder(BORDE, 1));
-        panelTabla.add(scrollPane);
+        scrollPane.setBorder(new LineBorder(BORDE));
+
+        // EVITAR DESPLAZAMIENTO HORIZONTAL
+
+        scrollPane.setHorizontalScrollBarPolicy(
+                ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER
+        );
+
+        scrollPane.setVerticalScrollBarPolicy(
+                ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED
+        );
 
         tablaComerciales = new JTable();
         configurarTabla();
+
         scrollPane.setViewportView(tablaComerciales);
+
+        panelTabla.add(scrollPane, BorderLayout.CENTER);
+
+        panelContenido.add(panelTabla, BorderLayout.CENTER);
 
         // CARGAR DATOS
 
@@ -211,7 +279,6 @@ public class PanelComercial extends JPanel {
         // EVENTO REGISTRAR
 
         btnRegistrar.addActionListener(new ActionListener() {
-
             @Override
             public void actionPerformed(ActionEvent e) {
                 registrarComercial();
@@ -221,7 +288,6 @@ public class PanelComercial extends JPanel {
         // EVENTO LIMPIAR
 
         btnLimpiar.addActionListener(new ActionListener() {
-
             @Override
             public void actionPerformed(ActionEvent e) {
                 limpiarCampos();
@@ -229,38 +295,47 @@ public class PanelComercial extends JPanel {
         });
     }
 
-    // CREAR ETIQUETAS
+    // CREAR ETIQUETAS EN GRIDBAG
 
-    private void agregarEtiqueta(
+    private void agregarEtiquetaGrid(
             JPanel panel,
             String texto,
-            int x,
-            int y) {
+            int columna,
+            int fila) {
 
         JLabel etiqueta = new JLabel(texto);
-
-        etiqueta.setBounds(x, y, 130, 30);
-        etiqueta.setFont(new Font("SansSerif", Font.BOLD, 13));
+        etiqueta.setFont(new Font("SansSerif", Font.BOLD, 14));
         etiqueta.setForeground(TEXTO);
 
-        panel.add(etiqueta);
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.gridx = columna;
+        gbc.gridy = fila;
+        gbc.anchor = GridBagConstraints.WEST;
+        gbc.fill = GridBagConstraints.NONE;
+        gbc.insets = new Insets(9, 12, 9, 5);
+
+        panel.add(etiqueta, gbc);
     }
 
-    // CREAR CAMPOS
+    // CREAR CAMPOS EN GRIDBAG
 
-    private JTextField crearCampo(
+    private JTextField crearCampoGrid(
             JPanel panel,
-            int x,
-            int y,
-            int ancho) {
+            int columna,
+            int fila) {
 
         JTextField campo = new JTextField();
-
         configurarCampo(campo);
 
-        campo.setBounds(x, y, ancho, 30);
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.gridx = columna;
+        gbc.gridy = fila;
+        gbc.weightx = 1;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.insets = new Insets(9, 5, 9, 18);
+        gbc.ipady = 10;
 
-        panel.add(campo);
+        panel.add(campo, gbc);
 
         return campo;
     }
@@ -272,10 +347,8 @@ public class PanelComercial extends JPanel {
         campo.setFont(new Font("SansSerif", Font.PLAIN, 14));
         campo.setForeground(TEXTO);
         campo.setBackground(new Color(250, 252, 255));
-
         campo.setBorder(new LineBorder(BORDE, 1, true));
-
-        campo.setMargin(new java.awt.Insets(4, 10, 4, 10));
+        campo.setMargin(new Insets(4, 10, 4, 10));
     }
 
     // BOTON PRINCIPAL
@@ -319,7 +392,7 @@ public class PanelComercial extends JPanel {
         tablaComerciales.setForeground(TEXTO);
         tablaComerciales.setBackground(BLANCO);
 
-        tablaComerciales.setRowHeight(29);
+        tablaComerciales.setRowHeight(30);
         tablaComerciales.setShowVerticalLines(false);
         tablaComerciales.setShowHorizontalLines(true);
 
@@ -335,7 +408,14 @@ public class PanelComercial extends JPanel {
         );
 
         tablaComerciales.setFillsViewportHeight(true);
-        tablaComerciales.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        // AJUSTAR TODAS LAS COLUMNAS AL ANCHO DISPONIBLE
+
+        tablaComerciales.setAutoResizeMode(
+                JTable.AUTO_RESIZE_ALL_COLUMNS
+        );
+
+        // ENCABEZADO FIJO
 
         JTableHeader encabezado = tablaComerciales.getTableHeader();
 
@@ -345,8 +425,14 @@ public class PanelComercial extends JPanel {
                 new Font("SansSerif", Font.BOLD, 12)
         );
 
-        encabezado.setPreferredSize(new Dimension(0, 34));
+        encabezado.setPreferredSize(new Dimension(0, 36));
+
+        // IMPEDIR MOVER O REDIMENSIONAR COLUMNAS
+
         encabezado.setReorderingAllowed(false);
+        encabezado.setResizingAllowed(false);
+
+        // RENDERIZADO DE FILAS
 
         DefaultTableCellRenderer renderizador =
                 new DefaultTableCellRenderer() {
@@ -397,6 +483,24 @@ public class PanelComercial extends JPanel {
                 Object.class,
                 renderizador
         );
+
+        // ANCHOS PREFERIDOS DE LAS COLUMNAS
+
+        if (tablaComerciales.getColumnModel().getColumnCount() == 9) {
+
+            int[] anchos = {
+                90, 120, 130, 130, 110,
+                130, 110, 120, 90
+            };
+
+            for (int i = 0; i < anchos.length; i++) {
+
+                TableColumn columna =
+                        tablaComerciales.getColumnModel().getColumn(i);
+
+                columna.setPreferredWidth(anchos[i]);
+            }
+        }
     }
 
     // REGISTRAR COMERCIAL

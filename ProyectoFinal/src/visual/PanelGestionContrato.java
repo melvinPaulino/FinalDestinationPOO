@@ -1,3 +1,4 @@
+
 package visual;
 
 import java.awt.BorderLayout;
@@ -5,11 +6,12 @@ import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Insets;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Date;
 
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -21,6 +23,9 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+import javax.swing.border.EmptyBorder;
+import javax.swing.border.LineBorder;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
@@ -34,14 +39,24 @@ public class PanelGestionContrato extends JPanel {
 
     private static final long serialVersionUID = 1L;
 
-    private static final Color FONDO = new Color(245, 247, 250);
-    private static final Color AZUL_OSCURO = new Color(18, 43, 70);
-    private static final Color AZUL = new Color(31, 78, 121);
-    private static final Color AZUL_CLARO = new Color(230, 239, 248);
-    private static final Color VERDE = new Color(40, 167, 69);
-    private static final Color ROJO = new Color(220, 53, 69);
-    private static final Color NARANJA = new Color(230, 126, 34);
-    private static final Color GRIS = new Color(108, 117, 125);
+    // =====================================================
+    // PALETA DE COLORES
+    // =====================================================
+
+    private final Color FONDO = new Color(245, 247, 250);
+    private final Color AZUL_OSCURO = new Color(18, 43, 70);
+    private final Color AZUL = new Color(31, 78, 121);
+    private final Color AZUL_CLARO = new Color(230, 239, 248);
+    private final Color VERDE = new Color(40, 167, 69);
+    private final Color VERDE_CLARO = new Color(232, 245, 233);
+    private final Color ROJO = new Color(220, 53, 69);
+    private final Color ROJO_CLARO = new Color(255, 235, 238);
+    private final Color NARANJA = new Color(230, 126, 34);
+    private final Color NARANJA_CLARO = new Color(255, 243, 224);
+    private final Color GRIS = new Color(108, 117, 125);
+    private final Color BLANCO = Color.WHITE;
+    private final Color TEXTO = new Color(80, 85, 90);
+    private final Color BORDE = new Color(220, 224, 230);
 
     private Altice altice;
 
@@ -49,112 +64,291 @@ public class PanelGestionContrato extends JPanel {
     private JLabel lblResultados;
     private JTextField txtBuscar;
 
-    private SimpleDateFormat formatoFecha = new SimpleDateFormat("dd/MM/yyyy");
+    private SimpleDateFormat formatoFecha =
+            new SimpleDateFormat("dd/MM/yyyy");
 
     public PanelGestionContrato() {
 
         altice = Altice.getInstancia();
 
-        setPreferredSize(new Dimension(1050, 710));
-        setMinimumSize(new Dimension(1050, 710));
-        setLayout(null);
+        setPreferredSize(new Dimension(1476, 710));
+        setMinimumSize(new Dimension(1050, 650));
+        setLayout(new BorderLayout(0, 14));
         setBackground(FONDO);
+        setBorder(new EmptyBorder(15, 20, 15, 20));
 
-        // =========================
-        // TÍTULO
-        // =========================
+        construirInterfaz();
 
-        JPanel panelTitulo = new JPanel();
-        panelTitulo.setLayout(null);
+        cargarContratos();
+    }
+
+    // =====================================================
+    // CONSTRUIR INTERFAZ PRINCIPAL
+    // =====================================================
+
+    private void construirInterfaz() {
+
+        // ENCABEZADO
+
+        JPanel panelTitulo = new JPanel(null);
+
+        panelTitulo.setPreferredSize(new Dimension(0, 75));
         panelTitulo.setBackground(AZUL_OSCURO);
-        panelTitulo.setBounds(25, 18, 1000, 75);
-        add(panelTitulo);
 
-        JLabel lblTitulo = new JLabel("Gestión de contratos");
-        lblTitulo.setForeground(Color.WHITE);
-        lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 26));
-        lblTitulo.setBounds(25, 10, 500, 32);
-        panelTitulo.add(lblTitulo);
+        JLabel lblTitulo = new JLabel("GESTIÓN DE CONTRATOS");
+
+        lblTitulo.setFont(
+                new Font("SansSerif", Font.BOLD, 25)
+        );
+
+        lblTitulo.setForeground(BLANCO);
+        lblTitulo.setBounds(30, 12, 500, 32);
 
         JLabel lblSubtitulo = new JLabel(
-                "Consultar, modificar, suspender, reactivar, cancelar y eliminar contratos");
-        lblSubtitulo.setForeground(new Color(210, 220, 230));
-        lblSubtitulo.setFont(new Font("SansSerif", Font.PLAIN, 13));
-        lblSubtitulo.setBounds(27, 43, 850, 20);
+                "Consulta, modifica y administra los contratos registrados"
+        );
+
+        lblSubtitulo.setFont(
+                new Font("SansSerif", Font.PLAIN, 13)
+        );
+
+        lblSubtitulo.setForeground(
+                new Color(210, 225, 245)
+        );
+
+        lblSubtitulo.setBounds(32, 45, 800, 20);
+
+        panelTitulo.add(lblTitulo);
         panelTitulo.add(lblSubtitulo);
 
-        // =========================
-        // BÚSQUEDA
-        // =========================
+        add(panelTitulo, BorderLayout.NORTH);
 
-        JPanel panelBusqueda = new JPanel();
-        panelBusqueda.setLayout(null);
-        panelBusqueda.setBackground(Color.WHITE);
+        // CONTENIDO CENTRAL
+
+        JPanel panelContenido = new JPanel(
+                new BorderLayout(0, 14)
+        );
+
+        panelContenido.setOpaque(false);
+
+        add(panelContenido, BorderLayout.CENTER);
+
+        // =================================================
+        // PANEL DE BÚSQUEDA
+        // =================================================
+
+        JPanel panelBusqueda = new JPanel(
+                new BorderLayout(0, 8)
+        );
+
+        panelBusqueda.setBackground(BLANCO);
+
         panelBusqueda.setBorder(
-                BorderFactory.createLineBorder(new Color(220, 224, 230)));
-        panelBusqueda.setBounds(25, 110, 1000, 90);
-        add(panelBusqueda);
+                BorderFactory.createCompoundBorder(
+                        new LineBorder(BORDE, 1, true),
+                        new EmptyBorder(10, 16, 12, 16)
+                )
+        );
+
+        panelBusqueda.setPreferredSize(
+                new Dimension(0, 88)
+        );
 
         JLabel lblBuscar = new JLabel("Buscar contrato");
-        lblBuscar.setFont(new Font("SansSerif", Font.BOLD, 13));
+
+        lblBuscar.setFont(
+                new Font("SansSerif", Font.BOLD, 14)
+        );
+
         lblBuscar.setForeground(AZUL_OSCURO);
-        lblBuscar.setBounds(20, 13, 200, 20);
-        panelBusqueda.add(lblBuscar);
+
+        panelBusqueda.add(
+                lblBuscar,
+                BorderLayout.NORTH
+        );
+
+        // CONTROLES DE BÚSQUEDA
+
+        JPanel panelControlesBusqueda = new JPanel(
+                new BorderLayout(12, 0)
+        );
+
+        panelControlesBusqueda.setOpaque(false);
+
+        panelBusqueda.add(
+                panelControlesBusqueda,
+                BorderLayout.CENTER
+        );
 
         txtBuscar = new JTextField();
-        txtBuscar.setFont(new Font("SansSerif", Font.PLAIN, 13));
-        txtBuscar.setBounds(20, 38, 700, 32);
-        panelBusqueda.add(txtBuscar);
 
-        JButton btnLimpiar = new JButton("Limpiar");
-        btnLimpiar.setBounds(735, 38, 105, 32);
+        configurarCampo(txtBuscar);
+
+        txtBuscar.setPreferredSize(
+                new Dimension(0, 34)
+        );
+
+        txtBuscar.setToolTipText(
+                "Buscar por ID, cliente, plan, comercial o estado"
+        );
+
+        panelControlesBusqueda.add(
+                txtBuscar,
+                BorderLayout.CENTER
+        );
+
+        // ACCIONES DE BÚSQUEDA
+
+        JPanel panelAccionesBusqueda = new JPanel(
+                new GridBagLayout()
+        );
+
+        panelAccionesBusqueda.setOpaque(false);
+
+        JButton btnLimpiar = new JButton("Limpiar búsqueda");
+
         configurarBotonSecundario(btnLimpiar);
-        panelBusqueda.add(btnLimpiar);
+
+        btnLimpiar.setPreferredSize(
+                new Dimension(165, 32)
+        );
+
+        GridBagConstraints gbcBoton = new GridBagConstraints();
+
+        gbcBoton.gridx = 0;
+        gbcBoton.gridy = 0;
+        gbcBoton.insets = new Insets(0, 0, 0, 10);
+
+        panelAccionesBusqueda.add(
+                btnLimpiar,
+                gbcBoton
+        );
 
         lblResultados = new JLabel("0 contratos");
+
+        lblResultados.setFont(
+                new Font("SansSerif", Font.BOLD, 12)
+        );
+
         lblResultados.setForeground(GRIS);
-        lblResultados.setFont(new Font("SansSerif", Font.PLAIN, 12));
-        lblResultados.setHorizontalAlignment(JLabel.RIGHT);
-        lblResultados.setBounds(850, 38, 125, 32);
-        panelBusqueda.add(lblResultados);
 
-        // =========================
-        // LISTADO
-        // =========================
+        lblResultados.setHorizontalAlignment(
+                SwingConstants.RIGHT
+        );
 
-        JPanel panelListado = new JPanel();
-        panelListado.setLayout(null);
-        panelListado.setBackground(Color.WHITE);
+        GridBagConstraints gbcResultados =
+                new GridBagConstraints();
+
+        gbcResultados.gridx = 1;
+        gbcResultados.gridy = 0;
+
+        panelAccionesBusqueda.add(
+                lblResultados,
+                gbcResultados
+        );
+
+        panelControlesBusqueda.add(
+                panelAccionesBusqueda,
+                BorderLayout.EAST
+        );
+
+        btnLimpiar.addActionListener(e -> {
+            txtBuscar.setText("");
+            txtBuscar.requestFocus();
+        });
+
+        panelContenido.add(
+                panelBusqueda,
+                BorderLayout.NORTH
+        );
+
+        // =================================================
+        // PANEL DEL LISTADO
+        // =================================================
+
+        JPanel panelListado = new JPanel(
+                new BorderLayout(0, 8)
+        );
+
+        panelListado.setBackground(BLANCO);
+
         panelListado.setBorder(
-                BorderFactory.createLineBorder(new Color(220, 224, 230)));
-        panelListado.setBounds(25, 215, 1000, 465);
-        add(panelListado);
+                new LineBorder(BORDE, 1, true)
+        );
 
-        JLabel lblListado = new JLabel("Contratos registrados");
+        JLabel lblListado = new JLabel(
+                "Contratos registrados"
+        );
+
+        lblListado.setPreferredSize(
+                new Dimension(0, 42)
+        );
+
+        lblListado.setFont(
+                new Font("SansSerif", Font.BOLD, 17)
+        );
+
         lblListado.setForeground(AZUL_OSCURO);
-        lblListado.setFont(new Font("SansSerif", Font.BOLD, 15));
-        lblListado.setBounds(20, 15, 300, 25);
-        panelListado.add(lblListado);
 
-        JScrollPane scroll = new JScrollPane();
-        scroll.setBorder(null);
-        scroll.setBounds(15, 50, 970, 400);
-        panelListado.add(scroll);
+        lblListado.setBorder(
+                new EmptyBorder(5, 10, 5, 5)
+        );
+
+        panelListado.add(
+                lblListado,
+                BorderLayout.NORTH
+        );
+
+        // CONTENEDOR DE TARJETAS
 
         panelTarjetas = new JPanel();
+
         panelTarjetas.setLayout(
-                new BoxLayout(panelTarjetas, BoxLayout.Y_AXIS));
+                new BoxLayout(panelTarjetas, BoxLayout.Y_AXIS)
+        );
+
         panelTarjetas.setBackground(FONDO);
+
         panelTarjetas.setBorder(
-                BorderFactory.createEmptyBorder(5, 5, 5, 5));
+                new EmptyBorder(10, 12, 10, 12)
+        );
 
-        scroll.setViewportView(panelTarjetas);
+        // ÚNICO SCROLL DEL LISTADO
 
-        // =========================
-        // EVENTOS
-        // =========================
+        JScrollPane scrollTarjetas = new JScrollPane(
+                panelTarjetas
+        );
 
-        txtBuscar.getDocument().addDocumentListener(new DocumentListener() {
+        scrollTarjetas.setBorder(null);
+
+        scrollTarjetas.setHorizontalScrollBarPolicy(
+                JScrollPane.HORIZONTAL_SCROLLBAR_NEVER
+        );
+
+        scrollTarjetas.setVerticalScrollBarPolicy(
+                JScrollPane.VERTICAL_SCROLLBAR_ALWAYS
+        );
+
+        scrollTarjetas.getVerticalScrollBar().setUnitIncrement(16);
+
+        scrollTarjetas.getViewport().setBackground(FONDO);
+
+        panelListado.add(
+                scrollTarjetas,
+                BorderLayout.CENTER
+        );
+
+        panelContenido.add(
+                panelListado,
+                BorderLayout.CENTER
+        );
+
+        // =================================================
+        // BÚSQUEDA DINÁMICA
+        // =================================================
+
+        txtBuscar.getDocument().addDocumentListener(
+                new DocumentListener() {
 
             @Override
             public void insertUpdate(DocumentEvent e) {
@@ -171,251 +365,439 @@ public class PanelGestionContrato extends JPanel {
                 cargarContratos();
             }
         });
-
-        btnLimpiar.addActionListener(e -> {
-            txtBuscar.setText("");
-            cargarContratos();
-        });
-
-        cargarContratos();
     }
 
-    // ==========================================================
+    // =====================================================
     // CARGAR CONTRATOS
-    // ==========================================================
+    // =====================================================
 
     private void cargarContratos() {
 
         panelTarjetas.removeAll();
 
-        String busqueda = txtBuscar.getText().trim().toLowerCase();
+        String busqueda = txtBuscar.getText()
+                .trim()
+                .toLowerCase();
 
-        ArrayList<Contrato> contratos = altice.obtenerContratos();
+        ArrayList<Contrato> contratos =
+                altice.obtenerContratos();
 
         int encontrados = 0;
 
         for (Contrato contrato : contratos) {
 
-            String id = contrato.getIdContrato() != null
-                    ? contrato.getIdContrato().toLowerCase()
-                    : "";
+            if (coincideBusqueda(contrato, busqueda)) {
 
-            String cliente = contrato.getCliente() != null
-                    ? obtenerNombreCliente(contrato).toLowerCase()
-                    : "";
+                JPanel tarjeta = crearTarjetaContrato(contrato);
 
-            String plan = contrato.getPlan() != null
-                    ? contrato.getPlan().getNombre().toLowerCase()
-                    : "";
+                tarjeta.setAlignmentX(LEFT_ALIGNMENT);
 
-            String comercial = contrato.getComercialAsignado() != null
-                    ? obtenerNombreComercial(contrato).toLowerCase()
-                    : "";
+                panelTarjetas.add(tarjeta);
 
-            String estado = contrato.getEstadoContrato() != null
-                    ? contrato.getEstadoContrato().toLowerCase()
-                    : "";
+                panelTarjetas.add(
+                        Box.createVerticalStrut(10)
+                );
 
-            if (!id.contains(busqueda)
-                    && !cliente.contains(busqueda)
-                    && !plan.contains(busqueda)
-                    && !comercial.contains(busqueda)
-                    && !estado.contains(busqueda)) {
-                continue;
+                encontrados++;
             }
-
-            panelTarjetas.add(crearTarjetaContrato(contrato));
-            panelTarjetas.add(Box.createVerticalStrut(10));
-
-            encontrados++;
         }
 
         lblResultados.setText(
-                encontrados + (encontrados == 1 ? " contrato" : " contratos"));
+                encontrados
+                        + (encontrados == 1
+                                ? " contrato"
+                                : " contratos")
+        );
+
+        if (encontrados == 0) {
+
+            JLabel lblVacio = new JLabel(
+                    busqueda.isEmpty()
+                            ? "No hay contratos registrados."
+                            : "No se encontraron contratos con esa búsqueda."
+            );
+
+            lblVacio.setFont(
+                    new Font("SansSerif", Font.PLAIN, 15)
+            );
+
+            lblVacio.setForeground(GRIS);
+            lblVacio.setAlignmentX(CENTER_ALIGNMENT);
+
+            lblVacio.setBorder(
+                    new EmptyBorder(35, 10, 35, 10)
+            );
+
+            panelTarjetas.add(lblVacio);
+        }
 
         panelTarjetas.revalidate();
         panelTarjetas.repaint();
     }
 
-    // ==========================================================
-    // TARJETA
-    // ==========================================================
+    // =====================================================
+    // FILTRAR CONTRATOS
+    // =====================================================
+
+    private boolean coincideBusqueda(
+            Contrato contrato,
+            String busqueda) {
+
+        if (busqueda.isEmpty()) {
+            return true;
+        }
+
+        String id = contrato.getIdContrato() != null
+                ? contrato.getIdContrato().toLowerCase()
+                : "";
+
+        String cliente = obtenerNombreCliente(contrato)
+                .toLowerCase();
+
+        String plan = contrato.getPlan() != null
+                ? String.valueOf(contrato.getPlan().getNombre())
+                        .toLowerCase()
+                : "";
+
+        String comercial = obtenerNombreComercial(contrato)
+                .toLowerCase();
+
+        String estado = contrato.getEstadoContrato() != null
+                ? contrato.getEstadoContrato().toLowerCase()
+                : "";
+
+        return id.contains(busqueda)
+                || cliente.contains(busqueda)
+                || plan.contains(busqueda)
+                || comercial.contains(busqueda)
+                || estado.contains(busqueda);
+    }
+
+    // =====================================================
+    // CREAR TARJETA DE CONTRATO
+    // =====================================================
 
     private JPanel crearTarjetaContrato(Contrato contrato) {
 
-        JPanel tarjeta = new JPanel();
-        tarjeta.setLayout(null);
-        tarjeta.setBackground(Color.WHITE);
+        JPanel tarjeta = new JPanel(
+                new BorderLayout(15, 5)
+        );
 
-        tarjeta.setPreferredSize(new Dimension(930, 205));
-        tarjeta.setMinimumSize(new Dimension(930, 205));
-        tarjeta.setMaximumSize(new Dimension(930, 205));
+        tarjeta.setBackground(BLANCO);
+
+        tarjeta.setPreferredSize(
+                new Dimension(950, 205)
+        );
+
+        tarjeta.setMaximumSize(
+                new Dimension(Integer.MAX_VALUE, 205)
+        );
+
+        tarjeta.setMinimumSize(
+                new Dimension(700, 205)
+        );
 
         tarjeta.setBorder(
                 BorderFactory.createCompoundBorder(
-                        BorderFactory.createLineBorder(
-                                new Color(220, 224, 230)),
-                        BorderFactory.createEmptyBorder(
-                                5, 5, 5, 5)));
+                        new LineBorder(BORDE, 1, true),
+                        new EmptyBorder(12, 15, 12, 15)
+                )
+        );
 
-        // ID
+        // INFORMACIÓN DEL CONTRATO
 
-        JLabel lblId = new JLabel(contrato.getIdContrato());
+        JPanel panelInformacion = new JPanel(
+                new BorderLayout(5, 8)
+        );
+
+        panelInformacion.setBackground(BLANCO);
+
+        // ENCABEZADO DE LA TARJETA
+
+        JPanel panelSuperior = new JPanel(
+                new BorderLayout()
+        );
+
+        panelSuperior.setBackground(BLANCO);
+
+        JLabel lblId = new JLabel(
+                contrato.getIdContrato()
+        );
+
+        lblId.setFont(
+                new Font("SansSerif", Font.BOLD, 17)
+        );
+
         lblId.setForeground(AZUL_OSCURO);
-        lblId.setFont(new Font("SansSerif", Font.BOLD, 17));
-        lblId.setBounds(20, 15, 200, 25);
-        tarjeta.add(lblId);
 
-        // ESTADO
+        panelSuperior.add(
+                lblId,
+                BorderLayout.WEST
+        );
+
+        // ESTADO DEL CONTRATO
 
         JLabel lblEstado = new JLabel(
                 contrato.getEstadoContrato() != null
-                        ? contrato.getEstadoContrato().toUpperCase()
-                        : "SIN ESTADO");
+                        ? " " + contrato.getEstadoContrato().toUpperCase() + " "
+                        : " SIN ESTADO "
+        );
+
+        lblEstado.setFont(
+                new Font("SansSerif", Font.BOLD, 11)
+        );
 
         lblEstado.setOpaque(true);
-        lblEstado.setHorizontalAlignment(JLabel.CENTER);
-        lblEstado.setFont(new Font("SansSerif", Font.BOLD, 10));
-        lblEstado.setForeground(Color.WHITE);
+
+        lblEstado.setBorder(
+                new EmptyBorder(5, 9, 5, 9)
+        );
+
+        lblEstado.setForeground(BLANCO);
         lblEstado.setBackground(obtenerColorEstado(contrato));
-        lblEstado.setBounds(230, 16, 105, 23);
 
-        tarjeta.add(lblEstado);
+        panelSuperior.add(
+                lblEstado,
+                BorderLayout.EAST
+        );
 
-        // DATOS
+        panelInformacion.add(
+                panelSuperior,
+                BorderLayout.NORTH
+        );
 
-        String cliente = obtenerNombreCliente(contrato);
+        // DATOS DEL CONTRATO
+
+        JPanel panelDatos = new JPanel(
+                new GridLayout(3, 2, 15, 8)
+        );
+
+        panelDatos.setBackground(BLANCO);
+
         String plan = contrato.getPlan() != null
                 ? contrato.getPlan().getCodigo()
                         + " - "
                         + contrato.getPlan().getNombre()
                 : "Sin plan";
 
-        String comercial = obtenerNombreComercial(contrato);
+        agregarDato(
+                panelDatos,
+                "Cliente: ",
+                obtenerNombreCliente(contrato)
+        );
 
         agregarDato(
-                tarjeta,
-                "Cliente:",
-                cliente,
-                20, 50, 430);
+                panelDatos,
+                "Plan: ",
+                plan
+        );
 
         agregarDato(
-                tarjeta,
-                "Plan:",
-                plan,
-                20, 78, 430);
+                panelDatos,
+                "Comercial: ",
+                obtenerNombreComercial(contrato)
+        );
 
         agregarDato(
-                tarjeta,
-                "Comercial:",
-                comercial,
-                20, 106, 430);
+                panelDatos,
+                "Fecha inicial: ",
+                contrato.getFechaInicial() != null
+                        ? formatoFecha.format(contrato.getFechaInicial())
+                        : "Sin fecha"
+        );
 
         agregarDato(
-                tarjeta,
-                "Fecha inicial:",
-                formatoFecha.format(contrato.getFechaInicial()),
-                20, 134, 210);
+                panelDatos,
+                "Día de corte: ",
+                String.valueOf(contrato.getDiaCorte())
+        );
 
         agregarDato(
-                tarjeta,
-                "Día de corte:",
-                String.valueOf(contrato.getDiaCorte()),
-                235, 134, 210);
-
-        agregarDato(
-                tarjeta,
-                "Cargo mensual:",
+                panelDatos,
+                "Cargo mensual: ",
                 String.format(
                         "RD$ %.2f",
-                        contrato.getCargoFijoMensual()),
-                20, 162, 210);
+                        contrato.getCargoFijoMensual()
+                )
+        );
 
-        // =========================
-        // BOTONES
-        // =========================
+        panelInformacion.add(
+                panelDatos,
+                BorderLayout.CENTER
+        );
+
+        tarjeta.add(
+                panelInformacion,
+                BorderLayout.CENTER
+        );
+
+        // =================================================
+        // BOTONES DE ACCIÓN
+        // =================================================
+
+        JPanel panelBotones = new JPanel();
+
+        panelBotones.setLayout(
+                new BoxLayout(panelBotones, BoxLayout.Y_AXIS)
+        );
+
+        panelBotones.setBackground(BLANCO);
+
+        // MODIFICAR
 
         JButton btnModificar = new JButton("Modificar");
+
         configurarBotonPrincipal(btnModificar);
-        btnModificar.setBounds(650, 15, 115, 32);
-        tarjeta.add(btnModificar);
+        configurarDimensionBoton(btnModificar);
 
         btnModificar.addActionListener(
-                e -> modificarContrato(contrato));
+                e -> modificarContrato(contrato)
+        );
+
+        panelBotones.add(btnModificar);
+
+        panelBotones.add(
+                Box.createVerticalStrut(5)
+        );
+
+        // SUSPENDER / REACTIVAR
 
         JButton btnEstado;
 
         if (contrato.estaActivo()) {
 
             btnEstado = new JButton("Suspender");
+
             configurarBotonNaranja(btnEstado);
 
             btnEstado.addActionListener(
-                    e -> suspenderContrato(contrato));
+                    e -> suspenderContrato(contrato)
+            );
 
         } else if (contrato.estaSuspendido()) {
 
             btnEstado = new JButton("Reactivar");
+
             configurarBotonVerde(btnEstado);
 
             btnEstado.addActionListener(
-                    e -> reactivarContrato(contrato));
+                    e -> reactivarContrato(contrato)
+            );
 
         } else {
 
             btnEstado = new JButton("Cancelado");
+
             configurarBotonSecundario(btnEstado);
+
             btnEstado.setEnabled(false);
         }
 
-        btnEstado.setBounds(775, 15, 115, 32);
-        tarjeta.add(btnEstado);
+        configurarDimensionBoton(btnEstado);
+
+        panelBotones.add(btnEstado);
+
+        panelBotones.add(
+                Box.createVerticalStrut(5)
+        );
 
         // CANCELAR
 
         JButton btnCancelar = new JButton("Cancelar");
+
         configurarBotonPeligro(btnCancelar);
-        btnCancelar.setBounds(650, 58, 240, 32);
-        tarjeta.add(btnCancelar);
+        configurarDimensionBoton(btnCancelar);
 
         if (contrato.estaCancelado()) {
             btnCancelar.setEnabled(false);
         }
 
         btnCancelar.addActionListener(
-                e -> cancelarContrato(contrato));
+                e -> cancelarContrato(contrato)
+        );
+
+        panelBotones.add(btnCancelar);
+
+        panelBotones.add(
+                Box.createVerticalStrut(5)
+        );
 
         // ELIMINAR
 
         JButton btnEliminar = new JButton("Eliminar");
+
         configurarBotonPeligro(btnEliminar);
-        btnEliminar.setBounds(650, 101, 240, 32);
-        tarjeta.add(btnEliminar);
+        configurarDimensionBoton(btnEliminar);
 
         btnEliminar.addActionListener(
-                e -> eliminarContrato(contrato));
+                e -> eliminarContrato(contrato)
+        );
 
-        // SERVICIOS
+        panelBotones.add(btnEliminar);
 
-        JButton btnServicios = new JButton("Ver servicios del contrato");
+        panelBotones.add(
+                Box.createVerticalStrut(5)
+        );
+
+        // VER SERVICIOS
+
+        JButton btnServicios = new JButton(
+                "Ver servicios"
+        );
+
         configurarBotonSecundario(btnServicios);
-        btnServicios.setBounds(650, 144, 240, 32);
-        tarjeta.add(btnServicios);
+        configurarDimensionBoton(btnServicios);
 
         btnServicios.addActionListener(
-                e -> mostrarServiciosContrato(contrato));
+                e -> mostrarServiciosContrato(contrato)
+        );
+
+        panelBotones.add(btnServicios);
+
+        tarjeta.add(
+                panelBotones,
+                BorderLayout.EAST
+        );
 
         return tarjeta;
     }
 
-    // ==========================================================
-    // MODIFICAR
-    // ==========================================================
+    // =====================================================
+    // AGREGAR DATOS A LA TARJETA
+    // =====================================================
+
+    private void agregarDato(
+            JPanel panel,
+            String etiqueta,
+            String valor) {
+
+        JLabel lblDato = new JLabel(
+                "<html><b>"
+                        + etiqueta
+                        + "</b>"
+                        + (valor != null ? valor : "Sin información")
+                        + "</html>"
+        );
+
+        lblDato.setFont(
+                new Font("SansSerif", Font.PLAIN, 12)
+        );
+
+        lblDato.setForeground(TEXTO);
+
+        panel.add(lblDato);
+    }
+
+    // =====================================================
+    // MODIFICAR CONTRATO
+    // =====================================================
 
     private void modificarContrato(Contrato contrato) {
 
         ArrayList<Plan> planes = altice.getLosPlanes();
-        ArrayList<Comercial> empleados = altice.obtenerEmpleadosPorTipo(Comercial.class);
+
+        ArrayList<Comercial> empleados =
+                altice.obtenerEmpleadosPorTipo(Comercial.class);
 
         JComboBox<String> cmbPlan = new JComboBox<>();
         JComboBox<String> cmbComercial = new JComboBox<>();
@@ -431,7 +813,8 @@ public class PanelGestionContrato extends JPanel {
                 cmbPlan.addItem(
                         plan.getCodigo()
                                 + " - "
-                                + plan.getNombre());
+                                + plan.getNombre()
+                );
 
                 if (plan == contrato.getPlan()) {
                     indicePlan = cmbPlan.getItemCount() - 1;
@@ -451,9 +834,11 @@ public class PanelGestionContrato extends JPanel {
                                 + " - "
                                 + comercial.getNombre()
                                 + " "
-                                + comercial.getApellido());
+                                + comercial.getApellido()
+                );
 
                 if (comercial == contrato.getComercialAsignado()) {
+
                     indiceComercial =
                             cmbComercial.getItemCount() - 1;
                 }
@@ -468,11 +853,15 @@ public class PanelGestionContrato extends JPanel {
             cmbComercial.setSelectedIndex(indiceComercial);
         }
 
-        JTextField txtDiaCorte =
-                new JTextField(String.valueOf(contrato.getDiaCorte()));
+        JTextField txtDiaCorte = new JTextField(
+                String.valueOf(contrato.getDiaCorte())
+        );
+
+        configurarCampo(txtDiaCorte);
 
         JPanel panel = new JPanel(
-                new GridLayout(0, 1, 5, 5));
+                new GridLayout(0, 1, 5, 5)
+        );
 
         panel.add(new JLabel("Plan:"));
         panel.add(cmbPlan);
@@ -489,7 +878,8 @@ public class PanelGestionContrato extends JPanel {
                 "Modificar contrato "
                         + contrato.getIdContrato(),
                 JOptionPane.OK_CANCEL_OPTION,
-                JOptionPane.PLAIN_MESSAGE);
+                JOptionPane.PLAIN_MESSAGE
+        );
 
         if (opcion != JOptionPane.OK_OPTION) {
             return;
@@ -502,7 +892,8 @@ public class PanelGestionContrato extends JPanel {
                     this,
                     "Debe seleccionar un plan y un comercial.",
                     "Datos inválidos",
-                    JOptionPane.WARNING_MESSAGE);
+                    JOptionPane.WARNING_MESSAGE
+            );
 
             return;
         }
@@ -510,8 +901,10 @@ public class PanelGestionContrato extends JPanel {
         int diaCorte;
 
         try {
+
             diaCorte = Integer.parseInt(
-                    txtDiaCorte.getText().trim());
+                    txtDiaCorte.getText().trim()
+            );
 
         } catch (NumberFormatException e) {
 
@@ -519,7 +912,8 @@ public class PanelGestionContrato extends JPanel {
                     this,
                     "El día de corte debe ser un número entero.",
                     "Datos inválidos",
-                    JOptionPane.WARNING_MESSAGE);
+                    JOptionPane.WARNING_MESSAGE
+            );
 
             return;
         }
@@ -530,25 +924,26 @@ public class PanelGestionContrato extends JPanel {
                     this,
                     "El día de corte debe estar entre 1 y 28.",
                     "Datos inválidos",
-                    JOptionPane.WARNING_MESSAGE);
+                    JOptionPane.WARNING_MESSAGE
+            );
 
             return;
         }
 
-        String codigoPlan =
-                obtenerCodigoCombo(
-                        cmbPlan.getSelectedItem());
+        String codigoPlan = obtenerCodigoCombo(
+                cmbPlan.getSelectedItem()
+        );
 
-        String codigoComercial =
-                obtenerCodigoCombo(
-                        cmbComercial.getSelectedItem());
+        String codigoComercial = obtenerCodigoCombo(
+                cmbComercial.getSelectedItem()
+        );
 
-        boolean modificado =
-                altice.modificarContrato(
-                        contrato.getIdContrato(),
-                        codigoPlan,
-                        codigoComercial,
-                        diaCorte);
+        boolean modificado = altice.modificarContrato(
+                contrato.getIdContrato(),
+                codigoPlan,
+                codigoComercial,
+                diaCorte
+        );
 
         if (modificado) {
 
@@ -556,7 +951,8 @@ public class PanelGestionContrato extends JPanel {
                     this,
                     "Contrato modificado correctamente.",
                     "Operación exitosa",
-                    JOptionPane.INFORMATION_MESSAGE);
+                    JOptionPane.INFORMATION_MESSAGE
+            );
 
             cargarContratos();
 
@@ -565,16 +961,17 @@ public class PanelGestionContrato extends JPanel {
             JOptionPane.showMessageDialog(
                     this,
                     "No se pudo modificar el contrato.\n\n"
-                    + "Verifique que el plan y el comercial sean válidos "
-                    + "y que no exista otro contrato vigente con ese plan.",
+                            + "Verifique que el plan y el comercial sean válidos "
+                            + "y que no exista otro contrato vigente con ese plan.",
                     "Error",
-                    JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.ERROR_MESSAGE
+            );
         }
     }
 
-    // ==========================================================
-    // SUSPENDER
-    // ==========================================================
+    // =====================================================
+    // SUSPENDER CONTRATO
+    // =====================================================
 
     private void suspenderContrato(Contrato contrato) {
 
@@ -585,7 +982,8 @@ public class PanelGestionContrato extends JPanel {
                         + "El contrato quedará en estado SUSPENDIDO.",
                 "Suspender contrato",
                 JOptionPane.YES_NO_OPTION,
-                JOptionPane.WARNING_MESSAGE);
+                JOptionPane.WARNING_MESSAGE
+        );
 
         if (opcion != JOptionPane.YES_OPTION) {
             return;
@@ -598,7 +996,8 @@ public class PanelGestionContrato extends JPanel {
                     this,
                     "Contrato suspendido correctamente.",
                     "Operación exitosa",
-                    JOptionPane.INFORMATION_MESSAGE);
+                    JOptionPane.INFORMATION_MESSAGE
+            );
 
             cargarContratos();
 
@@ -608,13 +1007,14 @@ public class PanelGestionContrato extends JPanel {
                     this,
                     "No se pudo suspender el contrato.",
                     "Error",
-                    JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.ERROR_MESSAGE
+            );
         }
     }
 
-    // ==========================================================
-    // REACTIVAR
-    // ==========================================================
+    // =====================================================
+    // REACTIVAR CONTRATO
+    // =====================================================
 
     private void reactivarContrato(Contrato contrato) {
 
@@ -624,7 +1024,8 @@ public class PanelGestionContrato extends JPanel {
                         + "\"" + contrato.getIdContrato() + "\"?",
                 "Reactivar contrato",
                 JOptionPane.YES_NO_OPTION,
-                JOptionPane.QUESTION_MESSAGE);
+                JOptionPane.QUESTION_MESSAGE
+        );
 
         if (opcion != JOptionPane.YES_OPTION) {
             return;
@@ -637,7 +1038,8 @@ public class PanelGestionContrato extends JPanel {
                     this,
                     "Contrato reactivado correctamente.",
                     "Operación exitosa",
-                    JOptionPane.INFORMATION_MESSAGE);
+                    JOptionPane.INFORMATION_MESSAGE
+            );
 
             cargarContratos();
 
@@ -646,16 +1048,17 @@ public class PanelGestionContrato extends JPanel {
             JOptionPane.showMessageDialog(
                     this,
                     "No se pudo reactivar el contrato.\n\n"
-                    + "Verifique que el cliente esté activo "
-                    + "y que no tenga facturas vencidas.",
+                            + "Verifique que el cliente esté activo "
+                            + "y que no tenga facturas vencidas.",
                     "No se puede reactivar",
-                    JOptionPane.WARNING_MESSAGE);
+                    JOptionPane.WARNING_MESSAGE
+            );
         }
     }
 
-    // ==========================================================
-    // CANCELAR
-    // ==========================================================
+    // =====================================================
+    // CANCELAR CONTRATO
+    // =====================================================
 
     private void cancelarContrato(Contrato contrato) {
 
@@ -667,7 +1070,8 @@ public class PanelGestionContrato extends JPanel {
                         + "en el historial.",
                 "Cancelar contrato",
                 JOptionPane.YES_NO_OPTION,
-                JOptionPane.WARNING_MESSAGE);
+                JOptionPane.WARNING_MESSAGE
+        );
 
         if (opcion != JOptionPane.YES_OPTION) {
             return;
@@ -680,7 +1084,8 @@ public class PanelGestionContrato extends JPanel {
                     this,
                     "Contrato cancelado correctamente.",
                     "Operación exitosa",
-                    JOptionPane.INFORMATION_MESSAGE);
+                    JOptionPane.INFORMATION_MESSAGE
+            );
 
             cargarContratos();
 
@@ -690,13 +1095,14 @@ public class PanelGestionContrato extends JPanel {
                     this,
                     "No se pudo cancelar el contrato.",
                     "Error",
-                    JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.ERROR_MESSAGE
+            );
         }
     }
 
-    // ==========================================================
-    // ELIMINAR
-    // ==========================================================
+    // =====================================================
+    // ELIMINAR CONTRATO
+    // =====================================================
 
     private void eliminarContrato(Contrato contrato) {
 
@@ -708,7 +1114,8 @@ public class PanelGestionContrato extends JPanel {
                         + "no tiene facturas asociadas.",
                 "Eliminar contrato",
                 JOptionPane.YES_NO_OPTION,
-                JOptionPane.WARNING_MESSAGE);
+                JOptionPane.WARNING_MESSAGE
+        );
 
         if (opcion != JOptionPane.YES_OPTION) {
             return;
@@ -721,7 +1128,8 @@ public class PanelGestionContrato extends JPanel {
                     this,
                     "Contrato eliminado correctamente.",
                     "Operación exitosa",
-                    JOptionPane.INFORMATION_MESSAGE);
+                    JOptionPane.INFORMATION_MESSAGE
+            );
 
             cargarContratos();
 
@@ -734,19 +1142,21 @@ public class PanelGestionContrato extends JPanel {
                             + "El contrato debe conservarse como parte "
                             + "del historial.",
                     "Contrato en uso",
-                    JOptionPane.WARNING_MESSAGE);
+                    JOptionPane.WARNING_MESSAGE
+            );
         }
     }
 
-    // ==========================================================
-    // SERVICIOS
-    // ==========================================================
+    // =====================================================
+    // MOSTRAR SERVICIOS DEL CONTRATO
+    // =====================================================
 
     private void mostrarServiciosContrato(Contrato contrato) {
 
         ArrayList<logico.Servicio> servicios =
                 altice.obtenerServiciosContrato(
-                        contrato.getIdContrato());
+                        contrato.getIdContrato()
+                );
 
         if (servicios.isEmpty()) {
 
@@ -754,7 +1164,8 @@ public class PanelGestionContrato extends JPanel {
                     this,
                     "Este contrato no tiene servicios asociados.",
                     "Servicios",
-                    JOptionPane.INFORMATION_MESSAGE);
+                    JOptionPane.INFORMATION_MESSAGE
+            );
 
             return;
         }
@@ -776,7 +1187,8 @@ public class PanelGestionContrato extends JPanel {
             texto.append("  Precio: RD$ ")
                     .append(String.format(
                             "%.2f",
-                            servicio.getPrecio()))
+                            servicio.getPrecio()
+                    ))
                     .append("\n\n");
         }
 
@@ -784,12 +1196,13 @@ public class PanelGestionContrato extends JPanel {
                 this,
                 texto.toString(),
                 "Servicios del contrato",
-                JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.INFORMATION_MESSAGE
+        );
     }
 
-    // ==========================================================
+    // =====================================================
     // HELPERS
-    // ==========================================================
+    // =====================================================
 
     private String obtenerNombreCliente(Contrato contrato) {
 
@@ -810,8 +1223,7 @@ public class PanelGestionContrato extends JPanel {
             return "Sin comercial";
         }
 
-        Comercial comercial =
-                contrato.getComercialAsignado();
+        Comercial comercial = contrato.getComercialAsignado();
 
         return comercial.getCodigo()
                 + " - "
@@ -854,121 +1266,134 @@ public class PanelGestionContrato extends JPanel {
         return texto.trim();
     }
 
-    private void agregarDato(
-            JPanel panel,
-            String etiqueta,
-            String valor,
-            int x,
-            int y,
-            int ancho) {
+    // =====================================================
+    // CONFIGURAR DIMENSIONES DE BOTONES DE TARJETA
+    // =====================================================
 
-        JLabel lbl = new JLabel(
-                "<html><b>"
-                        + etiqueta
-                        + "</b> "
-                        + valor
-                        + "</html>");
+    private void configurarDimensionBoton(JButton boton) {
 
-        lbl.setFont(
-                new Font("SansSerif", Font.PLAIN, 11));
+        boton.setPreferredSize(
+                new Dimension(160, 30)
+        );
 
-        lbl.setForeground(
-                new Color(80, 85, 90));
+        boton.setMinimumSize(
+                new Dimension(160, 30)
+        );
 
-        lbl.setBounds(x, y, ancho, 25);
+        boton.setMaximumSize(
+                new Dimension(160, 30)
+        );
 
-        panel.add(lbl);
+        boton.setAlignmentX(CENTER_ALIGNMENT);
     }
 
-    private void configurarBotonPrincipal(
-            JButton boton) {
+    // =====================================================
+    // ESTILO DE CAMPOS
+    // =====================================================
+
+    private void configurarCampo(JTextField campo) {
+
+        campo.setFont(
+                new Font("SansSerif", Font.PLAIN, 13)
+        );
+
+        campo.setForeground(TEXTO);
+        campo.setBackground(BLANCO);
+
+        campo.setBorder(
+                BorderFactory.createCompoundBorder(
+                        new LineBorder(BORDE, 1, true),
+                        new EmptyBorder(5, 8, 5, 8)
+                )
+        );
+    }
+
+    // =====================================================
+    // ESTILO DE BOTONES
+    // =====================================================
+
+    private void configurarBotonPrincipal(JButton boton) {
 
         boton.setFont(
-                new Font("SansSerif", Font.BOLD, 11));
+                new Font("SansSerif", Font.BOLD, 12)
+        );
 
-        boton.setForeground(Color.WHITE);
+        boton.setForeground(BLANCO);
         boton.setBackground(AZUL);
         boton.setFocusPainted(false);
         boton.setBorderPainted(false);
-        boton.setMargin(
-                new Insets(2, 8, 2, 8));
+        boton.setOpaque(true);
 
         boton.setCursor(
-                new Cursor(Cursor.HAND_CURSOR));
+                new Cursor(Cursor.HAND_CURSOR)
+        );
     }
 
-    private void configurarBotonSecundario(
-            JButton boton) {
+    private void configurarBotonSecundario(JButton boton) {
 
         boton.setFont(
-                new Font("SansSerif", Font.BOLD, 11));
+                new Font("SansSerif", Font.BOLD, 11)
+        );
 
         boton.setForeground(AZUL_OSCURO);
         boton.setBackground(AZUL_CLARO);
         boton.setFocusPainted(false);
-
-        boton.setBorder(
-                BorderFactory.createLineBorder(
-                        new Color(190, 205, 220)));
-
-        boton.setMargin(
-                new Insets(2, 8, 2, 8));
+        boton.setBorderPainted(false);
+        boton.setOpaque(true);
 
         boton.setCursor(
-                new Cursor(Cursor.HAND_CURSOR));
+                new Cursor(Cursor.HAND_CURSOR)
+        );
     }
 
-    private void configurarBotonPeligro(
-            JButton boton) {
+    private void configurarBotonPeligro(JButton boton) {
 
         boton.setFont(
-                new Font("SansSerif", Font.BOLD, 11));
+                new Font("SansSerif", Font.BOLD, 11)
+        );
 
-        boton.setForeground(Color.WHITE);
-        boton.setBackground(ROJO);
+        boton.setForeground(ROJO);
+        boton.setBackground(ROJO_CLARO);
         boton.setFocusPainted(false);
         boton.setBorderPainted(false);
-
-        boton.setMargin(
-                new Insets(2, 8, 2, 8));
+        boton.setOpaque(true);
 
         boton.setCursor(
-                new Cursor(Cursor.HAND_CURSOR));
+                new Cursor(Cursor.HAND_CURSOR)
+        );
     }
 
-    private void configurarBotonVerde(
-            JButton boton) {
+    private void configurarBotonVerde(JButton boton) {
 
         boton.setFont(
-                new Font("SansSerif", Font.BOLD, 11));
+                new Font("SansSerif", Font.BOLD, 11)
+        );
 
-        boton.setForeground(Color.WHITE);
-        boton.setBackground(VERDE);
+        boton.setForeground(VERDE);
+        boton.setBackground(VERDE_CLARO);
         boton.setFocusPainted(false);
         boton.setBorderPainted(false);
-
-        boton.setMargin(
-                new Insets(2, 8, 2, 8));
+        boton.setOpaque(true);
 
         boton.setCursor(
-                new Cursor(Cursor.HAND_CURSOR));
+                new Cursor(Cursor.HAND_CURSOR)
+        );
     }
 
-    private void configurarBotonNaranja(
-            JButton boton) {
+    private void configurarBotonNaranja(JButton boton) {
 
         boton.setFont(
-                new Font("SansSerif", Font.BOLD, 11));
+                new Font("SansSerif", Font.BOLD, 11)
+        );
 
-        boton.setForeground(Color.WHITE);
-        boton.setBackground(NARANJA);
+        boton.setForeground(NARANJA);
+        boton.setBackground(NARANJA_CLARO);
         boton.setFocusPainted(false);
         boton.setBorderPainted(false);
-
-        boton.setMargin(
-                new Insets(2, 8, 2, 8));
+        boton.setOpaque(true);
 
         boton.setCursor(
-                new Cursor(Cursor.HAND_CURSOR));
+                new Cursor(Cursor.HAND_CURSOR)
+        );
     }
 }

@@ -1,9 +1,13 @@
+
 package visual;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Insets;
 import java.util.ArrayList;
@@ -17,7 +21,6 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
-import javax.swing.JTextArea;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
@@ -29,1115 +32,1034 @@ import logico.Servicio;
 
 public class PanelGestionServicio extends JPanel {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	// =====================================================
-	// PALETA DE COLORES
-	// =====================================================
+    // =====================================================
+    // PALETA DE COLORES
+    // =====================================================
 
-	private final Color AZUL_OSCURO = new Color(13, 71, 161);
-	private final Color AZUL = new Color(25, 118, 210);
-	private final Color AZUL_CLARO = new Color(227, 242, 253);
+    private final Color AZUL_OSCURO = new Color(13, 71, 161);
+    private final Color AZUL = new Color(25, 118, 210);
+    private final Color AZUL_CLARO = new Color(227, 242, 253);
+    private final Color FONDO = new Color(243, 247, 252);
+    private final Color BLANCO = Color.WHITE;
+    private final Color TEXTO = new Color(45, 55, 72);
+    private final Color GRIS = new Color(110, 120, 135);
+    private final Color BORDE = new Color(210, 222, 235);
+    private final Color ROJO = new Color(198, 40, 40);
+    private final Color ROJO_CLARO = new Color(255, 235, 238);
+    private final Color VERDE = new Color(46, 125, 50);
+    private final Color VERDE_CLARO = new Color(232, 245, 233);
 
-	private final Color FONDO = new Color(243, 247, 252);
-	private final Color BLANCO = Color.WHITE;
-	private final Color TEXTO = new Color(45, 55, 72);
-	private final Color GRIS = new Color(110, 120, 135);
-	private final Color BORDE = new Color(210, 222, 235);
+    private Altice altice;
 
-	private final Color ROJO = new Color(198, 40, 40);
-	private final Color ROJO_CLARO = new Color(255, 235, 238);
+    private JTextField txtBuscar;
+    private JPanel panelTarjetas;
+    private JLabel lblCantidad;
 
-	private final Color VERDE = new Color(46, 125, 50);
-	private final Color VERDE_CLARO = new Color(232, 245, 233);
+    // =====================================================
+    // CONSTRUCTOR
+    // =====================================================
 
-	private Altice altice;
+    public PanelGestionServicio() {
 
-	private JTextField txtBuscar;
-	private JPanel panelTarjetas;
-	private JLabel lblCantidad;
+        altice = Altice.getInstancia();
 
-	/**
-	 * Create the panel.
-	 */
-	public PanelGestionServicio() {
+        setPreferredSize(new Dimension(1476, 710));
+        setMinimumSize(new Dimension(1050, 650));
 
-		altice = Altice.getInstancia();
+        setLayout(new BorderLayout(0, 14));
+        setBackground(FONDO);
 
-		setPreferredSize(new Dimension(1050, 710));
-		setMinimumSize(new Dimension(1050, 710));
-		setLayout(null);
-		setBackground(FONDO);
+        setBorder(new EmptyBorder(15, 20, 15, 20));
 
-		construirInterfaz();
+        construirInterfaz();
 
-		cargarServicios();
-	}
+        cargarServicios();
+    }
 
-	// =====================================================
-	// CONSTRUIR INTERFAZ
-	// =====================================================
+    // =====================================================
+    // CONSTRUIR INTERFAZ PRINCIPAL
+    // =====================================================
 
-	private void construirInterfaz() {
+    private void construirInterfaz() {
 
-		// -------------------------------------------------
-		// ENCABEZADO
-		// -------------------------------------------------
+        // ENCABEZADO
 
-		JPanel panelTitulo = new JPanel(null);
-		panelTitulo.setBounds(25, 18, 1000, 75);
-		panelTitulo.setBackground(AZUL_OSCURO);
+        JPanel panelTitulo = new JPanel(null);
 
-		add(panelTitulo);
+        panelTitulo.setPreferredSize(new Dimension(0, 75));
+        panelTitulo.setBackground(AZUL_OSCURO);
 
-		JLabel lblTitulo = new JLabel("GESTIÓN DE SERVICIOS");
-		lblTitulo.setBounds(30, 12, 500, 32);
-		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 25));
-		lblTitulo.setForeground(BLANCO);
+        JLabel lblTitulo = new JLabel("GESTIÓN DE SERVICIOS");
 
-		panelTitulo.add(lblTitulo);
+        lblTitulo.setBounds(30, 12, 500, 32);
+        lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 25));
+        lblTitulo.setForeground(BLANCO);
 
-		JLabel lblSubtitulo = new JLabel(
-				"Consulta, modifica y administra los servicios registrados"
-		);
+        panelTitulo.add(lblTitulo);
 
-		lblSubtitulo.setBounds(32, 45, 700, 20);
-		lblSubtitulo.setFont(new Font("SansSerif", Font.PLAIN, 13));
-		lblSubtitulo.setForeground(new Color(210, 225, 245));
+        JLabel lblSubtitulo = new JLabel(
+                "Consulta, modifica y administra los servicios registrados"
+        );
 
-		panelTitulo.add(lblSubtitulo);
+        lblSubtitulo.setBounds(32, 45, 700, 20);
+        lblSubtitulo.setFont(new Font("SansSerif", Font.PLAIN, 13));
+        lblSubtitulo.setForeground(new Color(210, 225, 245));
 
-		// -------------------------------------------------
-		// PANEL DE BÚSQUEDA
-		// -------------------------------------------------
+        panelTitulo.add(lblSubtitulo);
 
-		JPanel panelBusqueda = new JPanel(null);
+        add(panelTitulo, BorderLayout.NORTH);
 
-		panelBusqueda.setBounds(25, 110, 1000, 90);
-		panelBusqueda.setBackground(BLANCO);
-		panelBusqueda.setBorder(
-				new LineBorder(BORDE, 1, true)
-		);
+        // CONTENEDOR CENTRAL
 
-		add(panelBusqueda);
+        JPanel panelContenido = new JPanel(new BorderLayout(0, 14));
 
-		JLabel lblBuscar = new JLabel("Buscar servicio");
+        panelContenido.setOpaque(false);
 
-		lblBuscar.setBounds(22, 12, 300, 25);
-		lblBuscar.setFont(new Font("SansSerif", Font.BOLD, 15));
-		lblBuscar.setForeground(AZUL_OSCURO);
+        add(panelContenido, BorderLayout.CENTER);
 
-		panelBusqueda.add(lblBuscar);
+        // PANEL DE BÚSQUEDA
 
-		txtBuscar = new JTextField();
+        JPanel panelBusqueda = new JPanel(new BorderLayout(0, 8));
 
-		txtBuscar.setBounds(22, 43, 650, 30);
-		configurarCampo(txtBuscar);
+        panelBusqueda.setBackground(BLANCO);
 
-		txtBuscar.setToolTipText(
-				"Buscar por código, nombre, descripción o precio"
-		);
+        panelBusqueda.setBorder(
+                BorderFactory.createCompoundBorder(
+                        new LineBorder(BORDE, 1, true),
+                        new EmptyBorder(10, 16, 12, 16)
+                )
+        );
 
-		panelBusqueda.add(txtBuscar);
+        panelBusqueda.setPreferredSize(new Dimension(0, 88));
 
-		JButton btnLimpiar = new JButton("Limpiar búsqueda");
+        panelContenido.add(panelBusqueda, BorderLayout.NORTH);
 
-		btnLimpiar.setBounds(690, 43, 165, 30);
-		configurarBotonSecundario(btnLimpiar);
+        JLabel lblBuscar = new JLabel("Buscar servicio");
 
-		panelBusqueda.add(btnLimpiar);
+        lblBuscar.setFont(new Font("SansSerif", Font.BOLD, 15));
+        lblBuscar.setForeground(AZUL_OSCURO);
 
-		lblCantidad = new JLabel("Resultados: 0");
+        panelBusqueda.add(lblBuscar, BorderLayout.NORTH);
 
-		lblCantidad.setBounds(855, 43, 135, 30);
-		lblCantidad.setFont(new Font("SansSerif", Font.BOLD, 11));
-		lblCantidad.setForeground(GRIS);
-		lblCantidad.setHorizontalAlignment(SwingConstants.RIGHT);
+        // CONTROLES DE BÚSQUEDA
 
-		panelBusqueda.add(lblCantidad);
+        JPanel panelControlesBusqueda = new JPanel(
+                new BorderLayout(12, 0)
+        );
 
-		btnLimpiar.addActionListener(e -> {
-			txtBuscar.setText("");
-			txtBuscar.requestFocus();
-		});
+        panelControlesBusqueda.setOpaque(false);
 
-		// -------------------------------------------------
-		// PANEL DEL LISTADO
-		// -------------------------------------------------
+        panelBusqueda.add(
+                panelControlesBusqueda,
+                BorderLayout.CENTER
+        );
 
-		JPanel panelListado = new JPanel(new BorderLayout());
+        txtBuscar = new JTextField();
 
-		panelListado.setBounds(25, 215, 1000, 465);
-		panelListado.setBackground(BLANCO);
-		panelListado.setBorder(
-				new LineBorder(BORDE, 1, true)
-		);
+        configurarCampo(txtBuscar);
 
-		add(panelListado);
+        txtBuscar.setToolTipText(
+                "Buscar por código, nombre, descripción o precio"
+        );
 
-		JLabel lblListado = new JLabel("  Servicios registrados");
+        panelControlesBusqueda.add(
+                txtBuscar,
+                BorderLayout.CENTER
+        );
 
-		lblListado.setPreferredSize(new Dimension(980, 42));
-		lblListado.setFont(new Font("SansSerif", Font.BOLD, 17));
-		lblListado.setForeground(AZUL_OSCURO);
-		lblListado.setBorder(
-				new EmptyBorder(5, 10, 5, 5)
-		);
+        // ACCIONES DE BÚSQUEDA
 
-		panelListado.add(lblListado, BorderLayout.NORTH);
+        JPanel panelAccionesBusqueda = new JPanel(
+                new GridBagLayout()
+        );
 
-		// -------------------------------------------------
-		// CONTENEDOR DE TARJETAS
-		// -------------------------------------------------
+        panelAccionesBusqueda.setOpaque(false);
 
-		panelTarjetas = new JPanel();
+        JButton btnLimpiar = new JButton("Limpiar búsqueda");
 
-		panelTarjetas.setLayout(
-				new BoxLayout(panelTarjetas, BoxLayout.Y_AXIS)
-		);
+        configurarBotonSecundario(btnLimpiar);
 
-		panelTarjetas.setBackground(FONDO);
-		panelTarjetas.setBorder(
-				new EmptyBorder(10, 12, 10, 12)
-		);
+        btnLimpiar.setPreferredSize(new Dimension(165, 32));
 
-		JScrollPane scrollPane = new JScrollPane(panelTarjetas);
+        GridBagConstraints gbcLimpiar = new GridBagConstraints();
 
-		scrollPane.setBorder(null);
-		scrollPane.getVerticalScrollBar().setUnitIncrement(16);
-		scrollPane.getViewport().setBackground(FONDO);
+        gbcLimpiar.gridx = 0;
+        gbcLimpiar.gridy = 0;
+        gbcLimpiar.insets = new Insets(0, 0, 0, 10);
 
-		panelListado.add(scrollPane, BorderLayout.CENTER);
+        panelAccionesBusqueda.add(btnLimpiar, gbcLimpiar);
 
-		// -------------------------------------------------
-		// BÚSQUEDA DINÁMICA
-		// -------------------------------------------------
+        lblCantidad = new JLabel("Resultados: 0");
 
-		txtBuscar.getDocument().addDocumentListener(
-				new DocumentListener() {
+        lblCantidad.setFont(
+                new Font("SansSerif", Font.BOLD, 11)
+        );
 
-					@Override
-					public void insertUpdate(DocumentEvent e) {
-						cargarServicios();
-					}
+        lblCantidad.setForeground(GRIS);
 
-					@Override
-					public void removeUpdate(DocumentEvent e) {
-						cargarServicios();
-					}
+        lblCantidad.setHorizontalAlignment(SwingConstants.RIGHT);
 
-					@Override
-					public void changedUpdate(DocumentEvent e) {
-						cargarServicios();
-					}
-				}
-		);
-	}
+        GridBagConstraints gbcCantidad = new GridBagConstraints();
 
-	// =====================================================
-	// CARGAR SERVICIOS
-	// =====================================================
+        gbcCantidad.gridx = 1;
+        gbcCantidad.gridy = 0;
 
-	private void cargarServicios() {
+        panelAccionesBusqueda.add(lblCantidad, gbcCantidad);
 
-		panelTarjetas.removeAll();
+        panelControlesBusqueda.add(
+                panelAccionesBusqueda,
+                BorderLayout.EAST
+        );
 
-		ArrayList<Servicio> servicios = altice.obtenerServicios();
+        // EVENTO LIMPIAR
 
-		String busqueda = txtBuscar.getText()
-				.trim()
-				.toLowerCase();
+        btnLimpiar.addActionListener(e -> {
+            txtBuscar.setText("");
+            txtBuscar.requestFocus();
+        });
 
-		int encontrados = 0;
+        // PANEL DEL LISTADO
 
-		for (Servicio servicio : servicios) {
+        JPanel panelListado = new JPanel(
+                new BorderLayout(0, 8)
+        );
 
-			if (coincideBusqueda(servicio, busqueda)) {
+        panelListado.setBackground(BLANCO);
+        panelListado.setBorder(new LineBorder(BORDE, 1, true));
 
-				JPanel tarjeta = crearTarjetaServicio(servicio);
+        panelContenido.add(
+                panelListado,
+                BorderLayout.CENTER
+        );
 
-				tarjeta.setAlignmentX(LEFT_ALIGNMENT);
+        JLabel lblListado = new JLabel("  Servicios registrados");
 
-				panelTarjetas.add(tarjeta);
-				panelTarjetas.add(Box.createVerticalStrut(10));
+        lblListado.setPreferredSize(new Dimension(0, 42));
+        lblListado.setFont(new Font("SansSerif", Font.BOLD, 17));
+        lblListado.setForeground(AZUL_OSCURO);
+        lblListado.setBorder(new EmptyBorder(5, 10, 5, 5));
 
-				encontrados++;
-			}
-		}
+        panelListado.add(lblListado, BorderLayout.NORTH);
 
-		lblCantidad.setText(
-				"Resultados: " + encontrados
-		);
+        // CONTENEDOR DE TARJETAS
 
-		if (encontrados == 0) {
+        panelTarjetas = new JPanel();
 
-			JLabel lblVacio = new JLabel(
-					busqueda.isEmpty()
-							? "No hay servicios registrados."
-							: "No se encontraron servicios con esa búsqueda."
-			);
+        panelTarjetas.setLayout(
+                new BoxLayout(panelTarjetas, BoxLayout.Y_AXIS)
+        );
 
-			lblVacio.setFont(
-					new Font("SansSerif", Font.PLAIN, 15)
-			);
+        panelTarjetas.setBackground(FONDO);
+        panelTarjetas.setBorder(new EmptyBorder(10, 12, 10, 12));
 
-			lblVacio.setForeground(GRIS);
-			lblVacio.setAlignmentX(CENTER_ALIGNMENT);
+        // ÚNICO SCROLL: TARJETAS
 
-			lblVacio.setBorder(
-					new EmptyBorder(35, 10, 35, 10)
-			);
+        JScrollPane scrollPane = new JScrollPane(panelTarjetas);
 
-			panelTarjetas.add(lblVacio);
-		}
+        scrollPane.setBorder(null);
 
-		panelTarjetas.revalidate();
-		panelTarjetas.repaint();
-	}
+        scrollPane.setVerticalScrollBarPolicy(
+                JScrollPane.VERTICAL_SCROLLBAR_ALWAYS
+        );
 
-	// =====================================================
-	// FILTRAR SERVICIOS
-	// =====================================================
+        scrollPane.setHorizontalScrollBarPolicy(
+                JScrollPane.HORIZONTAL_SCROLLBAR_NEVER
+        );
 
-	private boolean coincideBusqueda(
-			Servicio servicio,
-			String busqueda) {
+        scrollPane.getVerticalScrollBar().setUnitIncrement(16);
 
-		if (busqueda.isEmpty()) {
-			return true;
-		}
+        scrollPane.getViewport().setBackground(FONDO);
 
-		return contiene(servicio.getCodigo(), busqueda)
-				|| contiene(servicio.getNombre(), busqueda)
-				|| contiene(servicio.getDescripcion(), busqueda)
-				|| contiene(String.valueOf(servicio.getPrecio()), busqueda);
-	}
+        panelListado.add(scrollPane, BorderLayout.CENTER);
 
-	private boolean contiene(
-			String valor,
-			String busqueda) {
+        // BÚSQUEDA DINÁMICA
 
-		if (valor == null) {
-			return false;
-		}
+        txtBuscar.getDocument().addDocumentListener(
+                new DocumentListener() {
 
-		return valor.toLowerCase().contains(busqueda);
-	}
+                    @Override
+                    public void insertUpdate(DocumentEvent e) {
+                        cargarServicios();
+                    }
 
-	// =====================================================
-	// CREAR TARJETA DE SERVICIO
-	// =====================================================
+                    @Override
+                    public void removeUpdate(DocumentEvent e) {
+                        cargarServicios();
+                    }
 
-	private JPanel crearTarjetaServicio(Servicio servicio) {
+                    @Override
+                    public void changedUpdate(DocumentEvent e) {
+                        cargarServicios();
+                    }
+                }
+        );
+    }
 
-		JPanel tarjeta = new JPanel(
-				new BorderLayout(15, 5)
-		);
+    // =====================================================
+    // CARGAR SERVICIOS
+    // =====================================================
 
-		tarjeta.setBackground(BLANCO);
+    private void cargarServicios() {
 
-		tarjeta.setPreferredSize(
-				new Dimension(950, 160)
-		);
+        panelTarjetas.removeAll();
 
-		tarjeta.setMaximumSize(
-				new Dimension(Integer.MAX_VALUE, 160)
-		);
+        ArrayList<Servicio> servicios = altice.obtenerServicios();
 
-		tarjeta.setMinimumSize(
-				new Dimension(700, 160)
-		);
+        String busqueda = txtBuscar.getText()
+                .trim()
+                .toLowerCase();
 
-		tarjeta.setBorder(
-				BorderFactory.createCompoundBorder(
-						new LineBorder(BORDE, 1, true),
-						new EmptyBorder(12, 15, 12, 15)
-				)
-		);
+        int encontrados = 0;
 
-		// -------------------------------------------------
-		// INFORMACIÓN
-		// -------------------------------------------------
+        for (Servicio servicio : servicios) {
 
-		JPanel panelInformacion = new JPanel(
-				new BorderLayout(5, 8)
-		);
+            if (coincideBusqueda(servicio, busqueda)) {
 
-		panelInformacion.setBackground(BLANCO);
+                JPanel tarjeta = crearTarjetaServicio(servicio);
 
-		// -------------------------------------------------
-		// PARTE SUPERIOR
-		// -------------------------------------------------
+                tarjeta.setAlignmentX(LEFT_ALIGNMENT);
 
-		JPanel panelSuperior = new JPanel(
-				new BorderLayout()
-		);
+                panelTarjetas.add(tarjeta);
+                panelTarjetas.add(Box.createVerticalStrut(10));
 
-		panelSuperior.setBackground(BLANCO);
+                encontrados++;
+            }
+        }
 
-		JLabel lblNombre = new JLabel(
-				servicio.getNombre()
-		);
+        lblCantidad.setText("Resultados: " + encontrados);
 
-		lblNombre.setFont(
-				new Font("SansSerif", Font.BOLD, 17)
-		);
+        if (encontrados == 0) {
 
-		lblNombre.setForeground(AZUL_OSCURO);
+            JLabel lblVacio = new JLabel(
+                    busqueda.isEmpty()
+                            ? "No hay servicios registrados."
+                            : "No se encontraron servicios con esa búsqueda."
+            );
 
-		panelSuperior.add(
-				lblNombre,
-				BorderLayout.WEST
-		);
+            lblVacio.setFont(
+                    new Font("SansSerif", Font.PLAIN, 15)
+            );
 
-		// ESTADO
+            lblVacio.setForeground(GRIS);
+            lblVacio.setAlignmentX(CENTER_ALIGNMENT);
 
-		JLabel lblEstado = new JLabel(
-				servicio.isEstado()
-						? " ACTIVO "
-						: " INACTIVO "
-		);
+            lblVacio.setBorder(
+                    new EmptyBorder(35, 10, 35, 10)
+            );
 
-		lblEstado.setFont(
-				new Font("SansSerif", Font.BOLD, 11)
-		);
+            panelTarjetas.add(lblVacio);
+        }
 
-		lblEstado.setOpaque(true);
+        panelTarjetas.revalidate();
+        panelTarjetas.repaint();
+    }
 
-		lblEstado.setBorder(
-				new EmptyBorder(5, 9, 5, 9)
-		);
+    // =====================================================
+    // FILTRAR SERVICIOS
+    // =====================================================
 
-		if (servicio.isEstado()) {
+    private boolean coincideBusqueda(
+            Servicio servicio,
+            String busqueda
+    ) {
 
-			lblEstado.setBackground(VERDE_CLARO);
-			lblEstado.setForeground(VERDE);
+        if (busqueda.isEmpty()) {
+            return true;
+        }
 
-		} else {
+        return contiene(servicio.getCodigo(), busqueda)
+                || contiene(servicio.getNombre(), busqueda)
+                || contiene(servicio.getDescripcion(), busqueda)
+                || contiene(String.valueOf(servicio.getPrecio()), busqueda);
+    }
 
-			lblEstado.setBackground(ROJO_CLARO);
-			lblEstado.setForeground(ROJO);
-		}
+    private boolean contiene(String valor, String busqueda) {
 
-		panelSuperior.add(
-				lblEstado,
-				BorderLayout.EAST
-		);
+        if (valor == null) {
+            return false;
+        }
 
-		panelInformacion.add(
-				panelSuperior,
-				BorderLayout.NORTH
-		);
+        return valor.toLowerCase().contains(busqueda);
+    }
 
-		// -------------------------------------------------
-		// DATOS
-		// -------------------------------------------------
+    // =====================================================
+    // CREAR TARJETA DE SERVICIO
+    // =====================================================
 
-		JPanel panelDatos = new JPanel(
-				new GridLayout(2, 2, 15, 5)
-		);
+    private JPanel crearTarjetaServicio(Servicio servicio) {
 
-		panelDatos.setBackground(BLANCO);
+        JPanel tarjeta = new JPanel(new BorderLayout(15, 5));
 
-		agregarDato(
-				panelDatos,
-				"Código: ",
-				servicio.getCodigo()
-		);
+        tarjeta.setBackground(BLANCO);
 
-		agregarDato(
-				panelDatos,
-				"Precio: ",
-				String.format("%.2f", servicio.getPrecio())
-		);
+        tarjeta.setPreferredSize(new Dimension(950, 160));
+        tarjeta.setMaximumSize(new Dimension(Integer.MAX_VALUE, 160));
+        tarjeta.setMinimumSize(new Dimension(700, 160));
 
-		agregarDato(
-				panelDatos,
-				"Descripción: ",
-				servicio.getDescripcion()
-		);
+        tarjeta.setBorder(
+                BorderFactory.createCompoundBorder(
+                        new LineBorder(BORDE, 1, true),
+                        new EmptyBorder(12, 15, 12, 15)
+                )
+        );
 
-		agregarDato(
-				panelDatos,
-				"Estado: ",
-				servicio.isEstado()
-						? "Disponible"
-						: "No disponible"
-		);
+        // INFORMACIÓN DEL SERVICIO
 
-		panelInformacion.add(
-				panelDatos,
-				BorderLayout.CENTER
-		);
+        JPanel panelInformacion = new JPanel(
+                new BorderLayout(5, 8)
+        );
 
-		tarjeta.add(
-				panelInformacion,
-				BorderLayout.CENTER
-		);
+        panelInformacion.setBackground(BLANCO);
 
-		// -------------------------------------------------
-		// BOTONES
-		// -------------------------------------------------
+        // ENCABEZADO DE LA TARJETA
 
-		JPanel panelBotones = new JPanel();
+        JPanel panelSuperior = new JPanel(new BorderLayout());
 
-		panelBotones.setLayout(
-				new BoxLayout(
-						panelBotones,
-						BoxLayout.Y_AXIS
-				)
-		);
+        panelSuperior.setBackground(BLANCO);
 
-		panelBotones.setBackground(BLANCO);
+        JLabel lblNombre = new JLabel(servicio.getNombre());
 
-		// MODIFICAR
+        lblNombre.setFont(
+                new Font("SansSerif", Font.BOLD, 17)
+        );
 
-		JButton btnModificar = new JButton("Modificar");
+        lblNombre.setForeground(AZUL_OSCURO);
 
-		configurarBotonPrincipal(btnModificar);
+        panelSuperior.add(lblNombre, BorderLayout.WEST);
 
-		btnModificar.setPreferredSize(
-				new Dimension(125, 35)
-		);
+        // ESTADO
 
-		btnModificar.setMaximumSize(
-				new Dimension(125, 35)
-		);
+        JLabel lblEstado = new JLabel(
+                servicio.isEstado() ? " ACTIVO " : " INACTIVO "
+        );
 
-		btnModificar.addActionListener(e -> {
-			mostrarEdicion(tarjeta, servicio);
-		});
+        lblEstado.setFont(
+                new Font("SansSerif", Font.BOLD, 11)
+        );
 
-		panelBotones.add(btnModificar);
+        lblEstado.setOpaque(true);
 
-		panelBotones.add(
-				Box.createVerticalStrut(8)
-		);
+        lblEstado.setBorder(
+                new EmptyBorder(5, 9, 5, 9)
+        );
 
-		// ACTIVAR / DESACTIVAR
+        if (servicio.isEstado()) {
 
-		JButton btnEstado;
+            lblEstado.setBackground(VERDE_CLARO);
+            lblEstado.setForeground(VERDE);
 
-		if (servicio.isEstado()) {
+        } else {
 
-			btnEstado = new JButton("Desactivar");
+            lblEstado.setBackground(ROJO_CLARO);
+            lblEstado.setForeground(ROJO);
+        }
 
-			configurarBotonPeligro(btnEstado);
+        panelSuperior.add(lblEstado, BorderLayout.EAST);
 
-			btnEstado.addActionListener(e -> {
-				desactivarServicio(servicio);
-			});
+        panelInformacion.add(
+                panelSuperior,
+                BorderLayout.NORTH
+        );
 
-		} else {
+        // DATOS
 
-			btnEstado = new JButton("Reactivar");
+        JPanel panelDatos = new JPanel(
+                new GridLayout(2, 2, 15, 5)
+        );
 
-			configurarBotonVerde(btnEstado);
+        panelDatos.setBackground(BLANCO);
 
-			btnEstado.addActionListener(e -> {
-				reactivarServicio(servicio);
-			});
-		}
+        agregarDato(
+                panelDatos,
+                "Código: ",
+                servicio.getCodigo()
+        );
 
-		btnEstado.setPreferredSize(
-				new Dimension(125, 35)
-		);
+        agregarDato(
+                panelDatos,
+                "Precio: ",
+                String.format("RD$ %.2f", servicio.getPrecio())
+        );
 
-		btnEstado.setMaximumSize(
-				new Dimension(125, 35)
-		);
+        agregarDato(
+                panelDatos,
+                "Descripción: ",
+                servicio.getDescripcion()
+        );
 
-		panelBotones.add(btnEstado);
+        agregarDato(
+                panelDatos,
+                "Estado: ",
+                servicio.isEstado() ? "Disponible" : "No disponible"
+        );
 
-		panelBotones.add(
-				Box.createVerticalStrut(8)
-		);
+        panelInformacion.add(
+                panelDatos,
+                BorderLayout.CENTER
+        );
 
-		// ELIMINAR
+        tarjeta.add(
+                panelInformacion,
+                BorderLayout.CENTER
+        );
 
-		JButton btnEliminar = new JButton("Eliminar");
+        // BOTONES DE ACCIÓN
 
-		configurarBotonPeligro(btnEliminar);
+        JPanel panelBotones = new JPanel();
 
-		btnEliminar.setPreferredSize(
-				new Dimension(125, 35)
-		);
+        panelBotones.setLayout(
+                new BoxLayout(panelBotones, BoxLayout.Y_AXIS)
+        );
 
-		btnEliminar.setMaximumSize(
-				new Dimension(125, 35)
-		);
+        panelBotones.setBackground(BLANCO);
 
-		btnEliminar.addActionListener(e -> {
-			eliminarServicio(servicio);
-		});
+        // MODIFICAR
 
-		panelBotones.add(btnEliminar);
+        JButton btnModificar = new JButton("Modificar");
 
-		tarjeta.add(
-				panelBotones,
-				BorderLayout.EAST
-		);
+        configurarBotonPrincipal(btnModificar);
 
-		return tarjeta;
-	}
+        btnModificar.setPreferredSize(new Dimension(125, 35));
+        btnModificar.setMaximumSize(new Dimension(125, 35));
 
-	// =====================================================
-	// MOSTRAR EDICIÓN
-	// =====================================================
+        btnModificar.addActionListener(e -> {
+            mostrarEdicion(tarjeta, servicio);
+        });
 
-	private void mostrarEdicion(
-			JPanel tarjeta,
-			Servicio servicio) {
+        panelBotones.add(btnModificar);
 
-		JPanel panelEdicion = new JPanel(
-				new BorderLayout(10, 10)
-		);
+        panelBotones.add(Box.createVerticalStrut(8));
 
-		panelEdicion.setBackground(BLANCO);
+        // ACTIVAR / DESACTIVAR
 
-		panelEdicion.setBorder(
-				new EmptyBorder(10, 5, 10, 5)
-		);
+        JButton btnEstado;
 
-		// ---------------------------------------------
-		// CAMPOS
-		// ---------------------------------------------
+        if (servicio.isEstado()) {
 
-		JPanel panelCampos = new JPanel(
-				new GridLayout(3, 2, 12, 10)
-		);
+            btnEstado = new JButton("Desactivar");
 
-		panelCampos.setBackground(BLANCO);
+            configurarBotonPeligro(btnEstado);
 
-		JLabel lblNombre = new JLabel("Nombre:");
-		lblNombre.setFont(
-				new Font("SansSerif", Font.BOLD, 13)
-		);
-		lblNombre.setForeground(TEXTO);
+            btnEstado.addActionListener(e -> {
+                desactivarServicio(servicio);
+            });
 
-		JTextField txtNombre = new JTextField(
-				servicio.getNombre()
-		);
+        } else {
 
-		configurarCampo(txtNombre);
+            btnEstado = new JButton("Reactivar");
 
-		JLabel lblDescripcion = new JLabel("Descripción:");
-		lblDescripcion.setFont(
-				new Font("SansSerif", Font.BOLD, 13)
-		);
-		lblDescripcion.setForeground(TEXTO);
+            configurarBotonExito(btnEstado);
 
-		JTextField txtDescripcion = new JTextField(
-				servicio.getDescripcion()
-		);
+            btnEstado.addActionListener(e -> {
+                reactivarServicio(servicio);
+            });
+        }
 
-		configurarCampo(txtDescripcion);
+        btnEstado.setPreferredSize(new Dimension(125, 35));
+        btnEstado.setMaximumSize(new Dimension(125, 35));
 
-		JLabel lblPrecio = new JLabel("Precio:");
-		lblPrecio.setFont(
-				new Font("SansSerif", Font.BOLD, 13)
-		);
-		lblPrecio.setForeground(TEXTO);
+        panelBotones.add(btnEstado);
 
-		JTextField txtPrecio = new JTextField(
-				String.valueOf(servicio.getPrecio())
-		);
+        panelBotones.add(Box.createVerticalStrut(8));
 
-		configurarCampo(txtPrecio);
+        // ELIMINAR
 
-		panelCampos.add(lblNombre);
-		panelCampos.add(txtNombre);
+        JButton btnEliminar = new JButton("Eliminar");
 
-		panelCampos.add(lblDescripcion);
-		panelCampos.add(txtDescripcion);
+        configurarBotonPeligro(btnEliminar);
 
-		panelCampos.add(lblPrecio);
-		panelCampos.add(txtPrecio);
+        btnEliminar.setPreferredSize(new Dimension(125, 35));
+        btnEliminar.setMaximumSize(new Dimension(125, 35));
 
-		panelEdicion.add(
-				panelCampos,
-				BorderLayout.CENTER
-		);
+        btnEliminar.addActionListener(e -> {
+            eliminarServicio(servicio);
+        });
 
-		// ---------------------------------------------
-		// BOTONES
-		// ---------------------------------------------
+        panelBotones.add(btnEliminar);
 
-		JPanel panelBotones = new JPanel();
+        tarjeta.add(panelBotones, BorderLayout.EAST);
 
-		panelBotones.setBackground(BLANCO);
+        return tarjeta;
+    }
 
-		JButton btnGuardar = new JButton("Guardar");
+    // =====================================================
+    // MODIFICAR SERVICIO EN LA MISMA TARJETA
+    // =====================================================
 
-		configurarBotonPrincipal(btnGuardar);
+    private void mostrarEdicion(
+            JPanel tarjeta,
+            Servicio servicio
+    ) {
 
-		btnGuardar.setPreferredSize(
-				new Dimension(110, 35)
-		);
+        tarjeta.removeAll();
 
-		JButton btnCancelar = new JButton("Cancelar");
+        tarjeta.setLayout(new BorderLayout(10, 10));
 
-		configurarBotonSecundario(btnCancelar);
+        tarjeta.setPreferredSize(new Dimension(950, 230));
+        tarjeta.setMaximumSize(new Dimension(Integer.MAX_VALUE, 230));
+        tarjeta.setMinimumSize(new Dimension(700, 230));
 
-		btnCancelar.setPreferredSize(
-				new Dimension(110, 35)
-		);
+        tarjeta.setBorder(
+                BorderFactory.createCompoundBorder(
+                        new LineBorder(AZUL, 1, true),
+                        new EmptyBorder(12, 15, 12, 15)
+                )
+        );
 
-		panelBotones.add(btnGuardar);
-		panelBotones.add(
-				Box.createHorizontalStrut(10)
-		);
-		panelBotones.add(btnCancelar);
+        // ENCABEZADO DE EDICIÓN
 
-		panelEdicion.add(
-				panelBotones,
-				BorderLayout.SOUTH
-		);
+        JLabel lblTitulo = new JLabel(
+                "Modificar servicio: " + servicio.getCodigo()
+        );
 
-		// ---------------------------------------------
-		// REEMPLAZAR TARJETA
-		// ---------------------------------------------
+        lblTitulo.setFont(
+                new Font("SansSerif", Font.BOLD, 16)
+        );
 
-		int indice = panelTarjetas
-				.getComponentZOrder(tarjeta);
+        lblTitulo.setForeground(AZUL_OSCURO);
 
-		panelTarjetas.remove(tarjeta);
+        tarjeta.add(lblTitulo, BorderLayout.NORTH);
 
-		panelTarjetas.add(
-				panelEdicion,
-				indice
-		);
+        // CAMPOS DE EDICIÓN
 
-		panelTarjetas.revalidate();
-		panelTarjetas.repaint();
+        JPanel panelCampos = new JPanel(
+                new GridLayout(3, 2, 12, 10)
+        );
 
-		txtNombre.requestFocus();
+        panelCampos.setBackground(BLANCO);
 
-		// ---------------------------------------------
-		// GUARDAR
-		// ---------------------------------------------
+        JTextField txtNombre = crearCampoEdicion(
+                panelCampos,
+                "Nombre:",
+                servicio.getNombre()
+        );
 
-		btnGuardar.addActionListener(e -> {
+        JTextField txtDescripcion = crearCampoEdicion(
+                panelCampos,
+                "Descripción:",
+                servicio.getDescripcion()
+        );
 
-			String nombre = txtNombre
-					.getText()
-					.trim();
+        JTextField txtPrecio = crearCampoEdicion(
+                panelCampos,
+                "Precio:",
+                String.valueOf(servicio.getPrecio())
+        );
 
-			String descripcion = txtDescripcion
-					.getText()
-					.trim();
+        tarjeta.add(panelCampos, BorderLayout.CENTER);
 
-			String precioTexto = txtPrecio
-					.getText()
-					.trim();
+        // BOTONES
 
-			if (nombre.isEmpty()) {
+        JPanel panelAcciones = new JPanel();
 
-				JOptionPane.showMessageDialog(
-						this,
-						"El nombre del servicio es obligatorio.",
-						"Validación",
-						JOptionPane.WARNING_MESSAGE
-				);
+        panelAcciones.setBackground(BLANCO);
 
-				txtNombre.requestFocus();
-				return;
-			}
+        JButton btnGuardar = new JButton("Guardar cambios");
 
-			float precio;
+        configurarBotonPrincipal(btnGuardar);
 
-			try {
+        JButton btnCancelar = new JButton("Cancelar");
 
-				precio = Float.parseFloat(
-						precioTexto
-				);
+        configurarBotonSecundario(btnCancelar);
 
-			} catch (NumberFormatException ex) {
+        panelAcciones.add(btnGuardar);
+        panelAcciones.add(btnCancelar);
 
-				JOptionPane.showMessageDialog(
-						this,
-						"El precio debe ser un número válido.",
-						"Validación",
-						JOptionPane.WARNING_MESSAGE
-				);
+        tarjeta.add(panelAcciones, BorderLayout.SOUTH);
 
-				txtPrecio.requestFocus();
-				return;
-			}
+        // GUARDAR CAMBIOS
 
-			if (precio < 0) {
+        btnGuardar.addActionListener(e -> {
 
-				JOptionPane.showMessageDialog(
-						this,
-						"El precio no puede ser negativo.",
-						"Validación",
-						JOptionPane.WARNING_MESSAGE
-				);
+            String nombre = txtNombre.getText().trim();
+            String descripcion = txtDescripcion.getText().trim();
+            String precioTexto = txtPrecio.getText().trim();
 
-				txtPrecio.requestFocus();
-				return;
-			}
+            if (nombre.isEmpty()) {
 
-			boolean modificado =
-					altice.modificarServicio(
-							servicio.getCodigo(),
-							nombre,
-							descripcion,
-							precio
-					);
+                JOptionPane.showMessageDialog(
+                        this,
+                        "El nombre del servicio es obligatorio.",
+                        "Validación",
+                        JOptionPane.WARNING_MESSAGE
+                );
 
-			if (modificado) {
+                txtNombre.requestFocus();
+                return;
+            }
 
-				JOptionPane.showMessageDialog(
-						this,
-						"El servicio fue modificado correctamente.",
-						"Operación exitosa",
-						JOptionPane.INFORMATION_MESSAGE
-				);
+            float precio;
 
-				cargarServicios();
+            try {
 
-			} else {
+                precio = Float.parseFloat(precioTexto);
 
-				JOptionPane.showMessageDialog(
-						this,
-						"No fue posible modificar el servicio.",
-						"Error",
-						JOptionPane.ERROR_MESSAGE
-				);
-			}
-		});
+            } catch (NumberFormatException ex) {
 
-		// ---------------------------------------------
-		// CANCELAR
-		// ---------------------------------------------
+                JOptionPane.showMessageDialog(
+                        this,
+                        "El precio debe ser un número válido.",
+                        "Validación",
+                        JOptionPane.WARNING_MESSAGE
+                );
 
-		btnCancelar.addActionListener(e -> {
-			cargarServicios();
-		});
-	}
+                txtPrecio.requestFocus();
+                return;
+            }
 
-	// =====================================================
-	// DESACTIVAR SERVICIO
-	// =====================================================
+            if (precio < 0) {
 
-	private void desactivarServicio(
-			Servicio servicio) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "El precio no puede ser negativo.",
+                        "Validación",
+                        JOptionPane.WARNING_MESSAGE
+                );
 
-		int opcion = JOptionPane.showConfirmDialog(
-				this,
-				"¿Está seguro de que desea desactivar el servicio "
-						+ servicio.getNombre()
-						+ "?\n\n"
-						+ "El servicio permanecerá almacenado "
-						+ "y podrá reactivarse posteriormente.",
-				"Confirmar desactivación",
-				JOptionPane.YES_NO_OPTION,
-				JOptionPane.WARNING_MESSAGE
-		);
+                txtPrecio.requestFocus();
+                return;
+            }
 
-		if (opcion != JOptionPane.YES_OPTION) {
-			return;
-		}
+            boolean modificado = altice.modificarServicio(
+                    servicio.getCodigo(),
+                    nombre,
+                    descripcion,
+                    precio
+            );
 
-		boolean desactivado =
-				altice.desactivarServicio(
-						servicio.getCodigo()
-				);
+            if (modificado) {
 
-		if (desactivado) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "El servicio fue modificado correctamente.",
+                        "Operación exitosa",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
 
-			JOptionPane.showMessageDialog(
-					this,
-					"El servicio fue desactivado correctamente.",
-					"Operación exitosa",
-					JOptionPane.INFORMATION_MESSAGE
-			);
+                cargarServicios();
 
-			cargarServicios();
+            } else {
 
-		} else {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "No fue posible modificar el servicio.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+            }
+        });
 
-			JOptionPane.showMessageDialog(
-					this,
-					"No fue posible desactivar el servicio.",
-					"Error",
-					JOptionPane.ERROR_MESSAGE
-			);
-		}
-	}
+        // CANCELAR EDICIÓN
 
-	// =====================================================
-	// REACTIVAR SERVICIO
-	// =====================================================
+        btnCancelar.addActionListener(e -> {
+            cargarServicios();
+        });
 
-	private void reactivarServicio(
-			Servicio servicio) {
+        tarjeta.revalidate();
+        tarjeta.repaint();
+    }
 
-		int opcion = JOptionPane.showConfirmDialog(
-				this,
-				"¿Desea reactivar el servicio "
-						+ servicio.getNombre()
-						+ "?",
-				"Confirmar reactivación",
-				JOptionPane.YES_NO_OPTION,
-				JOptionPane.QUESTION_MESSAGE
-		);
+    // =====================================================
+    // CREAR CAMPOS DEL FORMULARIO DE EDICIÓN
+    // =====================================================
 
-		if (opcion != JOptionPane.YES_OPTION) {
-			return;
-		}
+    private JTextField crearCampoEdicion(
+            JPanel panel,
+            String etiqueta,
+            String valor
+    ) {
 
-		boolean activado =
-				altice.activarServicio(
-						servicio.getCodigo()
-				);
+        JLabel lbl = new JLabel(etiqueta);
 
-		if (activado) {
+        lbl.setFont(
+                new Font("SansSerif", Font.BOLD, 12)
+        );
 
-			JOptionPane.showMessageDialog(
-					this,
-					"El servicio fue reactivado correctamente.",
-					"Operación exitosa",
-					JOptionPane.INFORMATION_MESSAGE
-			);
+        lbl.setForeground(TEXTO);
 
-			cargarServicios();
+        panel.add(lbl);
 
-		} else {
+        JTextField campo = new JTextField(
+                valor != null ? valor : ""
+        );
 
-			JOptionPane.showMessageDialog(
-					this,
-					"No fue posible reactivar el servicio.",
-					"Error",
-					JOptionPane.ERROR_MESSAGE
-			);
-		}
-	}
+        configurarCampo(campo);
 
-	// =====================================================
-	// ELIMINAR SERVICIO
-	// =====================================================
+        panel.add(campo);
 
-	private void eliminarServicio(
-			Servicio servicio) {
+        return campo;
+    }
 
-		int opcion = JOptionPane.showConfirmDialog(
-				this,
-				"¿Está seguro de que desea eliminar el servicio "
-						+ servicio.getNombre()
-						+ "?\n\n"
-						+ "Esta operación eliminará permanentemente "
-						+ "el servicio del sistema.",
-				"Confirmar eliminación",
-				JOptionPane.YES_NO_OPTION,
-				JOptionPane.WARNING_MESSAGE
-		);
+    // =====================================================
+    // DESACTIVAR SERVICIO
+    // =====================================================
 
-		if (opcion != JOptionPane.YES_OPTION) {
-			return;
-		}
+    private void desactivarServicio(Servicio servicio) {
 
-		boolean eliminado =
-				altice.eliminarServicio(
-						servicio.getCodigo()
-				);
+        int opcion = JOptionPane.showConfirmDialog(
+                this,
+                "¿Está seguro de que desea desactivar el servicio "
+                        + servicio.getNombre()
+                        + "?\n\n"
+                        + "El servicio permanecerá almacenado "
+                        + "y podrá reactivarse posteriormente.",
+                "Confirmar desactivación",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE
+        );
 
-		if (eliminado) {
+        if (opcion != JOptionPane.YES_OPTION) {
+            return;
+        }
 
-			JOptionPane.showMessageDialog(
-					this,
-					"El servicio fue eliminado correctamente.",
-					"Operación exitosa",
-					JOptionPane.INFORMATION_MESSAGE
-			);
+        boolean desactivado = altice.desactivarServicio(
+                servicio.getCodigo()
+        );
 
-			cargarServicios();
+        if (desactivado) {
 
-		} else {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "El servicio fue desactivado correctamente.",
+                    "Operación exitosa",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
 
-			JOptionPane.showMessageDialog(
-					this,
-					"No se puede eliminar este servicio porque "
-							+ "está asociado a uno o más planes.\n\n"
-							+ "Puede inactivarlo en su lugar.",
-					"Servicio en uso",
-					JOptionPane.WARNING_MESSAGE
-			);
-		}
-	}
+            cargarServicios();
 
-	// =====================================================
-	// AGREGAR DATO
-	// =====================================================
+        } else {
 
-	private void agregarDato(
-			JPanel panel,
-			String etiqueta,
-			String valor) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "No fue posible desactivar el servicio.",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
 
-		JLabel lblDato = new JLabel(
-				"<html><b>"
-						+ etiqueta
-						+ "</b>"
-						+ (valor == null || valor.isEmpty()
-								? "Sin información"
-								: valor)
-						+ "</html>"
-		);
+    // =====================================================
+    // REACTIVAR SERVICIO
+    // =====================================================
 
-		lblDato.setFont(
-				new Font("SansSerif", Font.PLAIN, 12)
-		);
+    private void reactivarServicio(Servicio servicio) {
 
-		lblDato.setForeground(TEXTO);
+        int opcion = JOptionPane.showConfirmDialog(
+                this,
+                "¿Desea reactivar el servicio "
+                        + servicio.getNombre()
+                        + "?",
+                "Confirmar reactivación",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.QUESTION_MESSAGE
+        );
 
-		panel.add(lblDato);
-	}
+        if (opcion != JOptionPane.YES_OPTION) {
+            return;
+        }
 
-	// =====================================================
-	// CONFIGURAR CAMPO
-	// =====================================================
+        boolean activado = altice.activarServicio(
+                servicio.getCodigo()
+        );
 
-	private void configurarCampo(
-			JTextField campo) {
+        if (activado) {
 
-		campo.setFont(
-				new Font("SansSerif", Font.PLAIN, 13)
-		);
+            JOptionPane.showMessageDialog(
+                    this,
+                    "El servicio fue reactivado correctamente.",
+                    "Operación exitosa",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
 
-		campo.setForeground(TEXTO);
-		campo.setBackground(BLANCO);
+            cargarServicios();
 
-		campo.setBorder(
-				BorderFactory.createCompoundBorder(
-						new LineBorder(BORDE, 1, true),
-						new EmptyBorder(5, 8, 5, 8)
-				)
-		);
-	}
+        } else {
 
-	// =====================================================
-	// BOTÓN PRINCIPAL
-	// =====================================================
+            JOptionPane.showMessageDialog(
+                    this,
+                    "No fue posible reactivar el servicio.",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
 
-	private void configurarBotonPrincipal(
-			JButton boton) {
+    // =====================================================
+    // ELIMINAR SERVICIO
+    // =====================================================
 
-		boton.setBackground(AZUL);
-		boton.setForeground(BLANCO);
+    private void eliminarServicio(Servicio servicio) {
 
-		boton.setFont(
-				new Font("SansSerif", Font.BOLD, 12)
-		);
+        int opcion = JOptionPane.showConfirmDialog(
+                this,
+                "¿Está seguro de que desea eliminar el servicio "
+                        + servicio.getNombre()
+                        + "?\n\n"
+                        + "Esta operación eliminará permanentemente "
+                        + "el servicio del sistema.",
+                "Confirmar eliminación",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE
+        );
 
-		boton.setFocusPainted(false);
-		boton.setBorderPainted(false);
-		boton.setCursor(
-				new java.awt.Cursor(
-						java.awt.Cursor.HAND_CURSOR
-				)
-		);
+        if (opcion != JOptionPane.YES_OPTION) {
+            return;
+        }
 
-		boton.setOpaque(true);
-		boton.setMargin(
-				new Insets(5, 10, 5, 10)
-		);
-	}
+        boolean eliminado = altice.eliminarServicio(
+                servicio.getCodigo()
+        );
 
-	// =====================================================
-	// BOTÓN SECUNDARIO
-	// =====================================================
+        if (eliminado) {
 
-	private void configurarBotonSecundario(
-			JButton boton) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "El servicio fue eliminado correctamente.",
+                    "Operación exitosa",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
 
-		boton.setBackground(AZUL_CLARO);
-		boton.setForeground(AZUL_OSCURO);
+            cargarServicios();
 
-		boton.setFont(
-				new Font("SansSerif", Font.BOLD, 11)
-		);
+        } else {
 
-		boton.setFocusPainted(false);
-		boton.setBorder(
-				new LineBorder(
-						new Color(190, 210, 230),
-						1,
-						true
-				)
-		);
+            JOptionPane.showMessageDialog(
+                    this,
+                    "No se puede eliminar este servicio porque "
+                            + "está asociado a uno o más planes.\n\n"
+                            + "Puede inactivarlo en su lugar.",
+                    "Servicio en uso",
+                    JOptionPane.WARNING_MESSAGE
+            );
+        }
+    }
 
-		boton.setCursor(
-				new java.awt.Cursor(
-						java.awt.Cursor.HAND_CURSOR
-				)
-		);
+    // =====================================================
+    // AGREGAR DATOS A LA TARJETA
+    // =====================================================
 
-		boton.setOpaque(true);
-	}
+    private void agregarDato(
+            JPanel panel,
+            String etiqueta,
+            String valor
+    ) {
 
-	// =====================================================
-	// BOTÓN DE PELIGRO
-	// =====================================================
+        JLabel lblDato = new JLabel(
+                "<html><b>"
+                        + etiqueta
+                        + "</b>"
+                        + (valor != null && !valor.isBlank()
+                                ? valor
+                                : "Sin información")
+                        + "</html>"
+        );
 
-	private void configurarBotonPeligro(
-			JButton boton) {
+        lblDato.setFont(
+                new Font("SansSerif", Font.PLAIN, 12)
+        );
 
-		boton.setBackground(ROJO_CLARO);
-		boton.setForeground(ROJO);
+        lblDato.setForeground(TEXTO);
 
-		boton.setFont(
-				new Font("SansSerif", Font.BOLD, 11)
-		);
+        panel.add(lblDato);
+    }
 
-		boton.setFocusPainted(false);
-		boton.setBorder(
-				new LineBorder(
-						new Color(245, 190, 195),
-						1,
-						true
-				)
-		);
+    // =====================================================
+    // ESTILO DE LOS CAMPOS
+    // =====================================================
 
-		boton.setCursor(
-				new java.awt.Cursor(
-						java.awt.Cursor.HAND_CURSOR
-				)
-		);
+    private void configurarCampo(JTextField campo) {
 
-		boton.setOpaque(true);
-	}
+        campo.setFont(
+                new Font("SansSerif", Font.PLAIN, 13)
+        );
 
-	// =====================================================
-	// BOTÓN VERDE
-	// =====================================================
+        campo.setForeground(TEXTO);
+        campo.setBackground(new Color(250, 252, 255));
 
-	private void configurarBotonVerde(
-			JButton boton) {
+        campo.setBorder(
+                new LineBorder(BORDE, 1, true)
+        );
 
-		boton.setBackground(VERDE_CLARO);
-		boton.setForeground(VERDE);
+        campo.setMargin(
+                new Insets(4, 10, 4, 10)
+        );
+    }
 
-		boton.setFont(
-				new Font("SansSerif", Font.BOLD, 11)
-		);
+    // =====================================================
+    // ESTILO DE BOTONES
+    // =====================================================
 
-		boton.setFocusPainted(false);
-		boton.setBorder(
-				new LineBorder(
-						new Color(185, 220, 190),
-						1,
-						true
-				)
-		);
+    private void configurarBotonPrincipal(JButton boton) {
 
-		boton.setCursor(
-				new java.awt.Cursor(
-						java.awt.Cursor.HAND_CURSOR
-				)
-		);
+        boton.setFont(
+                new Font("SansSerif", Font.BOLD, 12)
+        );
 
-		boton.setOpaque(true);
-	}
+        boton.setForeground(BLANCO);
+        boton.setBackground(AZUL);
+
+        boton.setFocusPainted(false);
+        boton.setBorderPainted(false);
+        boton.setOpaque(true);
+
+        boton.setCursor(
+                new Cursor(Cursor.HAND_CURSOR)
+        );
+    }
+
+    private void configurarBotonSecundario(JButton boton) {
+
+        boton.setFont(
+                new Font("SansSerif", Font.BOLD, 12)
+        );
+
+        boton.setForeground(AZUL_OSCURO);
+        boton.setBackground(AZUL_CLARO);
+
+        boton.setFocusPainted(false);
+        boton.setBorderPainted(false);
+        boton.setOpaque(true);
+
+        boton.setCursor(
+                new Cursor(Cursor.HAND_CURSOR)
+        );
+    }
+
+    private void configurarBotonPeligro(JButton boton) {
+
+        boton.setFont(
+                new Font("SansSerif", Font.BOLD, 12)
+        );
+
+        boton.setForeground(ROJO);
+        boton.setBackground(ROJO_CLARO);
+
+        boton.setFocusPainted(false);
+        boton.setBorderPainted(false);
+        boton.setOpaque(true);
+
+        boton.setCursor(
+                new Cursor(Cursor.HAND_CURSOR)
+        );
+    }
+
+    private void configurarBotonExito(JButton boton) {
+
+        boton.setFont(
+                new Font("SansSerif", Font.BOLD, 12)
+        );
+
+        boton.setForeground(VERDE);
+        boton.setBackground(VERDE_CLARO);
+
+        boton.setFocusPainted(false);
+        boton.setBorderPainted(false);
+        boton.setOpaque(true);
+
+        boton.setCursor(
+                new Cursor(Cursor.HAND_CURSOR)
+        );
+    }
 }

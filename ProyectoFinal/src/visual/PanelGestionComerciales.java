@@ -6,6 +6,8 @@ import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -34,25 +36,23 @@ public class PanelGestionComerciales extends JPanel {
 
     // PALETA DE COLORES
 
-    private final Color AZUL_OSCURO = new Color(13, 71, 161);
-    private final Color AZUL = new Color(25, 118, 210);
-    private final Color AZUL_CLARO = new Color(227, 242, 253);
-    private final Color FONDO = new Color(243, 247, 252);
+    private final Color AZUL_OSCURO = new Color(18, 43, 70);
+    private final Color AZUL = new Color(31, 78, 121);
+    private final Color AZUL_CLARO = new Color(230, 239, 248);
+    private final Color FONDO = new Color(245, 247, 250);
     private final Color BLANCO = Color.WHITE;
-    private final Color TEXTO = new Color(45, 55, 72);
-    private final Color GRIS = new Color(110, 120, 135);
-    private final Color BORDE = new Color(210, 222, 235);
-    private final Color ROJO = new Color(198, 40, 40);
+    private final Color TEXTO = new Color(80, 85, 90);
+    private final Color GRIS = new Color(108, 117, 125);
+    private final Color BORDE = new Color(220, 224, 230);
+    private final Color ROJO = new Color(220, 53, 69);
     private final Color ROJO_CLARO = new Color(255, 235, 238);
-    private final Color VERDE = new Color(46, 125, 50);
+    private final Color VERDE = new Color(40, 167, 69);
     private final Color VERDE_CLARO = new Color(232, 245, 233);
 
     private Altice altice;
 
     private JTextField txtBuscar;
-
     private JPanel panelTarjetas;
-
     private JLabel lblCantidad;
 
     private SimpleDateFormat formatoFecha =
@@ -62,10 +62,11 @@ public class PanelGestionComerciales extends JPanel {
 
         altice = Altice.getInstancia();
 
-        setPreferredSize(new Dimension(1050, 710));
-        setMinimumSize(new Dimension(1050, 710));
-        setLayout(null);
+        setPreferredSize(new Dimension(1476, 710));
+        setMinimumSize(new Dimension(1050, 650));
+        setLayout(new BorderLayout(0, 14));
         setBackground(FONDO);
+        setBorder(new EmptyBorder(15, 20, 15, 20));
 
         construirInterfaz();
 
@@ -82,95 +83,173 @@ public class PanelGestionComerciales extends JPanel {
 
         JPanel panelTitulo = new JPanel(null);
 
-        panelTitulo.setBounds(25, 18, 1000, 75);
+        panelTitulo.setPreferredSize(new Dimension(0, 75));
         panelTitulo.setBackground(AZUL_OSCURO);
-
-        add(panelTitulo);
 
         JLabel lblTitulo = new JLabel("GESTIÓN DE COMERCIALES");
 
-        lblTitulo.setBounds(30, 12, 600, 32);
         lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 25));
         lblTitulo.setForeground(BLANCO);
-
-        panelTitulo.add(lblTitulo);
+        lblTitulo.setBounds(30, 12, 500, 32);
 
         JLabel lblSubtitulo = new JLabel(
                 "Consulta, modifica y administra los comerciales registrados"
         );
 
-        lblSubtitulo.setBounds(32, 45, 750, 20);
         lblSubtitulo.setFont(new Font("SansSerif", Font.PLAIN, 13));
         lblSubtitulo.setForeground(new Color(210, 225, 245));
+        lblSubtitulo.setBounds(32, 45, 700, 20);
 
+        panelTitulo.add(lblTitulo);
         panelTitulo.add(lblSubtitulo);
+
+        add(panelTitulo, BorderLayout.NORTH);
+
+        // CONTENIDO CENTRAL
+
+        JPanel panelContenido = new JPanel(
+                new BorderLayout(0, 14)
+        );
+
+        panelContenido.setOpaque(false);
+
+        add(panelContenido, BorderLayout.CENTER);
 
         // PANEL DE BÚSQUEDA
 
-        JPanel panelBusqueda = new JPanel(null);
+        JPanel panelBusqueda = new JPanel(
+                new BorderLayout(0, 8)
+        );
 
-        panelBusqueda.setBounds(25, 110, 1000, 90);
         panelBusqueda.setBackground(BLANCO);
-        panelBusqueda.setBorder(new LineBorder(BORDE, 1, true));
 
-        add(panelBusqueda);
+        panelBusqueda.setBorder(
+                BorderFactory.createCompoundBorder(
+                        new LineBorder(BORDE, 1, true),
+                        new EmptyBorder(10, 16, 12, 16)
+                )
+        );
+
+        panelBusqueda.setPreferredSize(new Dimension(0, 88));
 
         JLabel lblBuscar = new JLabel("Buscar comercial");
 
-        lblBuscar.setBounds(22, 12, 300, 25);
-        lblBuscar.setFont(new Font("SansSerif", Font.BOLD, 15));
+        lblBuscar.setFont(
+                new Font("SansSerif", Font.BOLD, 14)
+        );
+
         lblBuscar.setForeground(AZUL_OSCURO);
 
-        panelBusqueda.add(lblBuscar);
+        panelBusqueda.add(lblBuscar, BorderLayout.NORTH);
+
+        // CONTROLES DE BÚSQUEDA
+
+        JPanel panelControlesBusqueda = new JPanel(
+                new BorderLayout(12, 0)
+        );
+
+        panelControlesBusqueda.setOpaque(false);
+
+        panelBusqueda.add(
+                panelControlesBusqueda,
+                BorderLayout.CENTER
+        );
 
         txtBuscar = new JTextField();
 
-        txtBuscar.setBounds(22, 43, 650, 30);
         configurarCampo(txtBuscar);
+
+        txtBuscar.setPreferredSize(new Dimension(0, 34));
 
         txtBuscar.setToolTipText(
                 "Buscar por código, cédula, nombre, apellido, teléfono o correo"
         );
 
-        panelBusqueda.add(txtBuscar);
+        panelControlesBusqueda.add(
+                txtBuscar,
+                BorderLayout.CENTER
+        );
+
+     // ACCIONES DE BÚSQUEDA
+
+        JPanel panelAccionesBusqueda = new JPanel(
+                new GridBagLayout()
+        );
+
+        panelAccionesBusqueda.setOpaque(false);
 
         JButton btnLimpiar = new JButton("Limpiar búsqueda");
 
-        btnLimpiar.setBounds(690, 43, 165, 30);
         configurarBotonSecundario(btnLimpiar);
 
-        panelBusqueda.add(btnLimpiar);
+        btnLimpiar.setPreferredSize(new Dimension(165, 32));
+
+        GridBagConstraints gbcBoton = new GridBagConstraints();
+
+        gbcBoton.gridx = 0;
+        gbcBoton.gridy = 0;
+        gbcBoton.insets = new java.awt.Insets(0, 0, 0, 10);
+
+        panelAccionesBusqueda.add(btnLimpiar, gbcBoton);
 
         lblCantidad = new JLabel("Resultados: 0");
 
-        lblCantidad.setBounds(855, 43, 135, 30);
-        lblCantidad.setFont(new Font("SansSerif", Font.BOLD, 11));
+        lblCantidad.setFont(
+                new Font("SansSerif", Font.BOLD, 12)
+        );
+
         lblCantidad.setForeground(GRIS);
         lblCantidad.setHorizontalAlignment(SwingConstants.RIGHT);
 
-        panelBusqueda.add(lblCantidad);
+        GridBagConstraints gbcCantidad = new GridBagConstraints();
+
+        gbcCantidad.gridx = 1;
+        gbcCantidad.gridy = 0;
+        gbcCantidad.insets = new java.awt.Insets(0, 0, 0, 0);
+
+        panelAccionesBusqueda.add(lblCantidad, gbcCantidad);
+
+        panelControlesBusqueda.add(
+                panelAccionesBusqueda,
+                BorderLayout.EAST
+        );
 
         btnLimpiar.addActionListener(e -> {
             txtBuscar.setText("");
             txtBuscar.requestFocus();
         });
 
+        panelContenido.add(
+                panelBusqueda,
+                BorderLayout.NORTH
+        );
+
         // PANEL DEL LISTADO
 
-        JPanel panelListado = new JPanel(new BorderLayout());
+        JPanel panelListado = new JPanel(
+                new BorderLayout(0, 8)
+        );
 
-        panelListado.setBounds(25, 215, 1000, 465);
         panelListado.setBackground(BLANCO);
-        panelListado.setBorder(new LineBorder(BORDE, 1, true));
 
-        add(panelListado);
+        panelListado.setBorder(
+                new LineBorder(BORDE, 1, true)
+        );
 
-        JLabel lblListado = new JLabel("  Comerciales registrados");
+        JLabel lblListado = new JLabel(
+                "Comerciales registrados"
+        );
 
-        lblListado.setPreferredSize(new Dimension(980, 42));
-        lblListado.setFont(new Font("SansSerif", Font.BOLD, 17));
+        lblListado.setPreferredSize(new Dimension(0, 42));
+        lblListado.setFont(
+                new Font("SansSerif", Font.BOLD, 17)
+        );
+
         lblListado.setForeground(AZUL_OSCURO);
-        lblListado.setBorder(new EmptyBorder(5, 10, 5, 5));
+
+        lblListado.setBorder(
+                new EmptyBorder(5, 10, 5, 5)
+        );
 
         panelListado.add(lblListado, BorderLayout.NORTH);
 
@@ -183,17 +262,38 @@ public class PanelGestionComerciales extends JPanel {
         );
 
         panelTarjetas.setBackground(FONDO);
+
         panelTarjetas.setBorder(
                 new EmptyBorder(10, 12, 10, 12)
         );
 
-        JScrollPane scrollPane = new JScrollPane(panelTarjetas);
+        // ÚNICO SCROLL: LISTADO DE TARJETAS
 
-        scrollPane.setBorder(null);
-        scrollPane.getVerticalScrollBar().setUnitIncrement(16);
-        scrollPane.getViewport().setBackground(FONDO);
+        JScrollPane scrollTarjetas = new JScrollPane(panelTarjetas);
 
-        panelListado.add(scrollPane, BorderLayout.CENTER);
+        scrollTarjetas.setBorder(null);
+
+        scrollTarjetas.setHorizontalScrollBarPolicy(
+                JScrollPane.HORIZONTAL_SCROLLBAR_NEVER
+        );
+
+        scrollTarjetas.setVerticalScrollBarPolicy(
+                JScrollPane.VERTICAL_SCROLLBAR_ALWAYS
+        );
+
+        scrollTarjetas.getVerticalScrollBar().setUnitIncrement(16);
+
+        scrollTarjetas.getViewport().setBackground(FONDO);
+
+        panelListado.add(
+                scrollTarjetas,
+                BorderLayout.CENTER
+        );
+
+        panelContenido.add(
+                panelListado,
+                BorderLayout.CENTER
+        );
 
         // BÚSQUEDA DINÁMICA
 
@@ -244,15 +344,15 @@ public class PanelGestionComerciales extends JPanel {
 
                 panelTarjetas.add(tarjeta);
 
-                panelTarjetas.add(Box.createVerticalStrut(10));
+                panelTarjetas.add(
+                        Box.createVerticalStrut(10)
+                );
 
                 encontrados++;
             }
         }
 
-        lblCantidad.setText(
-                "Resultados: " + encontrados
-        );
+        lblCantidad.setText("Resultados: " + encontrados);
 
         if (encontrados == 0) {
 
@@ -317,21 +417,19 @@ public class PanelGestionComerciales extends JPanel {
 
     private JPanel crearTarjetaComercial(Comercial comercial) {
 
-        JPanel tarjeta = new JPanel(new BorderLayout(15, 5));
+        JPanel tarjeta = new JPanel(
+                new BorderLayout(15, 5)
+        );
 
         tarjeta.setBackground(BLANCO);
 
-        tarjeta.setPreferredSize(
-                new Dimension(950, 190)
-        );
+        tarjeta.setPreferredSize(new Dimension(950, 190));
 
         tarjeta.setMaximumSize(
                 new Dimension(Integer.MAX_VALUE, 190)
         );
 
-        tarjeta.setMinimumSize(
-                new Dimension(700, 190)
-        );
+        tarjeta.setMinimumSize(new Dimension(700, 190));
 
         tarjeta.setBorder(
                 BorderFactory.createCompoundBorder(
@@ -342,11 +440,17 @@ public class PanelGestionComerciales extends JPanel {
 
         // INFORMACIÓN DEL COMERCIAL
 
-        JPanel panelInformacion = new JPanel(new BorderLayout(5, 8));
+        JPanel panelInformacion = new JPanel(
+                new BorderLayout(5, 8)
+        );
 
         panelInformacion.setBackground(BLANCO);
 
-        JPanel panelSuperior = new JPanel(new BorderLayout());
+        // ENCABEZADO DE LA TARJETA
+
+        JPanel panelSuperior = new JPanel(
+                new BorderLayout()
+        );
 
         panelSuperior.setBackground(BLANCO);
 
@@ -405,13 +509,9 @@ public class PanelGestionComerciales extends JPanel {
         panelDatos.setBackground(BLANCO);
 
         agregarDato(panelDatos, "Código: ", comercial.getCodigo());
-
         agregarDato(panelDatos, "Cédula: ", comercial.getCedula());
-
         agregarDato(panelDatos, "Teléfono: ", comercial.getTelefono());
-
         agregarDato(panelDatos, "Correo: ", comercial.getCorreo());
-
         agregarDato(panelDatos, "Dirección: ", comercial.getDireccion());
 
         agregarDato(
@@ -474,13 +574,9 @@ public class PanelGestionComerciales extends JPanel {
 
         configurarBotonPrincipal(btnModificar);
 
-        btnModificar.setPreferredSize(
-                new Dimension(125, 35)
-        );
-
-        btnModificar.setMaximumSize(
-                new Dimension(125, 35)
-        );
+        btnModificar.setPreferredSize(new Dimension(125, 35));
+        btnModificar.setMaximumSize(new Dimension(125, 35));
+        btnModificar.setAlignmentX(CENTER_ALIGNMENT);
 
         btnModificar.addActionListener(e -> {
             mostrarEdicion(tarjeta, comercial);
@@ -488,7 +584,9 @@ public class PanelGestionComerciales extends JPanel {
 
         panelBotones.add(btnModificar);
 
-        panelBotones.add(Box.createVerticalStrut(10));
+        panelBotones.add(
+                Box.createVerticalStrut(10)
+        );
 
         JButton btnEstado;
 
@@ -513,13 +611,9 @@ public class PanelGestionComerciales extends JPanel {
             });
         }
 
-        btnEstado.setPreferredSize(
-                new Dimension(125, 35)
-        );
-
-        btnEstado.setMaximumSize(
-                new Dimension(125, 35)
-        );
+        btnEstado.setPreferredSize(new Dimension(125, 35));
+        btnEstado.setMaximumSize(new Dimension(125, 35));
+        btnEstado.setAlignmentX(CENTER_ALIGNMENT);
 
         panelBotones.add(btnEstado);
 
@@ -565,19 +659,17 @@ public class PanelGestionComerciales extends JPanel {
 
         tarjeta.removeAll();
 
-        tarjeta.setLayout(new BorderLayout(10, 10));
-
-        tarjeta.setPreferredSize(
-                new Dimension(950, 300)
+        tarjeta.setLayout(
+                new BorderLayout(10, 10)
         );
+
+        tarjeta.setPreferredSize(new Dimension(950, 300));
 
         tarjeta.setMaximumSize(
                 new Dimension(Integer.MAX_VALUE, 300)
         );
 
-        tarjeta.setMinimumSize(
-                new Dimension(700, 300)
-        );
+        tarjeta.setMinimumSize(new Dimension(700, 300));
 
         tarjeta.setBorder(
                 BorderFactory.createCompoundBorder(
@@ -893,7 +985,7 @@ public class PanelGestionComerciales extends JPanel {
 
             JOptionPane.showMessageDialog(
                     this,
-                    "No fue posible desactivar el comercial.",
+                    "No fue posible desactivar al comercial.",
                     "Error",
                     JOptionPane.ERROR_MESSAGE
             );
@@ -957,14 +1049,13 @@ public class PanelGestionComerciales extends JPanel {
         );
 
         campo.setForeground(TEXTO);
-        campo.setBackground(new Color(250, 252, 255));
+        campo.setBackground(BLANCO);
 
         campo.setBorder(
-                new LineBorder(BORDE, 1, true)
-        );
-
-        campo.setMargin(
-                new java.awt.Insets(4, 10, 4, 10)
+                BorderFactory.createCompoundBorder(
+                        new LineBorder(BORDE, 1, true),
+                        new EmptyBorder(5, 8, 5, 8)
+                )
         );
     }
 

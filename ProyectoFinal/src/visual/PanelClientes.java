@@ -1,10 +1,13 @@
-
 package visual;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.text.SimpleDateFormat;
@@ -21,6 +24,8 @@ import javax.swing.JTextField;
 import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 import javax.swing.ListSelectionModel;
+import javax.swing.BorderFactory;
+import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 import javax.swing.table.DefaultTableCellRenderer;
@@ -38,7 +43,9 @@ public class PanelClientes extends JPanel {
 
     private static final long serialVersionUID = 1L;
 
+    // ==========================================================
     // PALETA DE COLORES
+    // ==========================================================
 
     private final Color AZUL_OSCURO = new Color(13, 71, 161);
     private final Color AZUL_PRINCIPAL = new Color(25, 118, 210);
@@ -66,21 +73,30 @@ public class PanelClientes extends JPanel {
 
         altice = Altice.getInstancia();
 
-        setPreferredSize(new Dimension(1050, 710));
-        setMinimumSize(new Dimension(1050, 710));
+        /*
+         * ======================================================
+         * CONFIGURACIÓN GENERAL
+         * ======================================================
+         *
+         * El panel ahora aprovecha el espacio disponible de la
+         * ventana en lugar de depender de posiciones rígidas.
+         */
+        setPreferredSize(new Dimension(1476, 710));
+        setMinimumSize(new Dimension(1050, 650));
         setBorder(new EmptyBorder(15, 20, 15, 20));
-        setLayout(null);
+        setLayout(new BorderLayout(0, 15));
         setBackground(FONDO);
 
+        // ======================================================
         // ENCABEZADO
+        // ======================================================
 
         JPanel panelTitulo = new JPanel(null);
-        panelTitulo.setBounds(25, 18, 1000, 75);
+        panelTitulo.setPreferredSize(new Dimension(0, 75));
         panelTitulo.setBackground(AZUL_OSCURO);
-        add(panelTitulo);
 
         JLabel lblTitulo = new JLabel("GESTIÓN DE CLIENTES");
-        lblTitulo.setBounds(30, 12, 500, 32);
+        lblTitulo.setBounds(30, 12, 600, 32);
         lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 25));
         lblTitulo.setForeground(BLANCO);
         panelTitulo.add(lblTitulo);
@@ -88,101 +104,286 @@ public class PanelClientes extends JPanel {
         JLabel lblSubtitulo = new JLabel(
                 "Administración y registro de clientes de Altice"
         );
-        lblSubtitulo.setBounds(32, 45, 600, 20);
+        lblSubtitulo.setBounds(32, 45, 700, 20);
         lblSubtitulo.setFont(new Font("SansSerif", Font.PLAIN, 13));
         lblSubtitulo.setForeground(new Color(210, 225, 245));
         panelTitulo.add(lblSubtitulo);
 
-        // PANEL DEL FORMULARIO
+        add(panelTitulo, BorderLayout.NORTH);
 
-        JPanel panelFormulario = new JPanel(null);
-        panelFormulario.setBounds(25, 110, 1000, 250);
+        // ======================================================
+        // CONTENIDO CENTRAL
+        // ======================================================
+
+        JPanel panelCentro = new JPanel(new BorderLayout(0, 14));
+        panelCentro.setOpaque(false);
+
+        // ======================================================
+        // PANEL DEL FORMULARIO
+        // ======================================================
+
+        JPanel panelFormulario = new JPanel(new BorderLayout(0, 8));
         panelFormulario.setBackground(BLANCO);
-        panelFormulario.setBorder(new LineBorder(BORDE, 1, true));
-        add(panelFormulario);
+        panelFormulario.setBorder(
+                BorderFactory.createCompoundBorder(
+                        new LineBorder(BORDE, 1, true),
+                        new EmptyBorder(12, 20, 12, 20)
+                )
+        );
 
         JLabel lblDatos = new JLabel("Información del cliente");
-        lblDatos.setBounds(25, 12, 400, 28);
         lblDatos.setFont(new Font("SansSerif", Font.BOLD, 17));
         lblDatos.setForeground(AZUL_OSCURO);
-        panelFormulario.add(lblDatos);
+        lblDatos.setPreferredSize(new Dimension(0, 28));
 
-        // COLUMNA IZQUIERDA
+        panelFormulario.add(lblDatos, BorderLayout.NORTH);
 
-        agregarEtiqueta(panelFormulario, "Cédula:", 30, 61);
-        txtCedula = crearCampo(panelFormulario, 145, 57, 325);
+        JPanel panelCampos = new JPanel(new GridBagLayout());
+        panelCampos.setOpaque(false);
 
-        agregarEtiqueta(panelFormulario, "Nombre:", 30, 108);
-        txtNombre = crearCampo(panelFormulario, 145, 104, 325);
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(5, 8, 5, 20);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.anchor = GridBagConstraints.WEST;
 
-        agregarEtiqueta(panelFormulario, "Apellido:", 30, 155);
-        txtApellido = crearCampo(panelFormulario, 145, 151, 325);
+        // ======================================================
+        // FILA 1
+        // ======================================================
 
-        agregarEtiqueta(panelFormulario, "Teléfono:", 30, 202);
-        txtTelefono = crearCampo(panelFormulario, 145, 198, 325);
+        gbc.gridy = 0;
 
-        // COLUMNA DERECHA
+        agregarEtiquetaGrid(
+                panelCampos,
+                "Cédula:",
+                0,
+                gbc
+        );
 
-        agregarEtiqueta(panelFormulario, "Correo electrónico:", 510, 61);
-        txtCorreo = crearCampo(panelFormulario, 650, 57, 320);
+        txtCedula = crearCampoGrid(
+                panelCampos,
+                1,
+                gbc
+        );
 
-        agregarEtiqueta(panelFormulario, "Dirección:", 510, 108);
-        txtDireccion = crearCampo(panelFormulario, 650, 104, 320);
+        agregarEtiquetaGrid(
+                panelCampos,
+                "Correo electrónico:",
+                2,
+                gbc
+        );
 
-        agregarEtiqueta(panelFormulario, "Usuario:", 510, 155);
-        txtUsuario = crearCampo(panelFormulario, 650, 151, 320);
+        txtCorreo = crearCampoGrid(
+                panelCampos,
+                3,
+                gbc
+        );
 
-        agregarEtiqueta(panelFormulario, "Contraseña:", 510, 202);
+        // ======================================================
+        // FILA 2
+        // ======================================================
+
+        gbc.gridy = 1;
+
+        agregarEtiquetaGrid(
+                panelCampos,
+                "Nombre:",
+                0,
+                gbc
+        );
+
+        txtNombre = crearCampoGrid(
+                panelCampos,
+                1,
+                gbc
+        );
+
+        agregarEtiquetaGrid(
+                panelCampos,
+                "Dirección:",
+                2,
+                gbc
+        );
+
+        txtDireccion = crearCampoGrid(
+                panelCampos,
+                3,
+                gbc
+        );
+
+        // ======================================================
+        // FILA 3
+        // ======================================================
+
+        gbc.gridy = 2;
+
+        agregarEtiquetaGrid(
+                panelCampos,
+                "Apellido:",
+                0,
+                gbc
+        );
+
+        txtApellido = crearCampoGrid(
+                panelCampos,
+                1,
+                gbc
+        );
+
+        agregarEtiquetaGrid(
+                panelCampos,
+                "Usuario:",
+                2,
+                gbc
+        );
+
+        txtUsuario = crearCampoGrid(
+                panelCampos,
+                3,
+                gbc
+        );
+
+        // ======================================================
+        // FILA 4
+        // ======================================================
+
+        gbc.gridy = 3;
+
+        agregarEtiquetaGrid(
+                panelCampos,
+                "Teléfono:",
+                0,
+                gbc
+        );
+
+        txtTelefono = crearCampoGrid(
+                panelCampos,
+                1,
+                gbc
+        );
+
+        agregarEtiquetaGrid(
+                panelCampos,
+                "Contraseña:",
+                2,
+                gbc
+        );
 
         txtClave = new JPasswordField();
         configurarCampo(txtClave);
-        txtClave.setBounds(650, 198, 320, 30);
-        panelFormulario.add(txtClave);
 
+        GridBagConstraints campoClave = new GridBagConstraints();
+        campoClave.gridx = 3;
+        campoClave.gridy = 3;
+        campoClave.weightx = 1.0;
+        campoClave.fill = GridBagConstraints.HORIZONTAL;
+        campoClave.insets = new Insets(5, 8, 5, 0);
+
+        panelCampos.add(txtClave, campoClave);
+
+        panelFormulario.add(panelCampos, BorderLayout.CENTER);
+
+        // ======================================================
+        // BOTONES
+        // ======================================================
+
+        JPanel panelBotones = new JPanel(new BorderLayout());
+        panelBotones.setOpaque(false);
+
+        JPanel panelBotonesDerecha = new JPanel();
+        panelBotonesDerecha.setOpaque(false);
+
+        JButton btnRegistrar = new JButton("Registrar cliente");
+        btnRegistrar.setPreferredSize(new Dimension(175, 40));
+        configurarBotonPrincipal(btnRegistrar);
+
+        JButton btnLimpiar = new JButton("Limpiar");
+        btnLimpiar.setPreferredSize(new Dimension(140, 40));
+        configurarBotonSecundario(btnLimpiar);
+
+        panelBotonesDerecha.add(btnRegistrar);
+        panelBotonesDerecha.add(btnLimpiar);
+
+        panelBotones.add(panelBotonesDerecha, BorderLayout.EAST);
+
+        panelFormulario.add(
+                panelBotones,
+                BorderLayout.SOUTH
+        );
+
+        panelCentro.add(
+                panelFormulario,
+                BorderLayout.NORTH
+        );
+
+        // ======================================================
         // VALIDACIONES AL ESCRIBIR
+        // ======================================================
 
         configurarFiltros();
 
-        // BOTONES
-
-        JButton btnRegistrar = new JButton("Registrar cliente");
-        btnRegistrar.setBounds(695, 375, 175, 40);
-        configurarBotonPrincipal(btnRegistrar);
-        add(btnRegistrar);
-
-        JButton btnLimpiar = new JButton("Limpiar campos");
-        btnLimpiar.setBounds(885, 375, 140, 40);
-        configurarBotonSecundario(btnLimpiar);
-        add(btnLimpiar);
-
+        // ======================================================
         // PANEL DE LA TABLA
+        // ======================================================
 
-        JPanel panelTabla = new JPanel(null);
-        panelTabla.setBounds(25, 435, 1000, 245);
+        JPanel panelTabla = new JPanel(new BorderLayout(0, 8));
         panelTabla.setBackground(BLANCO);
-        panelTabla.setBorder(new LineBorder(BORDE, 1, true));
-        add(panelTabla);
+        panelTabla.setBorder(
+                BorderFactory.createCompoundBorder(
+                        new LineBorder(BORDE, 1, true),
+                        new EmptyBorder(12, 18, 15, 18)
+                )
+        );
 
         JLabel lblTabla = new JLabel("Clientes registrados");
-        lblTabla.setBounds(25, 12, 400, 28);
         lblTabla.setFont(new Font("SansSerif", Font.BOLD, 17));
         lblTabla.setForeground(AZUL_OSCURO);
-        panelTabla.add(lblTabla);
+        lblTabla.setPreferredSize(new Dimension(0, 28));
+
+        panelTabla.add(lblTabla, BorderLayout.NORTH);
 
         JScrollPane scrollPane = new JScrollPane();
-        scrollPane.setBounds(18, 48, 964, 180);
         scrollPane.setBorder(new LineBorder(BORDE, 1));
-        panelTabla.add(scrollPane);
+        scrollPane.setHorizontalScrollBarPolicy(
+                JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED
+        );
+        scrollPane.setVerticalScrollBarPolicy(
+                JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED
+        );
 
         tablaClientes = new JTable();
         configurarTabla();
+
         scrollPane.setViewportView(tablaClientes);
 
+        /*
+         * BorderLayout.CENTER hace que la tabla ocupe todo el
+         * espacio restante del panel, tanto horizontal como
+         * verticalmente.
+         */
+        panelTabla.add(
+                scrollPane,
+                BorderLayout.CENTER
+        );
+
+        panelCentro.add(
+                panelTabla,
+                BorderLayout.CENTER
+        );
+
+        add(
+                panelCentro,
+                BorderLayout.CENTER
+        );
+
+        // ======================================================
         // CARGAR DATOS
+        // ======================================================
 
         cargarTabla();
 
+        // ======================================================
         // EVENTO REGISTRAR
+        // ======================================================
 
         btnRegistrar.addActionListener(new ActionListener() {
 
@@ -192,7 +393,9 @@ public class PanelClientes extends JPanel {
             }
         });
 
+        // ======================================================
         // EVENTO LIMPIAR
+        // ======================================================
 
         btnLimpiar.addActionListener(new ActionListener() {
 
@@ -203,47 +406,85 @@ public class PanelClientes extends JPanel {
         });
     }
 
+    // ==========================================================
     // CREAR ETIQUETAS
+    // ==========================================================
 
-    private void agregarEtiqueta(
+    private void agregarEtiquetaGrid(
             JPanel panel,
             String texto,
-            int x,
-            int y) {
+            int columna,
+            GridBagConstraints base) {
 
         JLabel etiqueta = new JLabel(texto);
 
-        etiqueta.setBounds(x, y, 135, 30);
-        etiqueta.setFont(new Font("SansSerif", Font.BOLD, 13));
+        etiqueta.setFont(
+                new Font("SansSerif", Font.BOLD, 13)
+        );
+
         etiqueta.setForeground(TEXTO);
 
-        panel.add(etiqueta);
+        etiqueta.setHorizontalAlignment(
+                SwingConstants.LEFT
+        );
+
+        GridBagConstraints gbc =
+                (GridBagConstraints) base.clone();
+
+        gbc.gridx = columna;
+        gbc.weightx = 0.0;
+        gbc.fill = GridBagConstraints.NONE;
+        gbc.insets = new Insets(
+                5,
+                columna == 0 ? 0 : 8,
+                5,
+                columna == 2 ? 8 : 20
+        );
+
+        panel.add(etiqueta, gbc);
     }
 
+    // ==========================================================
     // CREAR CAMPOS
+    // ==========================================================
 
-    private JTextField crearCampo(
+    private JTextField crearCampoGrid(
             JPanel panel,
-            int x,
-            int y,
-            int ancho) {
+            int columna,
+            GridBagConstraints base) {
 
         JTextField campo = new JTextField();
 
         configurarCampo(campo);
 
-        campo.setBounds(x, y, ancho, 30);
+        GridBagConstraints gbc =
+                (GridBagConstraints) base.clone();
 
-        panel.add(campo);
+        gbc.gridx = columna;
+        gbc.weightx = 1.0;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.insets = new Insets(
+                5,
+                8,
+                5,
+                columna == 1 ? 20 : 0
+        );
+
+        panel.add(campo, gbc);
 
         return campo;
     }
 
+    // ==========================================================
     // ESTILO DE LOS CAMPOS
+    // ==========================================================
 
     private void configurarCampo(JTextField campo) {
 
-        campo.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        campo.setFont(
+                new Font("SansSerif", Font.PLAIN, 14)
+        );
+
         campo.setForeground(TEXTO);
         campo.setBackground(new Color(250, 252, 255));
 
@@ -251,40 +492,66 @@ public class PanelClientes extends JPanel {
                 new LineBorder(BORDE, 1, true)
         );
 
-        campo.setMargin(new java.awt.Insets(4, 10, 4, 10));
+        campo.setMargin(
+                new java.awt.Insets(4, 10, 4, 10)
+        );
+
+        campo.setPreferredSize(
+                new Dimension(0, 34)
+        );
     }
 
+    // ==========================================================
     // BOTÓN PRINCIPAL
+    // ==========================================================
 
-    private void configurarBotonPrincipal(JButton boton) {
+    private void configurarBotonPrincipal(
+            JButton boton) {
 
-        boton.setFont(new Font("SansSerif", Font.BOLD, 13));
+        boton.setFont(
+                new Font("SansSerif", Font.BOLD, 13)
+        );
+
         boton.setForeground(BLANCO);
         boton.setBackground(AZUL_PRINCIPAL);
         boton.setFocusPainted(false);
         boton.setBorderPainted(false);
         boton.setOpaque(true);
+
         boton.setCursor(
-                new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR)
+                new java.awt.Cursor(
+                        java.awt.Cursor.HAND_CURSOR
+                )
         );
     }
 
+    // ==========================================================
     // BOTÓN SECUNDARIO
+    // ==========================================================
 
-    private void configurarBotonSecundario(JButton boton) {
+    private void configurarBotonSecundario(
+            JButton boton) {
 
-        boton.setFont(new Font("SansSerif", Font.BOLD, 13));
+        boton.setFont(
+                new Font("SansSerif", Font.BOLD, 13)
+        );
+
         boton.setForeground(AZUL_OSCURO);
         boton.setBackground(AZUL_CLARO);
         boton.setFocusPainted(false);
         boton.setBorderPainted(false);
         boton.setOpaque(true);
+
         boton.setCursor(
-                new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR)
+                new java.awt.Cursor(
+                        java.awt.Cursor.HAND_CURSOR
+                )
         );
     }
 
+    // ==========================================================
     // CONFIGURAR TABLA
+    // ==========================================================
 
     private void configurarTabla() {
 
@@ -295,7 +562,8 @@ public class PanelClientes extends JPanel {
         tablaClientes.setForeground(TEXTO);
         tablaClientes.setBackground(BLANCO);
 
-        tablaClientes.setRowHeight(30);
+        tablaClientes.setRowHeight(32);
+
         tablaClientes.setShowVerticalLines(false);
         tablaClientes.setShowHorizontalLines(true);
 
@@ -303,8 +571,13 @@ public class PanelClientes extends JPanel {
                 new Color(230, 236, 244)
         );
 
-        tablaClientes.setSelectionBackground(AZUL_CLARO);
-        tablaClientes.setSelectionForeground(AZUL_OSCURO);
+        tablaClientes.setSelectionBackground(
+                AZUL_CLARO
+        );
+
+        tablaClientes.setSelectionForeground(
+                AZUL_OSCURO
+        );
 
         tablaClientes.setSelectionMode(
                 ListSelectionModel.SINGLE_SELECTION
@@ -312,16 +585,18 @@ public class PanelClientes extends JPanel {
 
         tablaClientes.setFillsViewportHeight(true);
 
-        JTableHeader encabezado = tablaClientes.getTableHeader();
+        JTableHeader encabezado =
+                tablaClientes.getTableHeader();
 
         encabezado.setBackground(AZUL_OSCURO);
         encabezado.setForeground(BLANCO);
+
         encabezado.setFont(
                 new Font("SansSerif", Font.BOLD, 13)
         );
 
         encabezado.setPreferredSize(
-                new Dimension(0, 35)
+                new Dimension(0, 38)
         );
 
         encabezado.setReorderingAllowed(false);
@@ -329,47 +604,60 @@ public class PanelClientes extends JPanel {
         DefaultTableCellRenderer renderizador =
                 new DefaultTableCellRenderer() {
 
-            private static final long serialVersionUID = 1L;
+                    private static final long serialVersionUID = 1L;
 
-            @Override
-            public Component getTableCellRendererComponent(
-                    JTable table,
-                    Object value,
-                    boolean isSelected,
-                    boolean hasFocus,
-                    int row,
-                    int column) {
+                    @Override
+                    public Component getTableCellRendererComponent(
+                            JTable table,
+                            Object value,
+                            boolean isSelected,
+                            boolean hasFocus,
+                            int row,
+                            int column) {
 
-                super.getTableCellRendererComponent(
-                        table,
-                        value,
-                        isSelected,
-                        hasFocus,
-                        row,
-                        column
-                );
+                        super.getTableCellRendererComponent(
+                                table,
+                                value,
+                                isSelected,
+                                hasFocus,
+                                row,
+                                column
+                        );
 
-                setBorder(new EmptyBorder(0, 8, 0, 8));
+                        setBorder(
+                                new EmptyBorder(
+                                        0,
+                                        8,
+                                        0,
+                                        8
+                                )
+                        );
 
-                if (isSelected) {
+                        if (isSelected) {
 
-                    setBackground(AZUL_CLARO);
-                    setForeground(AZUL_OSCURO);
+                            setBackground(AZUL_CLARO);
+                            setForeground(AZUL_OSCURO);
 
-                } else {
+                        } else {
 
-                    if (row % 2 == 0) {
-                        setBackground(BLANCO);
-                    } else {
-                        setBackground(new Color(246, 249, 253));
+                            if (row % 2 == 0) {
+                                setBackground(BLANCO);
+                            } else {
+                                setBackground(
+                                        new Color(
+                                                246,
+                                                249,
+                                                253
+                                        )
+                                );
+                            }
+
+                            setForeground(TEXTO);
+                        }
+
+                        return this;
                     }
-
-                    setForeground(TEXTO);
-                }
-
-                return this;
-            }
-        };
+                };
 
         tablaClientes.setDefaultRenderer(
                 Object.class,
@@ -377,25 +665,58 @@ public class PanelClientes extends JPanel {
         );
     }
 
+    // ==========================================================
     // CONFIGURAR FILTROS DE LOS CAMPOS
+    // ==========================================================
 
     private void configurarFiltros() {
 
-        aplicarFiltro(txtCedula, "[0-9/-]*", 13);
+        aplicarFiltro(
+                txtCedula,
+                "[0-9/-]*",
+                13
+        );
 
-        aplicarFiltro(txtNombre, "[\\p{L} .'-]*", 40);
-        aplicarFiltro(txtApellido, "[\\p{L} .'-]*", 40);
+        aplicarFiltro(
+                txtNombre,
+                "[\\p{L} .'-]*",
+                40
+        );
 
-        aplicarFiltro(txtTelefono, "[0-9/-]*", 12);
+        aplicarFiltro(
+                txtApellido,
+                "[\\p{L} .'-]*",
+                40
+        );
 
-        aplicarFiltro(txtCorreo, "[A-Za-z0-9._%+@-]*", 100);
+        aplicarFiltro(
+                txtTelefono,
+                "[0-9/-]*",
+                12
+        );
 
-        aplicarFiltro(txtDireccion, "[\\p{L}\\p{N} .,/#'-]*", 150);
+        aplicarFiltro(
+                txtCorreo,
+                "[A-Za-z0-9._%+@-]*",
+                100
+        );
 
-        aplicarFiltro(txtUsuario, "[A-Za-z0-9._-]*", 30);
+        aplicarFiltro(
+                txtDireccion,
+                "[\\p{L}\\p{N} .,/#'-]*",
+                150
+        );
+
+        aplicarFiltro(
+                txtUsuario,
+                "[A-Za-z0-9._-]*",
+                30
+        );
     }
 
+    // ==========================================================
     // MÉTODO GENERAL PARA FILTRAR ENTRADAS
+    // ==========================================================
 
     private void aplicarFiltro(
             JTextField campo,
@@ -406,13 +727,19 @@ public class PanelClientes extends JPanel {
                 (AbstractDocument) campo.getDocument();
 
         documento.setDocumentFilter(
-                new FiltroEntrada(expresion, longitudMaxima)
+                new FiltroEntrada(
+                        expresion,
+                        longitudMaxima
+                )
         );
     }
 
+    // ==========================================================
     // FILTRO PERSONALIZADO
+    // ==========================================================
 
-    private class FiltroEntrada extends DocumentFilter {
+    private class FiltroEntrada
+            extends DocumentFilter {
 
         private Pattern patron;
         private int longitudMaxima;
@@ -433,7 +760,13 @@ public class PanelClientes extends JPanel {
                 AttributeSet attr)
                 throws BadLocationException {
 
-            reemplazar(fb, offset, 0, texto, attr);
+            reemplazar(
+                    fb,
+                    offset,
+                    0,
+                    texto,
+                    attr
+            );
         }
 
         @Override
@@ -445,7 +778,13 @@ public class PanelClientes extends JPanel {
                 AttributeSet attrs)
                 throws BadLocationException {
 
-            reemplazar(fb, offset, length, texto, attrs);
+            reemplazar(
+                    fb,
+                    offset,
+                    length,
+                    texto,
+                    attrs
+            );
         }
 
         private void reemplazar(
@@ -460,42 +799,73 @@ public class PanelClientes extends JPanel {
                 return;
             }
 
-            String actual = fb.getDocument().getText(
-                    0,
-                    fb.getDocument().getLength()
-            );
+            String actual =
+                    fb.getDocument().getText(
+                            0,
+                            fb.getDocument().getLength()
+                    );
 
-            String nuevo = actual.substring(0, offset)
-                    + texto
-                    + actual.substring(offset + length);
+            String nuevo =
+                    actual.substring(0, offset)
+                            + texto
+                            + actual.substring(
+                                    offset + length
+                            );
 
             if (nuevo.length() <= longitudMaxima
                     && patron.matcher(nuevo).matches()) {
 
-                fb.replace(offset, length, texto, attrs);
+                fb.replace(
+                        offset,
+                        length,
+                        texto,
+                        attrs
+                );
             }
         }
     }
 
+    // ==========================================================
     // REGISTRAR CLIENTE
+    // ==========================================================
 
     private void registrarCliente() {
 
-        String cedula = txtCedula.getText().trim();
-        String nombre = txtNombre.getText().trim();
-        String apellido = txtApellido.getText().trim();
-        String telefono = txtTelefono.getText().trim();
-        String correo = txtCorreo.getText().trim();
-        String direccion = txtDireccion.getText().trim();
-        String usuario = txtUsuario.getText().trim();
+        String cedula =
+                txtCedula.getText().trim();
 
-        char[] claveCaracteres = txtClave.getPassword();
-        String clave = new String(claveCaracteres).trim();
+        String nombre =
+                txtNombre.getText().trim();
 
-        if (cedula.isEmpty() || nombre.isEmpty()
-                || apellido.isEmpty() || telefono.isEmpty()
-                || correo.isEmpty() || direccion.isEmpty()
-                || usuario.isEmpty() || clave.isEmpty()) {
+        String apellido =
+                txtApellido.getText().trim();
+
+        String telefono =
+                txtTelefono.getText().trim();
+
+        String correo =
+                txtCorreo.getText().trim();
+
+        String direccion =
+                txtDireccion.getText().trim();
+
+        String usuario =
+                txtUsuario.getText().trim();
+
+        char[] claveCaracteres =
+                txtClave.getPassword();
+
+        String clave =
+                new String(claveCaracteres).trim();
+
+        if (cedula.isEmpty()
+                || nombre.isEmpty()
+                || apellido.isEmpty()
+                || telefono.isEmpty()
+                || correo.isEmpty()
+                || direccion.isEmpty()
+                || usuario.isEmpty()
+                || clave.isEmpty()) {
 
             JOptionPane.showMessageDialog(
                     this,
@@ -603,12 +973,16 @@ public class PanelClientes extends JPanel {
             return;
         }
 
+        // ======================================================
         // NORMALIZAR DATOS
+        // ======================================================
 
         cedula = formatearCedula(cedula);
         telefono = formatearTelefono(telefono);
 
+        // ======================================================
         // GENERAR CÓDIGO
+        // ======================================================
 
         int id = Altice.getGeneradorIdPersona();
         String codigo;
@@ -622,7 +996,8 @@ public class PanelClientes extends JPanel {
 
             for (Cliente c : altice.obtenerClientes()) {
 
-                if (c.getCodigo().equalsIgnoreCase(codigo)) {
+                if (c.getCodigo()
+                        .equalsIgnoreCase(codigo)) {
 
                     id++;
                     repetido = true;
@@ -634,34 +1009,43 @@ public class PanelClientes extends JPanel {
 
         Altice.setGeneradorIdPersona(id + 1);
 
+        // ======================================================
         // CREAR CLIENTE
+        // ======================================================
 
-        Cliente cliente = new Cliente(
-                cedula,
-                nombre,
-                apellido,
-                telefono,
-                correo,
-                direccion,
-                codigo,
-                new Date()
-        );
+        Cliente cliente =
+                new Cliente(
+                        cedula,
+                        nombre,
+                        apellido,
+                        telefono,
+                        correo,
+                        direccion,
+                        codigo,
+                        new Date()
+                );
 
+        // ======================================================
         // CONFIGURAR CREDENCIALES
+        // ======================================================
 
         cliente.setUsuario(usuario);
         cliente.setClave(clave);
 
+        // ======================================================
         // REGISTRAR EN ALTICE
+        // ======================================================
 
-        boolean registrado = altice.registrarCliente(cliente);
+        boolean registrado =
+                altice.registrarCliente(cliente);
 
         if (registrado) {
 
             JOptionPane.showMessageDialog(
                     this,
                     "Cliente registrado correctamente.\n"
-                            + "Código: " + cliente.getCodigo(),
+                            + "Código: "
+                            + cliente.getCodigo(),
                     "Registro exitoso",
                     JOptionPane.INFORMATION_MESSAGE
             );
@@ -681,14 +1065,21 @@ public class PanelClientes extends JPanel {
             );
         }
 
-        java.util.Arrays.fill(claveCaracteres, '\0');
+        java.util.Arrays.fill(
+                claveCaracteres,
+                '\0'
+        );
     }
 
+    // ==========================================================
     // VALIDAR CÉDULA DOMINICANA
+    // ==========================================================
 
-    private boolean validarCedulaDominicana(String cedula) {
+    private boolean validarCedulaDominicana(
+            String cedula) {
 
-        String numero = cedula.replaceAll("[/-]", "");
+        String numero =
+                cedula.replaceAll("[/-]", "");
 
         if (!numero.matches("[0-9]{11}")) {
             return false;
@@ -702,13 +1093,16 @@ public class PanelClientes extends JPanel {
 
         for (int i = 0; i < 10; i++) {
 
-            int digito = Character.getNumericValue(
-                    numero.charAt(i)
-            );
+            int digito =
+                    Character.getNumericValue(
+                            numero.charAt(i)
+                    );
 
-            int multiplicador = (i % 2 == 0) ? 1 : 2;
+            int multiplicador =
+                    (i % 2 == 0) ? 1 : 2;
 
-            int resultado = digito * multiplicador;
+            int resultado =
+                    digito * multiplicador;
 
             if (resultado > 9) {
                 resultado -= 9;
@@ -717,20 +1111,26 @@ public class PanelClientes extends JPanel {
             suma += resultado;
         }
 
-        int verificador = (10 - (suma % 10)) % 10;
+        int verificador =
+                (10 - (suma % 10)) % 10;
 
-        int ultimoDigito = Character.getNumericValue(
-                numero.charAt(10)
-        );
+        int ultimoDigito =
+                Character.getNumericValue(
+                        numero.charAt(10)
+                );
 
         return verificador == ultimoDigito;
     }
 
+    // ==========================================================
     // FORMATEAR CÉDULA
+    // ==========================================================
 
-    private String formatearCedula(String cedula) {
+    private String formatearCedula(
+            String cedula) {
 
-        String numero = cedula.replaceAll("[/-]", "");
+        String numero =
+                cedula.replaceAll("[/-]", "");
 
         return numero.substring(0, 3)
                 + "-"
@@ -739,28 +1139,37 @@ public class PanelClientes extends JPanel {
                 + numero.substring(10);
     }
 
+    // ==========================================================
     // VALIDAR TELÉFONO DOMINICANO
+    // ==========================================================
 
-    private boolean validarTelefonoDominicano(String telefono) {
+    private boolean validarTelefonoDominicano(
+            String telefono) {
 
-        String numero = telefono.replaceAll("[/-]", "");
+        String numero =
+                telefono.replaceAll("[/-]", "");
 
         if (!numero.matches("[0-9]{10}")) {
             return false;
         }
 
-        String prefijo = numero.substring(0, 3);
+        String prefijo =
+                numero.substring(0, 3);
 
         return prefijo.equals("809")
                 || prefijo.equals("829")
                 || prefijo.equals("849");
     }
 
+    // ==========================================================
     // FORMATEAR TELÉFONO
+    // ==========================================================
 
-    private String formatearTelefono(String telefono) {
+    private String formatearTelefono(
+            String telefono) {
 
-        String numero = telefono.replaceAll("[/-]", "");
+        String numero =
+                telefono.replaceAll("[/-]", "");
 
         return numero.substring(0, 3)
                 + "-"
@@ -769,16 +1178,24 @@ public class PanelClientes extends JPanel {
                 + numero.substring(6);
     }
 
+    // ==========================================================
     // VALIDAR NOMBRE Y APELLIDO
+    // ==========================================================
 
-    private boolean validarNombre(String nombre) {
+    private boolean validarNombre(
+            String nombre) {
 
-        return nombre.matches("[\\p{L}]+([ .'-][\\p{L}]+)*");
+        return nombre.matches(
+                "[\\p{L}]+([ .'-][\\p{L}]+)*"
+        );
     }
 
+    // ==========================================================
     // VALIDAR CORREO
+    // ==========================================================
 
-    private boolean validarCorreo(String correo) {
+    private boolean validarCorreo(
+            String correo) {
 
         if (correo.length() > 100) {
             return false;
@@ -790,20 +1207,28 @@ public class PanelClientes extends JPanel {
         );
     }
 
+    // ==========================================================
     // VALIDAR CONTRASEÑA
+    // ==========================================================
 
-    private boolean validarClave(String clave) {
+    private boolean validarClave(
+            String clave) {
 
-        if (clave.length() < 8 || clave.length() > 64) {
+        if (clave.length() < 8
+                || clave.length() > 64) {
+
             return false;
         }
 
         boolean tieneLetra = false;
         boolean tieneNumero = false;
 
-        for (int i = 0; i < clave.length(); i++) {
+        for (int i = 0;
+                i < clave.length();
+                i++) {
 
-            char caracter = clave.charAt(i);
+            char caracter =
+                    clave.charAt(i);
 
             if (Character.isLetter(caracter)) {
                 tieneLetra = true;
@@ -817,19 +1242,25 @@ public class PanelClientes extends JPanel {
         return tieneLetra && tieneNumero;
     }
 
+    // ==========================================================
     // CARGAR TABLA
+    // ==========================================================
 
     private void cargarTabla() {
 
-        DefaultTableModel modelo = new DefaultTableModel() {
+        DefaultTableModel modelo =
+                new DefaultTableModel() {
 
-            private static final long serialVersionUID = 1L;
+                    private static final long serialVersionUID = 1L;
 
-            @Override
-            public boolean isCellEditable(int fila, int columna) {
-                return false;
-            }
-        };
+                    @Override
+                    public boolean isCellEditable(
+                            int fila,
+                            int columna) {
+
+                        return false;
+                    }
+                };
 
         modelo.addColumn("Código");
         modelo.addColumn("Cédula");
@@ -841,36 +1272,80 @@ public class PanelClientes extends JPanel {
         modelo.addColumn("Estado");
         modelo.addColumn("Fecha registro");
 
-        ArrayList<Cliente> clientes = altice.obtenerClientes();
+        ArrayList<Cliente> clientes =
+                altice.obtenerClientes();
 
         SimpleDateFormat formatoFecha =
-                new SimpleDateFormat("dd/MM/yyyy");
+                new SimpleDateFormat(
+                        "dd/MM/yyyy"
+                );
 
         for (Cliente cliente : clientes) {
 
-            modelo.addRow(new Object[] {
+            modelo.addRow(
+                    new Object[]{
 
-                    cliente.getCodigo(),
-                    cliente.getCedula(),
-                    cliente.getNombre(),
-                    cliente.getApellido(),
-                    cliente.getTelefono(),
-                    cliente.getCorreo(),
-                    cliente.getUsuario(),
-                    cliente.isActivo() ? "Activo" : "Inactivo",
-                    cliente.getFechaRegistro() != null
-                            ? formatoFecha.format(cliente.getFechaRegistro())
-                            : "Sin fecha"
+                            cliente.getCodigo(),
+                            cliente.getCedula(),
+                            cliente.getNombre(),
+                            cliente.getApellido(),
+                            cliente.getTelefono(),
+                            cliente.getCorreo(),
+                            cliente.getUsuario(),
+                            cliente.isActivo()
+                                    ? "Activo"
+                                    : "Inactivo",
+                            cliente.getFechaRegistro() != null
+                                    ? formatoFecha.format(
+                                            cliente.getFechaRegistro()
+                                    )
+                                    : "Sin fecha"
 
-            });
+                    }
+            );
         }
 
         tablaClientes.setModel(modelo);
 
         configurarTabla();
+
+        /*
+         * ======================================================
+         * ANCHOS INICIALES DE LAS COLUMNAS
+         * ======================================================
+         *
+         * Estos valores evitan que las columnas importantes
+         * queden excesivamente comprimidas.
+         */
+        int[] anchos = {
+                90,   // Código
+                115,  // Cédula
+                140,  // Nombre
+                140,  // Apellido
+                125,  // Teléfono
+                240,  // Correo
+                120,  // Usuario
+                100,  // Estado
+                130   // Fecha
+        };
+
+        for (int i = 0;
+                i < anchos.length
+                && i < tablaClientes.getColumnCount();
+                i++) {
+
+            tablaClientes
+                    .getColumnModel()
+                    .getColumn(i)
+                    .setPreferredWidth(
+                            anchos[i]
+                    );
+        }
     }
 
+    // ==========================================================
     // LIMPIAR CAMPOS
+    // ==========================================================
 
     private void limpiarCampos() {
 

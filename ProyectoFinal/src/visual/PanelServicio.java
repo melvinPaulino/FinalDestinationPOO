@@ -1,10 +1,15 @@
 
 package visual;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
+import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.math.BigDecimal;
@@ -18,10 +23,11 @@ import javax.swing.JPanel;
 import javax.swing.JLabel;
 import javax.swing.JButton;
 import javax.swing.JTable;
-import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.JOptionPane;
 import javax.swing.ListSelectionModel;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 import javax.swing.table.DefaultTableCellRenderer;
@@ -61,77 +67,104 @@ public class PanelServicio extends JPanel {
 
         altice = Altice.getInstancia();
 
-        setPreferredSize(new Dimension(1050, 710));
-        setMinimumSize(new Dimension(1050, 710));
-        setBorder(new EmptyBorder(15, 20, 15, 20));
-        setLayout(null);
+        setLayout(new BorderLayout(0, 15));
+        setBorder(new EmptyBorder(18, 22, 18, 22));
         setBackground(FONDO);
+
+        // PANEL SUPERIOR
+
+        JPanel panelSuperior = new JPanel(new BorderLayout(0, 15));
+        panelSuperior.setBackground(FONDO);
 
         // ENCABEZADO
 
-        JPanel panelTitulo = new JPanel(null);
-        panelTitulo.setBounds(25, 18, 1000, 75);
+        JPanel panelTitulo = new JPanel(new BorderLayout());
+        panelTitulo.setPreferredSize(new Dimension(0, 75));
         panelTitulo.setBackground(AZUL_OSCURO);
-        add(panelTitulo);
+        panelTitulo.setBorder(new EmptyBorder(10, 25, 10, 20));
 
         JLabel lblTitulo = new JLabel("GESTIÓN DE SERVICIOS");
-        lblTitulo.setBounds(30, 12, 500, 32);
         lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 25));
         lblTitulo.setForeground(BLANCO);
-        panelTitulo.add(lblTitulo);
 
         JLabel lblSubtitulo = new JLabel(
                 "Administración y registro de servicios de Altice"
         );
-        lblSubtitulo.setBounds(32, 45, 600, 20);
         lblSubtitulo.setFont(new Font("SansSerif", Font.PLAIN, 13));
         lblSubtitulo.setForeground(new Color(210, 225, 245));
-        panelTitulo.add(lblSubtitulo);
+
+        JPanel textosTitulo = new JPanel();
+        textosTitulo.setLayout(
+                new BoxLayout(textosTitulo, BoxLayout.Y_AXIS)
+        );
+        textosTitulo.setOpaque(false);
+        textosTitulo.add(lblTitulo);
+        textosTitulo.add(Box.createVerticalStrut(3));
+        textosTitulo.add(lblSubtitulo);
+
+        panelTitulo.add(textosTitulo, BorderLayout.CENTER);
+
+        panelSuperior.add(panelTitulo, BorderLayout.NORTH);
+
+        // CONTENEDOR DEL FORMULARIO Y LOS BOTONES
+
+        JPanel panelContenidoSuperior = new JPanel(
+                new BorderLayout(0, 10)
+        );
+        panelContenidoSuperior.setOpaque(false);
 
         // PANEL DEL FORMULARIO
 
-        JPanel panelFormulario = new JPanel(null);
-        panelFormulario.setBounds(25, 110, 1000, 250);
+        JPanel panelFormulario = new JPanel(new GridBagLayout());
         panelFormulario.setBackground(BLANCO);
-        panelFormulario.setBorder(new LineBorder(BORDE, 1, true));
-        add(panelFormulario);
+        panelFormulario.setBorder(
+                new LineBorder(BORDE, 1, true)
+        );
+        panelFormulario.setPreferredSize(new Dimension(0, 225));
+
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(9, 18, 9, 18);
+        gbc.anchor = GridBagConstraints.WEST;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
 
         JLabel lblDatos = new JLabel("Información del servicio");
-        lblDatos.setBounds(25, 12, 400, 28);
         lblDatos.setFont(new Font("SansSerif", Font.BOLD, 17));
         lblDatos.setForeground(AZUL_OSCURO);
-        panelFormulario.add(lblDatos);
+
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.gridwidth = 2;
+        gbc.weightx = 1;
+        panelFormulario.add(lblDatos, gbc);
 
         // NOMBRE
 
         agregarEtiqueta(
                 panelFormulario,
                 "Nombre del servicio:",
-                30,
-                61
+                0,
+                1
         );
 
         txtNombre = crearCampo(
                 panelFormulario,
-                190,
-                57,
-                780
+                1,
+                1
         );
 
-        // DESCRIPCION
+        // DESCRIPCIÓN
 
         agregarEtiqueta(
                 panelFormulario,
                 "Descripción:",
-                30,
-                125
+                0,
+                2
         );
 
         txtDescripcion = crearCampo(
                 panelFormulario,
-                190,
-                121,
-                780
+                1,
+                2
         );
 
         // PRECIO
@@ -139,59 +172,104 @@ public class PanelServicio extends JPanel {
         agregarEtiqueta(
                 panelFormulario,
                 "Precio:",
-                30,
-                189
+                0,
+                3
         );
 
         txtPrecio = crearCampo(
                 panelFormulario,
-                190,
-                185,
-                300
+                1,
+                3
+        );
+
+        panelContenidoSuperior.add(
+                panelFormulario,
+                BorderLayout.CENTER
         );
 
         // VALIDACIONES AL ESCRIBIR
 
         aplicarFiltro(txtNombre, "[^\\p{Cntrl}]*", 80);
-
         aplicarFiltro(txtDescripcion, "[^\\p{Cntrl}]*", 500);
-
         aplicarFiltro(txtPrecio, "\\d*(\\.\\d{0,2})?", 12);
 
         // BOTONES
 
+        JPanel panelBotones = new JPanel(new BorderLayout());
+        panelBotones.setOpaque(false);
+        panelBotones.setPreferredSize(new Dimension(0, 50));
+
+        JPanel panelBotonesDerecha = new JPanel();
+        panelBotonesDerecha.setLayout(
+                new BoxLayout(panelBotonesDerecha, BoxLayout.X_AXIS)
+        );
+        panelBotonesDerecha.setOpaque(false);
+
         JButton btnRegistrar = new JButton("Registrar servicio");
-        btnRegistrar.setBounds(695, 375, 175, 40);
         configurarBotonPrincipal(btnRegistrar);
-        add(btnRegistrar);
+        btnRegistrar.setPreferredSize(new Dimension(175, 40));
+        btnRegistrar.setMaximumSize(new Dimension(175, 40));
 
-        JButton btnLimpiar = new JButton("Limpiar campos");
-        btnLimpiar.setBounds(885, 375, 140, 40);
+        JButton btnLimpiar = new JButton("Limpiar");
         configurarBotonSecundario(btnLimpiar);
-        add(btnLimpiar);
+        btnLimpiar.setPreferredSize(new Dimension(150, 40));
+        btnLimpiar.setMaximumSize(new Dimension(150, 40));
 
-        // PANEL DE LA TABLA
+        panelBotonesDerecha.add(btnRegistrar);
+        panelBotonesDerecha.add(Box.createHorizontalStrut(12));
+        panelBotonesDerecha.add(btnLimpiar);
 
-        JPanel panelTabla = new JPanel(null);
-        panelTabla.setBounds(25, 435, 1000, 245);
+        panelBotones.add(
+                panelBotonesDerecha,
+                BorderLayout.EAST
+        );
+
+        panelContenidoSuperior.add(
+                panelBotones,
+                BorderLayout.SOUTH
+        );
+
+        panelSuperior.add(
+                panelContenidoSuperior,
+                BorderLayout.CENTER
+        );
+
+        // PANEL DE SERVICIOS REGISTRADOS
+
+        JPanel panelTabla = new JPanel(new BorderLayout(0, 10));
         panelTabla.setBackground(BLANCO);
-        panelTabla.setBorder(new LineBorder(BORDE, 1, true));
-        add(panelTabla);
+        panelTabla.setBorder(
+                new EmptyBorder(15, 18, 15, 18)
+        );
 
         JLabel lblTabla = new JLabel("Servicios registrados");
-        lblTabla.setBounds(25, 12, 400, 28);
         lblTabla.setFont(new Font("SansSerif", Font.BOLD, 17));
         lblTabla.setForeground(AZUL_OSCURO);
-        panelTabla.add(lblTabla);
 
-        JScrollPane scrollPane = new JScrollPane();
-        scrollPane.setBounds(18, 48, 964, 180);
-        scrollPane.setBorder(new LineBorder(BORDE, 1));
-        panelTabla.add(scrollPane);
+        panelTabla.add(lblTabla, BorderLayout.NORTH);
 
         tablaServicios = new JTable();
         configurarTabla();
-        scrollPane.setViewportView(tablaServicios);
+
+        // TABLA ESTÁTICA: SIN SCROLLPANE
+
+        JTableHeader encabezado = tablaServicios.getTableHeader();
+
+        JPanel panelContenidoTabla = new JPanel(new BorderLayout());
+        panelContenidoTabla.setBackground(BLANCO);
+        panelContenidoTabla.setBorder(
+                new LineBorder(BORDE, 1)
+        );
+
+        panelContenidoTabla.add(encabezado, BorderLayout.NORTH);
+        panelContenidoTabla.add(tablaServicios, BorderLayout.CENTER);
+
+        panelTabla.add(panelContenidoTabla, BorderLayout.CENTER);
+
+        // DISTRIBUCIÓN PRINCIPAL DE LA PANTALLA
+
+        add(panelSuperior, BorderLayout.NORTH);
+        add(panelTabla, BorderLayout.CENTER);
 
         // CARGAR DATOS
 
@@ -223,33 +301,44 @@ public class PanelServicio extends JPanel {
     private void agregarEtiqueta(
             JPanel panel,
             String texto,
-            int x,
-            int y) {
+            int columna,
+            int fila) {
 
         JLabel etiqueta = new JLabel(texto);
 
-        etiqueta.setBounds(x, y, 155, 30);
         etiqueta.setFont(new Font("SansSerif", Font.BOLD, 13));
         etiqueta.setForeground(TEXTO);
 
-        panel.add(etiqueta);
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.gridx = columna;
+        gbc.gridy = fila;
+        gbc.insets = new Insets(9, 18, 9, 18);
+        gbc.anchor = GridBagConstraints.WEST;
+
+        panel.add(etiqueta, gbc);
     }
 
     // CREAR CAMPOS
 
     private JTextField crearCampo(
             JPanel panel,
-            int x,
-            int y,
-            int ancho) {
+            int columna,
+            int fila) {
 
         JTextField campo = new JTextField();
 
         configurarCampo(campo);
 
-        campo.setBounds(x, y, ancho, 30);
+        campo.setPreferredSize(new Dimension(200, 34));
 
-        panel.add(campo);
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.gridx = columna;
+        gbc.gridy = fila;
+        gbc.weightx = 1;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.insets = new Insets(9, 18, 9, 18);
+
+        panel.add(campo, gbc);
 
         return campo;
     }
@@ -266,7 +355,7 @@ public class PanelServicio extends JPanel {
                 new LineBorder(BORDE, 1, true)
         );
 
-        campo.setMargin(new java.awt.Insets(4, 10, 4, 10));
+        campo.setMargin(new Insets(4, 10, 4, 10));
     }
 
     // BOTÓN PRINCIPAL
@@ -280,7 +369,7 @@ public class PanelServicio extends JPanel {
         boton.setBorderPainted(false);
         boton.setOpaque(true);
         boton.setCursor(
-                new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR)
+                new Cursor(Cursor.HAND_CURSOR)
         );
     }
 
@@ -295,7 +384,7 @@ public class PanelServicio extends JPanel {
         boton.setBorderPainted(false);
         boton.setOpaque(true);
         boton.setCursor(
-                new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR)
+                new Cursor(Cursor.HAND_CURSOR)
         );
     }
 
@@ -310,7 +399,7 @@ public class PanelServicio extends JPanel {
         tablaServicios.setForeground(TEXTO);
         tablaServicios.setBackground(BLANCO);
 
-        tablaServicios.setRowHeight(30);
+        tablaServicios.setRowHeight(32);
         tablaServicios.setShowVerticalLines(false);
         tablaServicios.setShowHorizontalLines(true);
 
@@ -325,7 +414,10 @@ public class PanelServicio extends JPanel {
                 ListSelectionModel.SINGLE_SELECTION
         );
 
-        tablaServicios.setFillsViewportHeight(true);
+        tablaServicios.setFillsViewportHeight(false);
+        tablaServicios.setAutoResizeMode(
+                JTable.AUTO_RESIZE_ALL_COLUMNS
+        );
 
         JTableHeader encabezado = tablaServicios.getTableHeader();
 
@@ -555,7 +647,7 @@ public class PanelServicio extends JPanel {
                     }
 
                 } catch (NumberFormatException e) {
-                    // Ignorar codigos antiguos que no sean numéricos.
+                    // Ignorar códigos antiguos que no sean numéricos.
                 }
             }
         }
