@@ -34,9 +34,9 @@ public class PanelGestionPlan extends JPanel {
 
     private static final long serialVersionUID = 1L;
 
-    // =====================================================
+    
     // PALETA DE COLORES
-    // =====================================================
+    
 
     private final Color AZUL_OSCURO = new Color(13, 71, 161);
     private final Color AZUL = new Color(25, 118, 210);
@@ -57,9 +57,9 @@ public class PanelGestionPlan extends JPanel {
     private JPanel panelTarjetas;
     private JLabel lblResultados;
 
-    // =====================================================
+    
     // CONSTRUCTOR
-    // =====================================================
+    
 
     public PanelGestionPlan() {
 
@@ -78,9 +78,9 @@ public class PanelGestionPlan extends JPanel {
         cargarPlanes();
     }
 
-    // =====================================================
+    
     // CONSTRUIR INTERFAZ PRINCIPAL
-    // =====================================================
+    
 
     private void construirInterfaz() {
 
@@ -297,9 +297,9 @@ public class PanelGestionPlan extends JPanel {
         );
     }
 
-    // =====================================================
+    
     // CARGAR PLANES
-    // =====================================================
+    
 
     private void cargarPlanes() {
 
@@ -356,9 +356,9 @@ public class PanelGestionPlan extends JPanel {
         panelTarjetas.repaint();
     }
 
-    // =====================================================
+    
     // FILTRAR PLANES
-    // =====================================================
+    
 
     private boolean coincideBusqueda(Plan plan, String busqueda) {
 
@@ -380,9 +380,9 @@ public class PanelGestionPlan extends JPanel {
         return valor.toLowerCase().contains(busqueda);
     }
 
-    // =====================================================
+    
     // CREAR TARJETA DE PLAN
-    // =====================================================
+    
 
     private JPanel crearTarjetaPlan(Plan plan) {
 
@@ -610,9 +610,9 @@ public class PanelGestionPlan extends JPanel {
         return tarjeta;
     }
 
-    // =====================================================
+    
     // MODIFICAR PLAN EN LA MISMA TARJETA
-    // =====================================================
+    
 
     private void mostrarEdicion(JPanel tarjeta, Plan plan) {
 
@@ -768,9 +768,9 @@ public class PanelGestionPlan extends JPanel {
         tarjeta.repaint();
     }
 
-    // =====================================================
+    
     // CREAR CAMPOS DEL FORMULARIO DE EDICIÓN
-    // =====================================================
+    
 
     private JTextField crearCampoEdicion(
             JPanel panel,
@@ -799,9 +799,9 @@ public class PanelGestionPlan extends JPanel {
         return campo;
     }
 
-    // =====================================================
+    
     // DESACTIVAR PLAN
-    // =====================================================
+    
 
     private void desactivarPlan(Plan plan) {
 
@@ -842,9 +842,9 @@ public class PanelGestionPlan extends JPanel {
         }
     }
 
-    // =====================================================
+    
     // REACTIVAR PLAN
-    // =====================================================
+    
 
     private void activarPlan(Plan plan) {
 
@@ -883,9 +883,9 @@ public class PanelGestionPlan extends JPanel {
         }
     }
 
-    // =====================================================
+    
     // ELIMINAR PLAN
-    // =====================================================
+    
 
     private void eliminarPlan(Plan plan) {
 
@@ -928,9 +928,9 @@ public class PanelGestionPlan extends JPanel {
         }
     }
 
-    // =====================================================
+    
     // AGREGAR DATOS A LA TARJETA
-    // =====================================================
+    
 
     private void agregarDato(
             JPanel panel,
@@ -957,9 +957,9 @@ public class PanelGestionPlan extends JPanel {
         panel.add(lblDato);
     }
 
-    // =====================================================
+    
     // ESTILO DE LOS CAMPOS
-    // =====================================================
+    
 
     private void configurarCampo(JTextField campo) {
 
@@ -979,9 +979,9 @@ public class PanelGestionPlan extends JPanel {
         );
     }
 
-    // =====================================================
+    
     // ESTILO DE BOTONES
-    // =====================================================
+    
 
     private void configurarBotonPrincipal(JButton boton) {
 

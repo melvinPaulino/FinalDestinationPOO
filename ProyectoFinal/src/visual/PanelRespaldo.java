@@ -17,7 +17,7 @@ import logico.Altice;
 import hilos.HilosGuardar;
 import red.ClienteRespaldo;
 
-/** Pantalla para guardar el estado local y transmitir altice.dat al servidor TCP. */
+// Pantalla para guardar el estado local y transmitir altice.dat al servidor TCP.
 public class PanelRespaldo extends JPanel {
 
 	private static final long serialVersionUID = 1L;

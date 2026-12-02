@@ -13,7 +13,7 @@ import logico.Empleado;
 import logico.Persona;
 import logico.Trabajador;
 
-/** Gestión de trabajadores y administrativos. El CRUD de comerciales permanece en su panel existente. */
+//Gestión de trabajadores y administrativos. El CRUD de comerciales permanece en su panel existente.
 public class PanelPersonal extends PanelCrud {
 
 	private static final long serialVersionUID = 1L;

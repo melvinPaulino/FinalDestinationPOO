@@ -50,9 +50,9 @@ public class PanelPlan extends JPanel {
 
 	private static final long serialVersionUID = 1L;
 
-	// ==========================================================
+	
 	// PALETA DE COLORES
-	// ==========================================================
+	
 
 	private final Color AZUL_OSCURO = new Color(13, 71, 161);
 	private final Color AZUL_PRINCIPAL = new Color(25, 118, 210);
@@ -63,9 +63,9 @@ public class PanelPlan extends JPanel {
 	private final Color GRIS = new Color(110, 120, 135);
 	private final Color BORDE = new Color(215, 225, 238);
 
-	// ==========================================================
+	
 	// COMPONENTES
-	// ==========================================================
+	
 
 	private JTextField txtNombre;
 	private JTextField txtDescripcion;
@@ -81,9 +81,9 @@ public class PanelPlan extends JPanel {
 
 	private boolean cargandoComboPlan = false;
 
-	// ==========================================================
+	
 	// CONSTRUCTOR
-	// ==========================================================
+	
 
 	public PanelPlan() {
 
@@ -95,9 +95,9 @@ public class PanelPlan extends JPanel {
 		setLayout(new BorderLayout(0, 15));
 		setBackground(FONDO);
 
-		// ======================================================
+		
 		// ENCABEZADO
-		// ======================================================
+		
 
 		JPanel panelTitulo = new JPanel(null);
 		panelTitulo.setPreferredSize(new Dimension(0, 75));
@@ -117,24 +117,24 @@ public class PanelPlan extends JPanel {
 
 		add(panelTitulo, BorderLayout.NORTH);
 
-		// ======================================================
+		
 		// CONTENIDO CENTRAL
-		// ======================================================
+		
 
 		JPanel panelCentro = new JPanel(new BorderLayout(0, 14));
 		panelCentro.setOpaque(false);
 
-		// ======================================================
+		
 		// PANEL SUPERIOR
-		// ======================================================
+		
 
 		JPanel panelSuperior = new JPanel();
 		panelSuperior.setLayout(new javax.swing.BoxLayout(panelSuperior, javax.swing.BoxLayout.Y_AXIS));
 		panelSuperior.setOpaque(false);
 
-		// ======================================================
+		
 		// PANEL DEL FORMULARIO
-		// ======================================================
+		
 
 		JPanel panelFormulario = new JPanel(new BorderLayout(0, 8));
 		panelFormulario.setBackground(BLANCO);
@@ -193,9 +193,9 @@ public class PanelPlan extends JPanel {
 
 		panelFormulario.add(panelCampos, BorderLayout.CENTER);
 
-		// ======================================================
+		
 		// BOTONES DEL FORMULARIO
-		// ======================================================
+		
 
 		JPanel panelBotones = new JPanel(new BorderLayout());
 		panelBotones.setOpaque(false);
@@ -220,9 +220,9 @@ public class PanelPlan extends JPanel {
 
 		panelSuperior.add(panelFormulario);
 
-		// ======================================================
+		
 		// PANEL DE ASOCIACIÓN DE SERVICIOS
-		// ======================================================
+		
 
 		JPanel panelAsociacion = new JPanel(new BorderLayout(0, 8));
 		panelAsociacion.setBackground(BLANCO);
@@ -311,16 +311,16 @@ public class PanelPlan extends JPanel {
 
 		panelCentro.add(panelSuperior, BorderLayout.NORTH);
 
-		// ======================================================
+		
 		// PANEL DE TABLAS
-		// ======================================================
+		
 
 		JPanel panelTablas = new JPanel(new GridLayout(1, 2, 14, 0));
 		panelTablas.setOpaque(false);
 
-		// ======================================================
+		
 		// TABLA DE PLANES
-		// ======================================================
+		
 
 		JPanel panelListadoPlanes = crearPanelTabla("Planes registrados");
 
@@ -340,9 +340,9 @@ public class PanelPlan extends JPanel {
 
 		panelTablas.add(panelListadoPlanes);
 
-		// ======================================================
+		
 		// TABLA DE SERVICIOS ASOCIADOS
-		// ======================================================
+		
 
 		JPanel panelListadoServicios = crearPanelTabla("Servicios del plan seleccionado");
 
@@ -366,9 +366,9 @@ public class PanelPlan extends JPanel {
 
 		add(panelCentro, BorderLayout.CENTER);
 
-		// ======================================================
+		
 		// FILTROS DE ENTRADA
-		// ======================================================
+		
 
 		aplicarFiltro(txtNombre, "[^\\p{Cntrl}]*", 80);
 
@@ -376,9 +376,9 @@ public class PanelPlan extends JPanel {
 
 		aplicarFiltro(txtDescuento, "\\d*(\\.\\d{0,2})?", 6);
 
-		// ======================================================
+		
 		// EVENTO REGISTRAR
-		// ======================================================
+		
 
 		btnRegistrar.addActionListener(new ActionListener() {
 
@@ -388,9 +388,9 @@ public class PanelPlan extends JPanel {
 			}
 		});
 
-		// ======================================================
+		
 		// EVENTO LIMPIAR
-		// ======================================================
+		
 
 		btnLimpiar.addActionListener(new ActionListener() {
 
@@ -400,9 +400,9 @@ public class PanelPlan extends JPanel {
 			}
 		});
 
-		// ======================================================
+		
 		// EVENTO AGREGAR SERVICIO
-		// ======================================================
+		
 
 		btnAgregarServicio.addActionListener(new ActionListener() {
 
@@ -412,9 +412,9 @@ public class PanelPlan extends JPanel {
 			}
 		});
 
-		// ======================================================
+		
 		// EVENTO QUITAR SERVICIO
-		// ======================================================
+		
 
 		btnQuitarServicio.addActionListener(new ActionListener() {
 
@@ -424,9 +424,9 @@ public class PanelPlan extends JPanel {
 			}
 		});
 
-		// ======================================================
+		
 		// EVENTO ACTUALIZAR SERVICIOS
-		// ======================================================
+		
 
 		btnActualizarServicios.addActionListener(new ActionListener() {
 
@@ -436,9 +436,9 @@ public class PanelPlan extends JPanel {
 			}
 		});
 
-		// ======================================================
+		
 		// EVENTO SELECCIÓN DE PLAN
-		// ======================================================
+		
 
 		comboPlan.addActionListener(new ActionListener() {
 
@@ -451,18 +451,18 @@ public class PanelPlan extends JPanel {
 			}
 		});
 
-		// ======================================================
+		
 		// CARGA INICIAL
-		// ======================================================
+		
 
 		cargarTablaPlanes();
 		cargarCombosPlanes();
 		cargarServiciosDisponibles();
 	}
 
-	// ==========================================================
+	
 	// CREAR PANEL DE TABLA
-	// ==========================================================
+	
 
 	private JPanel crearPanelTabla(String titulo) {
 
@@ -481,9 +481,9 @@ public class PanelPlan extends JPanel {
 		return panel;
 	}
 
-	// ==========================================================
+	
 	// CREAR ETIQUETAS EN GRID
-	// ==========================================================
+	
 
 	private void agregarEtiquetaGrid(JPanel panel, String texto, int columna, GridBagConstraints base) {
 
@@ -505,9 +505,9 @@ public class PanelPlan extends JPanel {
 		panel.add(etiqueta, gbc);
 	}
 
-	// ==========================================================
+	
 	// CREAR CAMPOS EN GRID
-	// ==========================================================
+	
 
 	private JTextField crearCampoGrid(JPanel panel, int columna, GridBagConstraints base) {
 
@@ -527,9 +527,9 @@ public class PanelPlan extends JPanel {
 		return campo;
 	}
 
-	// ==========================================================
+	
 	// CREAR COMBOBOX EN GRID
-	// ==========================================================
+	
 
 	private JComboBox<OpcionCombo> crearComboGrid(JPanel panel, int columna, GridBagConstraints base) {
 
@@ -554,9 +554,9 @@ public class PanelPlan extends JPanel {
 		return combo;
 	}
 
-	// ==========================================================
+	
 	// ESTILO DE LOS CAMPOS
-	// ==========================================================
+	
 
 	private void configurarCampo(JTextField campo) {
 
@@ -572,9 +572,9 @@ public class PanelPlan extends JPanel {
 		campo.setPreferredSize(new Dimension(0, 34));
 	}
 
-	// ==========================================================
+	
 	// BOTÓN PRINCIPAL
-	// ==========================================================
+	
 
 	private void configurarBotonPrincipal(JButton boton) {
 
@@ -589,9 +589,9 @@ public class PanelPlan extends JPanel {
 		boton.setCursor(new Cursor(Cursor.HAND_CURSOR));
 	}
 
-	// ==========================================================
+	
 	// BOTÓN SECUNDARIO
-	// ==========================================================
+	
 
 	private void configurarBotonSecundario(JButton boton) {
 
@@ -606,9 +606,9 @@ public class PanelPlan extends JPanel {
 		boton.setCursor(new Cursor(Cursor.HAND_CURSOR));
 	}
 
-	// ==========================================================
+	
 	// BOTÓN DE PELIGRO
-	// ==========================================================
+	
 
 	private void configurarBotonPeligro(JButton boton) {
 
@@ -623,9 +623,9 @@ public class PanelPlan extends JPanel {
 		boton.setCursor(new Cursor(Cursor.HAND_CURSOR));
 	}
 
-	// ==========================================================
+	
 	// CONFIGURAR TABLA
-	// ==========================================================
+	
 
 	private void configurarTabla(JTable tabla) {
 
@@ -727,9 +727,9 @@ public class PanelPlan extends JPanel {
 		}
 	}
 
-	// ==========================================================
+	
 	// REGISTRAR PLAN
-	// ==========================================================
+	
 
 	private void registrarPlan() {
 
@@ -805,9 +805,9 @@ public class PanelPlan extends JPanel {
 		}
 	}
 
-	// ==========================================================
+	
 	// GENERAR CÓDIGO DEL PLAN
-	// ==========================================================
+	
 
 	private String generarCodigoPlan() {
 
@@ -859,9 +859,9 @@ public class PanelPlan extends JPanel {
 		return codigo;
 	}
 
-	// ==========================================================
+	
 	// CARGAR TABLA DE PLANES
-	// ==========================================================
+	
 
 	private void cargarTablaPlanes() {
 
@@ -897,9 +897,9 @@ public class PanelPlan extends JPanel {
 		configurarTabla(tablaPlanes);
 	}
 
-	// ==========================================================
+	
 	// CARGAR COMBO DE PLANES
-	// ==========================================================
+	
 
 	private void cargarCombosPlanes() {
 
@@ -925,9 +925,9 @@ public class PanelPlan extends JPanel {
 		cargarServiciosAsociados();
 	}
 
-	// ==========================================================
+	
 	// CARGAR SERVICIOS DISPONIBLES
-	// ==========================================================
+	
 
 	private void cargarServiciosDisponibles() {
 
@@ -941,9 +941,9 @@ public class PanelPlan extends JPanel {
 		}
 	}
 
-	// ==========================================================
+	
 	// AGREGAR SERVICIO AL PLAN
-	// ==========================================================
+	
 
 	private void agregarServicio() {
 
@@ -980,9 +980,9 @@ public class PanelPlan extends JPanel {
 		}
 	}
 
-	// ==========================================================
+	
 	// QUITAR SERVICIO DEL PLAN
-	// ==========================================================
+	
 
 	private void quitarServicio() {
 
@@ -1020,9 +1020,9 @@ public class PanelPlan extends JPanel {
 		}
 	}
 
-	// ==========================================================
+	
 	// MOSTRAR SERVICIOS ASOCIADOS AL PLAN
-	// ==========================================================
+	
 
 	private void cargarServiciosAsociados() {
 
@@ -1058,9 +1058,9 @@ public class PanelPlan extends JPanel {
 		configurarTabla(tablaServiciosPlan);
 	}
 
-	// ==========================================================
+	
 	// SELECCIONAR PLAN POR CÓDIGO
-	// ==========================================================
+	
 
 	private void seleccionarPlan(String codigo) {
 
@@ -1075,9 +1075,9 @@ public class PanelPlan extends JPanel {
 		}
 	}
 
-	// ==========================================================
+	
 	// OBTENER CÓDIGO DEL ELEMENTO SELECCIONADO
-	// ==========================================================
+	
 
 	private String obtenerCodigoSeleccionado(JComboBox<OpcionCombo> combo) {
 
@@ -1086,9 +1086,9 @@ public class PanelPlan extends JPanel {
 		return seleccionado == null ? null : seleccionado.getCodigo();
 	}
 
-	// ==========================================================
+	
 	// FILTRO DE ENTRADA
-	// ==========================================================
+	
 
 	private void aplicarFiltro(JTextField campo, String expresion, int maximoCaracteres) {
 
@@ -1140,18 +1140,18 @@ public class PanelPlan extends JPanel {
 		});
 	}
 
-	// ==========================================================
+	
 	// MOSTRAR ERRORES
-	// ==========================================================
+	
 
 	private void mostrarError(String mensaje) {
 
 		JOptionPane.showMessageDialog(this, mensaje, "Validación", JOptionPane.WARNING_MESSAGE);
 	}
 
-	// ==========================================================
+	
 	// LIMPIAR CAMPOS
-	// ==========================================================
+	
 
 	private void limpiarCampos() {
 
@@ -1162,9 +1162,9 @@ public class PanelPlan extends JPanel {
 		txtNombre.requestFocus();
 	}
 
-	// ==========================================================
+	
 	// ELEMENTO INTERNO PARA LOS COMBOBOX
-	// ==========================================================
+	
 
 	private class OpcionCombo {
 

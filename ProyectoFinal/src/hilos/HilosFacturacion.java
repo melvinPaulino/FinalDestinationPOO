@@ -75,7 +75,7 @@ public class HilosFacturacion extends Thread {
     }
 }
 
-/**
+/*
  * Para crear una factura:
  * HilosFacturacion hilo = new HilosFacturacion(new Date(), 15);
  * hilo.start();

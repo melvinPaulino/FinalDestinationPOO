@@ -35,7 +35,7 @@ import logico.Persona;
 import logico.Plan;
 import logico.Trabajador;
 
-/** Inicio del sistema: indicadores y gráficos con refresco periódico en segundo plano. */
+// Inicio del sistema: indicadores y gráficos con refresco periódico en segundo plano.
 public class PanelDashboard extends JPanel {
 
 	private static final long serialVersionUID = 1L;
@@ -150,7 +150,7 @@ public class PanelDashboard extends JPanel {
 		cuerpo.add(grafico, c);
 	}
 
-	/** Inicia el hilo periódico; llamar de nuevo fuerza una actualización al volver al inicio. */
+	// Inicia el hilo periódico; llamar de nuevo fuerza una actualización al volver al inicio.
 	public synchronized void iniciar() {
 		if (hiloActualizacion == null || hiloActualizacion.isShutdown()) {
 			hiloActualizacion = Executors.newSingleThreadScheduledExecutor(r -> {

@@ -39,9 +39,9 @@ public class PanelGestionContrato extends JPanel {
 
     private static final long serialVersionUID = 1L;
 
-    // =====================================================
+    
     // PALETA DE COLORES
-    // =====================================================
+    
 
     private final Color FONDO = new Color(245, 247, 250);
     private final Color AZUL_OSCURO = new Color(18, 43, 70);
@@ -82,9 +82,9 @@ public class PanelGestionContrato extends JPanel {
         cargarContratos();
     }
 
-    // =====================================================
+    
     // CONSTRUIR INTERFAZ PRINCIPAL
-    // =====================================================
+    
 
     private void construirInterfaz() {
 
@@ -133,9 +133,9 @@ public class PanelGestionContrato extends JPanel {
 
         add(panelContenido, BorderLayout.CENTER);
 
-        // =================================================
+        
         // PANEL DE BÚSQUEDA
-        // =================================================
+        
 
         JPanel panelBusqueda = new JPanel(
                 new BorderLayout(0, 8)
@@ -262,9 +262,9 @@ public class PanelGestionContrato extends JPanel {
                 BorderLayout.NORTH
         );
 
-        // =================================================
+        
         // PANEL DEL LISTADO
-        // =================================================
+        
 
         JPanel panelListado = new JPanel(
                 new BorderLayout(0, 8)
@@ -343,9 +343,9 @@ public class PanelGestionContrato extends JPanel {
                 BorderLayout.CENTER
         );
 
-        // =================================================
+        
         // BÚSQUEDA DINÁMICA
-        // =================================================
+        
 
         txtBuscar.getDocument().addDocumentListener(
                 new DocumentListener() {
@@ -367,9 +367,9 @@ public class PanelGestionContrato extends JPanel {
         });
     }
 
-    // =====================================================
+    
     // CARGAR CONTRATOS
-    // =====================================================
+    
 
     private void cargarContratos() {
 
@@ -435,9 +435,9 @@ public class PanelGestionContrato extends JPanel {
         panelTarjetas.repaint();
     }
 
-    // =====================================================
+    
     // FILTRAR CONTRATOS
-    // =====================================================
+    
 
     private boolean coincideBusqueda(
             Contrato contrato,
@@ -473,9 +473,9 @@ public class PanelGestionContrato extends JPanel {
                 || estado.contains(busqueda);
     }
 
-    // =====================================================
+    
     // CREAR TARJETA DE CONTRATO
-    // =====================================================
+    
 
     private JPanel crearTarjetaContrato(Contrato contrato) {
 
@@ -631,9 +631,9 @@ public class PanelGestionContrato extends JPanel {
                 BorderLayout.CENTER
         );
 
-        // =================================================
+        
         // BOTONES DE ACCIÓN
-        // =================================================
+        
 
         JPanel panelBotones = new JPanel();
 
@@ -762,9 +762,9 @@ public class PanelGestionContrato extends JPanel {
         return tarjeta;
     }
 
-    // =====================================================
+    
     // AGREGAR DATOS A LA TARJETA
-    // =====================================================
+    
 
     private void agregarDato(
             JPanel panel,
@@ -788,9 +788,9 @@ public class PanelGestionContrato extends JPanel {
         panel.add(lblDato);
     }
 
-    // =====================================================
+    
     // MODIFICAR CONTRATO
-    // =====================================================
+    
 
     private void modificarContrato(Contrato contrato) {
 
@@ -969,9 +969,9 @@ public class PanelGestionContrato extends JPanel {
         }
     }
 
-    // =====================================================
+    
     // SUSPENDER CONTRATO
-    // =====================================================
+    
 
     private void suspenderContrato(Contrato contrato) {
 
@@ -1012,9 +1012,9 @@ public class PanelGestionContrato extends JPanel {
         }
     }
 
-    // =====================================================
+    
     // REACTIVAR CONTRATO
-    // =====================================================
+    
 
     private void reactivarContrato(Contrato contrato) {
 
@@ -1056,9 +1056,9 @@ public class PanelGestionContrato extends JPanel {
         }
     }
 
-    // =====================================================
+    
     // CANCELAR CONTRATO
-    // =====================================================
+    
 
     private void cancelarContrato(Contrato contrato) {
 
@@ -1100,9 +1100,9 @@ public class PanelGestionContrato extends JPanel {
         }
     }
 
-    // =====================================================
+    
     // ELIMINAR CONTRATO
-    // =====================================================
+    
 
     private void eliminarContrato(Contrato contrato) {
 
@@ -1147,9 +1147,9 @@ public class PanelGestionContrato extends JPanel {
         }
     }
 
-    // =====================================================
+    
     // MOSTRAR SERVICIOS DEL CONTRATO
-    // =====================================================
+    
 
     private void mostrarServiciosContrato(Contrato contrato) {
 
@@ -1200,9 +1200,9 @@ public class PanelGestionContrato extends JPanel {
         );
     }
 
-    // =====================================================
+    
     // HELPERS
-    // =====================================================
+    
 
     private String obtenerNombreCliente(Contrato contrato) {
 
@@ -1266,9 +1266,9 @@ public class PanelGestionContrato extends JPanel {
         return texto.trim();
     }
 
-    // =====================================================
+    
     // CONFIGURAR DIMENSIONES DE BOTONES DE TARJETA
-    // =====================================================
+    
 
     private void configurarDimensionBoton(JButton boton) {
 
@@ -1287,9 +1287,9 @@ public class PanelGestionContrato extends JPanel {
         boton.setAlignmentX(CENTER_ALIGNMENT);
     }
 
-    // =====================================================
+    
     // ESTILO DE CAMPOS
-    // =====================================================
+    
 
     private void configurarCampo(JTextField campo) {
 
@@ -1308,9 +1308,9 @@ public class PanelGestionContrato extends JPanel {
         );
     }
 
-    // =====================================================
+    
     // ESTILO DE BOTONES
-    // =====================================================
+    
 
     private void configurarBotonPrincipal(JButton boton) {
 

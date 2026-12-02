@@ -98,9 +98,9 @@ public class Principal extends JFrame {
 		menuDashboard.addActionListener(e -> mostrarDashboard());
 		menuBar.add(menuDashboard);
 
-		// =========================================================
+		
 		// CLIENTES
-		// =========================================================
+		
 
 		JMenu mnNewMenu = new JMenu("Clientes");
 		mnNewMenu.setBackground(new Color(128, 0, 128));
@@ -132,19 +132,9 @@ public class Principal extends JFrame {
 
 		mnNewMenu.add(mntmNewMenuItem_1);
 
-		// =========================================================
+		
 		// PERSONAL
-		// =========================================================
-		//
-		// Antes existían tres menús:
-		//
-		// Empleados
-		// Trabajadores
-		// Administradores
-		//
-		// Los tres terminaban utilizando mostrarPanelPersonal(),
-		// por lo que se unifican en un solo menú llamado Personal.
-		// =========================================================
+		
 
 		JMenu personalMenu = new JMenu("Personal");
 		personalMenu.setFont(new Font("Dialog", Font.BOLD | Font.ITALIC, 12));
@@ -155,9 +145,9 @@ public class Principal extends JFrame {
 		gestionarPersonal.addActionListener(e -> mostrarPanelPersonal());
 		personalMenu.add(gestionarPersonal);
 
-		// =========================================================
+		
 		// COMERCIALES
-		// =========================================================
+		
 
 		JMenu comercialMenu_1 = new JMenu("Comerciales");
 		comercialMenu_1.setFont(new Font("Dialog", Font.BOLD | Font.ITALIC, 12));
@@ -190,9 +180,9 @@ public class Principal extends JFrame {
 
 		comercialMenu_1.add(mntmConsultarUnComercial);
 
-		// =========================================================
+		
 		// PLANES
-		// =========================================================
+		
 
 		JMenu planesMenu = new JMenu("Planes");
 		planesMenu.setFont(new Font("Dialog", Font.BOLD | Font.ITALIC, 12));
@@ -234,9 +224,9 @@ public class Principal extends JFrame {
 
 		planesMenu.add(mntmConsultarPlanes);
 
-		// =========================================================
+		
 		// SERVICIOS
-		// =========================================================
+		
 
 		JMenu serviciosMenu = new JMenu("Servicios");
 		serviciosMenu.setFont(new Font("Dialog", Font.BOLD | Font.ITALIC, 12));
@@ -278,9 +268,9 @@ public class Principal extends JFrame {
 
 		serviciosMenu.add(mntmConsultarServicios);
 
-		// =========================================================
+		
 		// FACTURAS
-		// =========================================================
+		
 
 		JMenu mnNewMenu_1 = new JMenu("Facturas");
 		mnNewMenu_1.setFont(new Font("Segoe UI", Font.BOLD | Font.ITALIC, 12));
@@ -340,9 +330,9 @@ public class Principal extends JFrame {
 		mntmNewMenuItem_3.addActionListener(e -> mostrarPanelFacturas("Todas", false));
 		mnNewMenu_1.add(mntmNewMenuItem_3);
 
-		// =========================================================
+		
 		// CONTRATOS
-		// =========================================================
+		
 
 		JMenu contratosMenu = new JMenu("Contratos");
 		contratosMenu.setFont(new Font("Segoe UI", Font.BOLD | Font.ITALIC, 12));
@@ -383,9 +373,9 @@ public class Principal extends JFrame {
 
 		contratosMenu.add(mntmConsultarContratos);
 
-		// =========================================================
+		
 		// CONSULTAS
-		// =========================================================
+		
 
 		JMenu consultasMenu = new JMenu("Consultas");
 		consultasMenu.setFont(new Font("Segoe UI", Font.BOLD | Font.ITALIC, 12));
@@ -400,9 +390,9 @@ public class Principal extends JFrame {
 		mntmContratosPorEstado.addActionListener(e -> mostrarPanel(new PanelGestionContrato()));
 		consultasMenu.add(mntmContratosPorEstado);
 
-		// =========================================================
+		
 		// REPORTES
-		// =========================================================
+		
 
 		JMenu reportesMenu = new JMenu("Reportes");
 		reportesMenu.setFont(new Font("Segoe UI", Font.BOLD | Font.ITALIC, 12));
@@ -413,18 +403,10 @@ public class Principal extends JFrame {
 		mntmReportePorPeriodo.addActionListener(e -> mostrarPanelFacturas("Todas", true));
 		reportesMenu.add(mntmReportePorPeriodo);
 
-		JMenuItem mntmReportePorLocal = new JMenuItem("Reporte por local");
-		mntmReportePorLocal.addActionListener(e -> JOptionPane.showMessageDialog(
-				this,
-				"El modelo actual no registra sucursales o locales. Para generar este reporte habría que ampliar el modelo de datos y su persistencia.",
-				"Reporte por local",
-				JOptionPane.INFORMATION_MESSAGE));
 
-		reportesMenu.add(mntmReportePorLocal);
-
-		// =========================================================
+		
 		// RESPALDO POR RED
-		// =========================================================
+		
 
 		JMenuItem menuRespaldo = new JMenuItem("Respaldo por red");
 		menuRespaldo.addActionListener(e -> mostrarPanel(new PanelRespaldo()));
@@ -433,9 +415,9 @@ public class Principal extends JFrame {
 		// Aplicar el nuevo diseño visual a toda la barra de menú
 		estilizarMenuBar(menuBar);
 
-		// =========================================================
+		
 		// PANEL PRINCIPAL
-		// =========================================================
+		
 
 		contentPane = new JPanel();
 		contentPane.setBackground(new Color(112, 128, 144));
@@ -469,9 +451,9 @@ public class Principal extends JFrame {
 		panelCentral.add(panelInicio, BorderLayout.CENTER);
 		contentPane.add(panelCentral, BorderLayout.CENTER);
 
-		// =========================================================
+		
 		// BARRA INFERIOR
-		// =========================================================
+		
 
 		JPanel barraInferior = new JPanel();
 		barraInferior.setBackground(new Color(0, 96, 254));

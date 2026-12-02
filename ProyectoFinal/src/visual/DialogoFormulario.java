@@ -28,7 +28,7 @@ import javax.swing.border.LineBorder;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
-// Ventana de formulario reutilizable: se le agregan los campos y devuelve los valores ya validados.
+// Ventana de formulario: se le agregan los campos y devuelve los valores ya validados.
 // Los campos obligatorios y sus validaciones se revisan al presionar el boton; los errores se muestran
 // dentro de la misma ventana y el campo con problema se resalta en rojo.
 public class DialogoFormulario extends JDialog {
@@ -117,7 +117,7 @@ public class DialogoFormulario extends JDialog {
 		getRootPane().setDefaultButton(btnAceptar);
 	}
 
-	// ---------------- Campos ----------------
+	// Campos
 
 	public DialogoFormulario texto(String clave, String etiqueta, String inicial, boolean requerido,
 			Function<String, String> validador) {
@@ -237,7 +237,7 @@ public class DialogoFormulario extends JDialog {
 		}
 	}
 
-	// ---------------- Mostrar y validar ----------------
+	// Mostrar y validar
 
 	private String valor(Campo campo) {
 		JComponent c = campo.componente;
@@ -313,7 +313,7 @@ public class DialogoFormulario extends JDialog {
 		return resultado;
 	}
 
-	// ---- Solo para pruebas automaticas (sin mostrar la ventana) ----
+	// Solo para pruebas automaticas (sin mostrar la ventana) 
 
 	Map<String, String> aceptarParaPrueba() {
 		aceptar();

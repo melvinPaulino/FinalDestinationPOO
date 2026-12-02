@@ -43,9 +43,7 @@ public class PanelClientes extends JPanel {
 
     private static final long serialVersionUID = 1L;
 
-    // ==========================================================
     // PALETA DE COLORES
-    // ==========================================================
 
     private final Color AZUL_OSCURO = new Color(13, 71, 161);
     private final Color AZUL_PRINCIPAL = new Color(25, 118, 210);
@@ -73,23 +71,15 @@ public class PanelClientes extends JPanel {
 
         altice = Altice.getInstancia();
 
-        /*
-         * ======================================================
-         * CONFIGURACIÓN GENERAL
-         * ======================================================
-         *
-         * El panel ahora aprovecha el espacio disponible de la
-         * ventana en lugar de depender de posiciones rígidas.
-         */
+        // CONFIGURACIÓN GENERAL (DIMENSIONES PARA ASEGURARSE DE QUE APROVECHEN EL MAXIMO ESPACIO POSIBLE PERMITIDO POR LA PANTALLA)
+        
         setPreferredSize(new Dimension(1476, 710));
         setMinimumSize(new Dimension(1050, 650));
         setBorder(new EmptyBorder(15, 20, 15, 20));
         setLayout(new BorderLayout(0, 15));
         setBackground(FONDO);
 
-        // ======================================================
         // ENCABEZADO
-        // ======================================================
 
         JPanel panelTitulo = new JPanel(null);
         panelTitulo.setPreferredSize(new Dimension(0, 75));
@@ -111,17 +101,13 @@ public class PanelClientes extends JPanel {
 
         add(panelTitulo, BorderLayout.NORTH);
 
-        // ======================================================
         // CONTENIDO CENTRAL
-        // ======================================================
 
         JPanel panelCentro = new JPanel(new BorderLayout(0, 14));
         panelCentro.setOpaque(false);
 
-        // ======================================================
         // PANEL DEL FORMULARIO
-        // ======================================================
-
+        
         JPanel panelFormulario = new JPanel(new BorderLayout(0, 8));
         panelFormulario.setBackground(BLANCO);
         panelFormulario.setBorder(
@@ -146,9 +132,7 @@ public class PanelClientes extends JPanel {
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.anchor = GridBagConstraints.WEST;
 
-        // ======================================================
         // FILA 1
-        // ======================================================
 
         gbc.gridy = 0;
 
@@ -178,9 +162,7 @@ public class PanelClientes extends JPanel {
                 gbc
         );
 
-        // ======================================================
         // FILA 2
-        // ======================================================
 
         gbc.gridy = 1;
 
@@ -210,9 +192,7 @@ public class PanelClientes extends JPanel {
                 gbc
         );
 
-        // ======================================================
         // FILA 3
-        // ======================================================
 
         gbc.gridy = 2;
 
@@ -242,9 +222,7 @@ public class PanelClientes extends JPanel {
                 gbc
         );
 
-        // ======================================================
         // FILA 4
-        // ======================================================
 
         gbc.gridy = 3;
 
@@ -282,9 +260,7 @@ public class PanelClientes extends JPanel {
 
         panelFormulario.add(panelCampos, BorderLayout.CENTER);
 
-        // ======================================================
         // BOTONES
-        // ======================================================
 
         JPanel panelBotones = new JPanel(new BorderLayout());
         panelBotones.setOpaque(false);
@@ -315,15 +291,11 @@ public class PanelClientes extends JPanel {
                 BorderLayout.NORTH
         );
 
-        // ======================================================
         // VALIDACIONES AL ESCRIBIR
-        // ======================================================
 
         configurarFiltros();
 
-        // ======================================================
         // PANEL DE LA TABLA
-        // ======================================================
 
         JPanel panelTabla = new JPanel(new BorderLayout(0, 8));
         panelTabla.setBackground(BLANCO);
@@ -355,11 +327,8 @@ public class PanelClientes extends JPanel {
 
         scrollPane.setViewportView(tablaClientes);
 
-        /*
-         * BorderLayout.CENTER hace que la tabla ocupe todo el
-         * espacio restante del panel, tanto horizontal como
-         * verticalmente.
-         */
+        // BorderLayout.CENTER hace que la tabla ocupe todo el espacio restante del panel, tanto horizontal como verticalmente.
+         
         panelTabla.add(
                 scrollPane,
                 BorderLayout.CENTER
@@ -375,15 +344,11 @@ public class PanelClientes extends JPanel {
                 BorderLayout.CENTER
         );
 
-        // ======================================================
         // CARGAR DATOS
-        // ======================================================
-
         cargarTabla();
 
-        // ======================================================
-        // EVENTO REGISTRAR
-        // ======================================================
+
+        // REGISTRAR
 
         btnRegistrar.addActionListener(new ActionListener() {
 
@@ -393,9 +358,7 @@ public class PanelClientes extends JPanel {
             }
         });
 
-        // ======================================================
-        // EVENTO LIMPIAR
-        // ======================================================
+        // LIMPIAR
 
         btnLimpiar.addActionListener(new ActionListener() {
 
@@ -406,9 +369,7 @@ public class PanelClientes extends JPanel {
         });
     }
 
-    // ==========================================================
     // CREAR ETIQUETAS
-    // ==========================================================
 
     private void agregarEtiquetaGrid(
             JPanel panel,
@@ -443,10 +404,8 @@ public class PanelClientes extends JPanel {
 
         panel.add(etiqueta, gbc);
     }
-
-    // ==========================================================
+    
     // CREAR CAMPOS
-    // ==========================================================
 
     private JTextField crearCampoGrid(
             JPanel panel,
@@ -475,10 +434,8 @@ public class PanelClientes extends JPanel {
         return campo;
     }
 
-    // ==========================================================
     // ESTILO DE LOS CAMPOS
-    // ==========================================================
-
+    
     private void configurarCampo(JTextField campo) {
 
         campo.setFont(
@@ -501,9 +458,8 @@ public class PanelClientes extends JPanel {
         );
     }
 
-    // ==========================================================
     // BOTÓN PRINCIPAL
-    // ==========================================================
+   
 
     private void configurarBotonPrincipal(
             JButton boton) {
@@ -525,9 +481,9 @@ public class PanelClientes extends JPanel {
         );
     }
 
-    // ==========================================================
+   
     // BOTÓN SECUNDARIO
-    // ==========================================================
+   
 
     private void configurarBotonSecundario(
             JButton boton) {
@@ -549,9 +505,9 @@ public class PanelClientes extends JPanel {
         );
     }
 
-    // ==========================================================
+   
     // CONFIGURAR TABLA
-    // ==========================================================
+   
 
     private void configurarTabla() {
 
@@ -665,9 +621,9 @@ public class PanelClientes extends JPanel {
         );
     }
 
-    // ==========================================================
+   
     // CONFIGURAR FILTROS DE LOS CAMPOS
-    // ==========================================================
+   
 
     private void configurarFiltros() {
 
@@ -714,9 +670,9 @@ public class PanelClientes extends JPanel {
         );
     }
 
-    // ==========================================================
+   
     // MÉTODO GENERAL PARA FILTRAR ENTRADAS
-    // ==========================================================
+   
 
     private void aplicarFiltro(
             JTextField campo,
@@ -734,9 +690,9 @@ public class PanelClientes extends JPanel {
         );
     }
 
-    // ==========================================================
+   
     // FILTRO PERSONALIZADO
-    // ==========================================================
+   
 
     private class FiltroEntrada
             extends DocumentFilter {
@@ -825,9 +781,9 @@ public class PanelClientes extends JPanel {
         }
     }
 
-    // ==========================================================
+   
     // REGISTRAR CLIENTE
-    // ==========================================================
+   
 
     private void registrarCliente() {
 
@@ -973,16 +929,16 @@ public class PanelClientes extends JPanel {
             return;
         }
 
-        // ======================================================
+       
         // NORMALIZAR DATOS
-        // ======================================================
+       
 
         cedula = formatearCedula(cedula);
         telefono = formatearTelefono(telefono);
 
-        // ======================================================
+       
         // GENERAR CÓDIGO
-        // ======================================================
+       
 
         int id = Altice.getGeneradorIdPersona();
         String codigo;
@@ -1009,9 +965,9 @@ public class PanelClientes extends JPanel {
 
         Altice.setGeneradorIdPersona(id + 1);
 
-        // ======================================================
+       
         // CREAR CLIENTE
-        // ======================================================
+       
 
         Cliente cliente =
                 new Cliente(
@@ -1025,16 +981,16 @@ public class PanelClientes extends JPanel {
                         new Date()
                 );
 
-        // ======================================================
+       
         // CONFIGURAR CREDENCIALES
-        // ======================================================
+       
 
         cliente.setUsuario(usuario);
         cliente.setClave(clave);
 
-        // ======================================================
+       
         // REGISTRAR EN ALTICE
-        // ======================================================
+       
 
         boolean registrado =
                 altice.registrarCliente(cliente);
@@ -1071,9 +1027,9 @@ public class PanelClientes extends JPanel {
         );
     }
 
-    // ==========================================================
+   
     // VALIDAR CÉDULA DOMINICANA
-    // ==========================================================
+   
 
     private boolean validarCedulaDominicana(
             String cedula) {
@@ -1122,9 +1078,9 @@ public class PanelClientes extends JPanel {
         return verificador == ultimoDigito;
     }
 
-    // ==========================================================
+   
     // FORMATEAR CÉDULA
-    // ==========================================================
+   
 
     private String formatearCedula(
             String cedula) {
@@ -1139,9 +1095,9 @@ public class PanelClientes extends JPanel {
                 + numero.substring(10);
     }
 
-    // ==========================================================
+   
     // VALIDAR TELÉFONO DOMINICANO
-    // ==========================================================
+   
 
     private boolean validarTelefonoDominicano(
             String telefono) {
@@ -1161,9 +1117,9 @@ public class PanelClientes extends JPanel {
                 || prefijo.equals("849");
     }
 
-    // ==========================================================
+   
     // FORMATEAR TELÉFONO
-    // ==========================================================
+   
 
     private String formatearTelefono(
             String telefono) {
@@ -1178,9 +1134,9 @@ public class PanelClientes extends JPanel {
                 + numero.substring(6);
     }
 
-    // ==========================================================
+   
     // VALIDAR NOMBRE Y APELLIDO
-    // ==========================================================
+   
 
     private boolean validarNombre(
             String nombre) {
@@ -1190,9 +1146,9 @@ public class PanelClientes extends JPanel {
         );
     }
 
-    // ==========================================================
+   
     // VALIDAR CORREO
-    // ==========================================================
+   
 
     private boolean validarCorreo(
             String correo) {
@@ -1207,9 +1163,9 @@ public class PanelClientes extends JPanel {
         );
     }
 
-    // ==========================================================
+   
     // VALIDAR CONTRASEÑA
-    // ==========================================================
+   
 
     private boolean validarClave(
             String clave) {
@@ -1242,9 +1198,9 @@ public class PanelClientes extends JPanel {
         return tieneLetra && tieneNumero;
     }
 
-    // ==========================================================
+   
     // CARGAR TABLA
-    // ==========================================================
+   
 
     private void cargarTabla() {
 
@@ -1310,9 +1266,9 @@ public class PanelClientes extends JPanel {
         configurarTabla();
 
         /*
-         * ======================================================
+         *
          * ANCHOS INICIALES DE LAS COLUMNAS
-         * ======================================================
+         *
          *
          * Estos valores evitan que las columnas importantes
          * queden excesivamente comprimidas.
@@ -1343,9 +1299,9 @@ public class PanelClientes extends JPanel {
         }
     }
 
-    // ==========================================================
+   
     // LIMPIAR CAMPOS
-    // ==========================================================
+   
 
     private void limpiarCampos() {
 

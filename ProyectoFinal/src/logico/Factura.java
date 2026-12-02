@@ -193,17 +193,18 @@ public class Factura implements Serializable {
 		}
 	}
 
-	// ---------------------------------------------------------------------
-	// Recargo por mora (modelo B)
-	// ---------------------------------------------------------------------
+	
+	// Recargo por mora
+
 
 	public synchronized float getRecargoMora() {
 		return recargoMora;
 	}
 
-	// Meses (o fraccion de mes) de atraso a la fecha indicada: del 1.er al 30.o dia
-	// vencida cuenta 1 mes, del 31.o al 60.o cuenta 2, etc. Si la factura esta
-	// pagada, anulada o aun no vence, devuelve 0.
+	// Meses (o fraccion de mes) de atraso a la fecha indicada:
+	// Desde el 1.er al 30.o dia vencida cuenta 1 mes, del 31.o al 60.o cuenta 2, etc. 
+	//Si la factura esta pagada, anulada o aun no vence, devuelve 0.
+	
 	public synchronized int calcularMesesAtraso(Date fechaProceso) {
 		if (pagada || anulada || fechaVencimiento == null || fechaProceso == null) {
 			return 0;
@@ -220,8 +221,8 @@ public class Factura implements Serializable {
 		return (int) ((diasAtraso + DIAS_POR_MES_MORA - 1) / DIAS_POR_MES_MORA);
 	}
 
-	// Recargo que le corresponde a la factura a la fecha indicada. La base es el
-	// monto sin ITBIS (subtotal - descuento): no se cobra mora sobre impuestos.
+	// Recargo que le corresponde a la factura a la fecha indicada. 
+	// La base es el monto sin ITBIS (subtotal - descuento): no se cobra mora sobre impuestos.
 	public synchronized float calcularRecargoMora(Date fechaProceso) {
 		int meses = calcularMesesAtraso(fechaProceso);
 
@@ -234,8 +235,7 @@ public class Factura implements Serializable {
 	}
 
 	// Guarda el recargo calculado. Se puede llamar todas las veces que se quiera:
-	// siempre se recalcula desde cero, asi que nunca se acumula dos veces. Una
-	// factura pagada conserva el recargo con el que se pago.
+	// siempre se recalcula desde cero, asi que nunca se acumula dos veces. Una factura pagada conserva el recargo con el que se pago.
 	public synchronized void aplicarRecargoMora(Date fechaProceso) {
 		if (pagada || anulada) {
 			return;

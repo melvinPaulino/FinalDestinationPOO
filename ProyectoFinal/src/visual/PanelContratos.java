@@ -49,9 +49,9 @@ public class PanelContratos extends JPanel {
 
     private static final long serialVersionUID = 1L;
 
-    // ==========================================================
+    
     // PALETA DE COLORES
-    // ==========================================================
+    
 
     private final Color AZUL_OSCURO = new Color(13, 71, 161);
     private final Color AZUL_PRINCIPAL = new Color(25, 118, 210);
@@ -62,9 +62,9 @@ public class PanelContratos extends JPanel {
     private final Color GRIS = new Color(110, 120, 135);
     private final Color BORDE = new Color(215, 225, 238);
 
-    // ==========================================================
+    
     // COMPONENTES
-    // ==========================================================
+    
 
     private JTextField txtDiaCorte;
 
@@ -76,9 +76,9 @@ public class PanelContratos extends JPanel {
 
     private Altice altice;
 
-    // ==========================================================
+    
     // CONSTRUCTOR
-    // ==========================================================
+    
 
     public PanelContratos() {
 
@@ -90,9 +90,9 @@ public class PanelContratos extends JPanel {
         setLayout(new BorderLayout(0, 15));
         setBackground(FONDO);
 
-        // ======================================================
+        
         // ENCABEZADO
-        // ======================================================
+        
 
         JPanel panelTitulo = new JPanel(null);
         panelTitulo.setPreferredSize(new Dimension(0, 75));
@@ -114,16 +114,16 @@ public class PanelContratos extends JPanel {
 
         add(panelTitulo, BorderLayout.NORTH);
 
-        // ======================================================
+        
         // CONTENIDO CENTRAL
-        // ======================================================
+        
 
         JPanel panelCentro = new JPanel(new BorderLayout(0, 14));
         panelCentro.setOpaque(false);
 
-        // ======================================================
+        
         // TARJETA DE REGISTRO
-        // ======================================================
+        
 
         JPanel panelRegistro = new JPanel(new BorderLayout(0, 8));
         panelRegistro.setBackground(BLANCO);
@@ -149,9 +149,9 @@ public class PanelContratos extends JPanel {
 
         panelRegistro.add(lblRegistro, BorderLayout.NORTH);
 
-        // ======================================================
+        
         // CAMPOS DEL FORMULARIO
-        // ======================================================
+        
 
         JPanel panelCampos = new JPanel(new GridBagLayout());
         panelCampos.setOpaque(false);
@@ -191,9 +191,9 @@ public class PanelContratos extends JPanel {
 
         panelRegistro.add(panelCampos, BorderLayout.CENTER);
 
-        // ======================================================
+        
         // INDICACIÓN Y BOTONES
-        // ======================================================
+        
 
         JPanel panelInferior = new JPanel(new BorderLayout());
         panelInferior.setOpaque(false);
@@ -226,9 +226,9 @@ public class PanelContratos extends JPanel {
 
         panelCentro.add(panelRegistro, BorderLayout.NORTH);
 
-        // ======================================================
+        
         // TARJETA DE CONTRATOS REGISTRADOS
-        // ======================================================
+        
 
         JPanel panelListado = new JPanel(new BorderLayout(0, 8));
         panelListado.setBackground(BLANCO);
@@ -246,9 +246,9 @@ public class PanelContratos extends JPanel {
 
         panelListado.add(lblContratos, BorderLayout.NORTH);
 
-        // ======================================================
+        
         // TABLA
-        // ======================================================
+        
 
         JScrollPane scrollPane = new JScrollPane();
         scrollPane.setBorder(new LineBorder(BORDE, 1));
@@ -272,16 +272,16 @@ public class PanelContratos extends JPanel {
 
         add(panelCentro, BorderLayout.CENTER);
 
-        // ======================================================
+        
         // CARGA INICIAL
-        // ======================================================
+        
 
         cargarCombos();
         cargarTabla();
 
-        // ======================================================
+        
         // EVENTO CREAR CONTRATO
-        // ======================================================
+        
 
         btnCrear.addActionListener(new ActionListener() {
 
@@ -291,9 +291,9 @@ public class PanelContratos extends JPanel {
             }
         });
 
-        // ======================================================
+        
         // EVENTO LIMPIAR CAMPOS
-        // ======================================================
+        
 
         btnLimpiar.addActionListener(new ActionListener() {
 
@@ -304,9 +304,9 @@ public class PanelContratos extends JPanel {
         });
     }
 
-    // ==========================================================
+    
     // CREAR ETIQUETAS EN GRID
-    // ==========================================================
+    
 
     private void agregarEtiquetaGrid(
             JPanel panel,
@@ -336,9 +336,9 @@ public class PanelContratos extends JPanel {
         panel.add(etiqueta, gbc);
     }
 
-    // ==========================================================
+    
     // CREAR COMBOBOX EN GRID
-    // ==========================================================
+    
 
     private <T> JComboBox<T> crearComboGrid(
             JPanel panel,
@@ -365,9 +365,9 @@ public class PanelContratos extends JPanel {
         return combo;
     }
 
-    // ==========================================================
+    
     // CREAR CAMPO EN GRID
-    // ==========================================================
+    
 
     private JTextField crearCampoGrid(
             JPanel panel,
@@ -395,9 +395,9 @@ public class PanelContratos extends JPanel {
         return campo;
     }
 
-    // ==========================================================
+    
     // RENDERER DEL COMBO DE CLIENTES
-    // ==========================================================
+    
 
     private void configurarRendererCliente() {
 
@@ -432,9 +432,9 @@ public class PanelContratos extends JPanel {
         });
     }
 
-    // ==========================================================
+    
     // RENDERER DEL COMBO DE PLANES
-    // ==========================================================
+    
 
     private void configurarRendererPlan() {
 
@@ -465,9 +465,9 @@ public class PanelContratos extends JPanel {
         });
     }
 
-    // ==========================================================
+    
     // RENDERER DEL COMBO DE COMERCIALES
-    // ==========================================================
+    
 
     private void configurarRendererComercial() {
 
@@ -502,9 +502,9 @@ public class PanelContratos extends JPanel {
         });
     }
 
-    // ==========================================================
+    
     // BOTÓN PRINCIPAL
-    // ==========================================================
+    
 
     private void configurarBotonPrincipal(JButton boton) {
 
@@ -517,9 +517,9 @@ public class PanelContratos extends JPanel {
         boton.setCursor(new Cursor(Cursor.HAND_CURSOR));
     }
 
-    // ==========================================================
+    
     // BOTÓN SECUNDARIO
-    // ==========================================================
+    
 
     private void configurarBotonSecundario(JButton boton) {
 
@@ -532,9 +532,9 @@ public class PanelContratos extends JPanel {
         boton.setCursor(new Cursor(Cursor.HAND_CURSOR));
     }
 
-    // ==========================================================
+    
     // CONFIGURAR TABLA
-    // ==========================================================
+    
 
     private void configurarTabla(JTable tabla) {
 
@@ -627,9 +627,9 @@ public class PanelContratos extends JPanel {
         }
     }
 
-    // ==========================================================
+    
     // FILTRO DEL DÍA DE CORTE
-    // ==========================================================
+    
 
     private void aplicarFiltroDiaCorte() {
 
@@ -691,9 +691,9 @@ public class PanelContratos extends JPanel {
         });
     }
 
-    // ==========================================================
+    
     // CARGAR COMBOS
-    // ==========================================================
+    
 
     private void cargarCombos() {
 
@@ -734,9 +734,9 @@ public class PanelContratos extends JPanel {
         }
     }
 
-    // ==========================================================
+    
     // CREAR CONTRATO
-    // ==========================================================
+    
 
     private void crearContrato() {
 
@@ -840,9 +840,9 @@ public class PanelContratos extends JPanel {
         }
     }
 
-    // ==========================================================
+    
     // CARGAR TABLA
-    // ==========================================================
+    
 
     private void cargarTabla() {
 
@@ -892,9 +892,9 @@ public class PanelContratos extends JPanel {
         configurarTabla(tablaContratos);
     }
 
-    // ==========================================================
+    
     // LIMPIAR CAMPOS
-    // ==========================================================
+    
 
     private void limpiarCampos() {
 

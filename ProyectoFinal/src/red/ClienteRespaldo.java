@@ -16,13 +16,12 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Arrays;
 
-/**
- * Cliente TCP que envía una copia de datos/altice.dat a ServidorRespaldo.
- *
- * La conexión se autentica con una clave compartida (el servidor también debe
- * demostrar que la conoce) y todo el contenido viaja cifrado con AES-256-GCM.
- * Además se mantiene la verificación de integridad SHA-256 del archivo.
- */
+// Cliente TCP que envía una copia de datos/altice.dat a ServidorRespaldo.
+// La conexión se autentica con una clave compartida (el servidor también debe demostrar que la conoce)
+// y todo el contenido viaja cifrado con AES-256-GCM.
+// Además se mantiene la verificación de integridad SHA-256 del archivo.
+
+
 public final class ClienteRespaldo {
 
 	static final String PROTOCOLO = CanalSeguro.PROTOCOLO;
@@ -31,7 +30,7 @@ public final class ClienteRespaldo {
 	private ClienteRespaldo() {
 	}
 
-	/** Usa la clave de -Daltice.respaldo.clave o de la variable ALTICE_RESPALDO_CLAVE. */
+	// Usa la clave de -Daltice.respaldo.clave o de la variable ALTICE_RESPALDO_CLAVE. 
 	public static String enviar(Path archivo, String host, int puerto) throws IOException {
 		char[] clave;
 		try {
@@ -47,20 +46,12 @@ public final class ClienteRespaldo {
 	}
 
 	public static String enviar(Path archivo, String host, int puerto, char[] clave) throws IOException {
-		if (archivo == null || !Files.isRegularFile(archivo)) {
-			throw new IOException("No se encontró el archivo de datos: " + archivo);
-		}
-		if (host == null || host.trim().isEmpty()) {
-			throw new IOException("Indica el nombre o la dirección del servidor.");
-		}
-		if (puerto < 1 || puerto > 65535) {
-			throw new IOException("El puerto debe estar entre 1 y 65535.");
-		}
+		if (archivo == null || !Files.isRegularFile(archivo)) {throw new IOException("No se encontró el archivo de datos: " + archivo);}
+		if (host == null || host.trim().isEmpty()) {throw new IOException("Indica el nombre o la dirección del servidor.");}
+		if (puerto < 1 || puerto > 65535) {throw new IOException("El puerto debe estar entre 1 y 65535.");}
 
 		long tamano = Files.size(archivo);
-		if (tamano < 1 || tamano > TAMANO_MAXIMO) {
-			throw new IOException("El archivo debe pesar entre 1 byte y 25 MB.");
-		}
+		if (tamano < 1 || tamano > TAMANO_MAXIMO) {throw new IOException("El archivo debe pesar entre 1 byte y 25 MB.");}
 
 		byte[] maestra;
 		try {
@@ -76,7 +67,7 @@ public final class ClienteRespaldo {
 			DataOutputStream salida = new DataOutputStream(new BufferedOutputStream(socket.getOutputStream()));
 			DataInputStream entrada = new DataInputStream(new BufferedInputStream(socket.getInputStream()));
 
-			// 1) Autenticación mutua: la clave nunca se envía, solo pruebas HMAC.
+			// Autenticación mutua: la clave nunca se envía, solo pruebas HMAC.
 			byte[] nonceCliente = CanalSeguro.aleatorio();
 			salida.writeUTF(PROTOCOLO);
 			salida.write(nonceCliente);
@@ -106,7 +97,7 @@ public final class ClienteRespaldo {
 				throw new IOException("El servidor rechazó la clave compartida.");
 			}
 
-			// 2) A partir de aquí todo va cifrado y autenticado.
+			// A partir de aquí todo va cifrado y autenticado.
 			CanalSeguro canal = new CanalSeguro(maestra, nonceCliente, nonceServidor, true);
 
 			ByteArrayOutputStream cabecera = new ByteArrayOutputStream();

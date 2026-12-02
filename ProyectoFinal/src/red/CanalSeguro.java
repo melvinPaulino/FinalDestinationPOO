@@ -72,11 +72,9 @@ final class CanalSeguro {
 		this.claveRecepcion = new SecretKeySpec(esCliente ? servidorACliente : clienteAServidor, "AES");
 	}
 
-	// ------------------------------------------------------------------
 	// Clave compartida
-	// ------------------------------------------------------------------
-
-	/** Deriva la clave maestra de 256 bits a partir de la clave escrita por el usuario. */
+	
+	// Deriva la clave maestra de 256 bits a partir de la clave escrita por el usuario.
 	static byte[] derivarMaestra(char[] clave) {
 		if (clave == null || clave.length < LONGITUD_MINIMA_CLAVE) {
 			throw new IllegalArgumentException(
@@ -92,10 +90,8 @@ final class CanalSeguro {
 		}
 	}
 
-	/**
-	 * Lee la clave desde la propiedad -Daltice.respaldo.clave o desde la variable
-	 * de entorno ALTICE_RESPALDO_CLAVE.
-	 */
+	 // Lee la clave desde la propiedad -Daltice.respaldo.clave o desde la variable de entorno ALTICE_RESPALDO_CLAVE.
+	 
 	static char[] claveDeEntorno() {
 		String valor = System.getProperty(PROPIEDAD_CLAVE);
 		if (valor == null || valor.isEmpty()) {
@@ -108,9 +104,7 @@ final class CanalSeguro {
 		return valor.toCharArray();
 	}
 
-	// ------------------------------------------------------------------
-	// Autenticación mutua (reto-respuesta)
-	// ------------------------------------------------------------------
+		// Autenticación mutua (reto-respuesta)
 
 	static byte[] aleatorio() {
 		byte[] valor = new byte[LONGITUD_NONCE];
@@ -118,7 +112,7 @@ final class CanalSeguro {
 		return valor;
 	}
 
-	/** rol: "server-proof" o "client-proof". */
+	// rol: "server-proof" o "client-proof".
 	static byte[] prueba(byte[] maestra, String rol, byte[] nonceCliente, byte[] nonceServidor) {
 		return hmac(maestra, rol, nonceCliente, nonceServidor);
 	}
@@ -136,11 +130,9 @@ final class CanalSeguro {
 		}
 	}
 
-	// ------------------------------------------------------------------
 	// Mensajes cifrados
-	// ------------------------------------------------------------------
-
-	/** Cifra y envía un mensaje: [largo][AES-GCM(bandera + contenido)]. */
+	
+	// Cifra y envía un mensaje: [largo][AES-GCM(bandera + contenido)]. 
 	void enviar(DataOutputStream salida, boolean ultimo, byte[] datos, int desde, int largo) throws IOException {
 		byte[] plano = new byte[largo + 1];
 		plano[0] = (byte) (ultimo ? 1 : 0);
@@ -167,7 +159,7 @@ final class CanalSeguro {
 		enviar(salida, true, contenido, 0, contenido.length);
 	}
 
-	/** Recibe y descifra un mensaje; falla si fue alterado, reordenado o la clave no coincide. */
+	// Recibe y descifra un mensaje; falla si fue alterado, reordenado o la clave no coincide. 
 	Registro recibir(DataInputStream entrada, int maximoContenido) throws IOException {
 		int largo = entrada.readInt();
 		if (largo < ETIQUETA_BYTES + 1 || largo > maximoContenido + 1 + ETIQUETA_BYTES) {

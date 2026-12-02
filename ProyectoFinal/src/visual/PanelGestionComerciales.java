@@ -73,9 +73,9 @@ public class PanelGestionComerciales extends JPanel {
         cargarComerciales();
     }
 
-    // =====================================================
+    
     // CONSTRUIR INTERFAZ PRINCIPAL
-    // =====================================================
+    
 
     private void construirInterfaz() {
 
@@ -317,9 +317,9 @@ public class PanelGestionComerciales extends JPanel {
         });
     }
 
-    // =====================================================
+    
     // CARGAR COMERCIALES
-    // =====================================================
+    
 
     private void cargarComerciales() {
 
@@ -380,9 +380,9 @@ public class PanelGestionComerciales extends JPanel {
         panelTarjetas.repaint();
     }
 
-    // =====================================================
+    
     // FILTRAR COMERCIALES
-    // =====================================================
+    
 
     private boolean coincideBusqueda(
             Comercial comercial,
@@ -411,9 +411,9 @@ public class PanelGestionComerciales extends JPanel {
         return valor.toLowerCase().contains(busqueda);
     }
 
-    // =====================================================
+    
     // CREAR TARJETA DE COMERCIAL
-    // =====================================================
+    
 
     private JPanel crearTarjetaComercial(Comercial comercial) {
 
@@ -625,9 +625,9 @@ public class PanelGestionComerciales extends JPanel {
         return tarjeta;
     }
 
-    // =====================================================
+    
     // AGREGAR DATOS A LA TARJETA
-    // =====================================================
+    
 
     private void agregarDato(
             JPanel panel,
@@ -649,9 +649,9 @@ public class PanelGestionComerciales extends JPanel {
         panel.add(lblDato);
     }
 
-    // =====================================================
+    
     // MODIFICAR COMERCIAL EN LA MISMA TARJETA
-    // =====================================================
+    
 
     private void mostrarEdicion(
             JPanel tarjeta,
@@ -914,9 +914,9 @@ public class PanelGestionComerciales extends JPanel {
         tarjeta.repaint();
     }
 
-    // =====================================================
+    
     // CREAR CAMPOS DEL FORMULARIO DE EDICIÓN
-    // =====================================================
+    
 
     private JTextField crearCampoEdicion(
             JPanel panel,
@@ -944,9 +944,9 @@ public class PanelGestionComerciales extends JPanel {
         return campo;
     }
 
-    // =====================================================
+    
     // DESACTIVAR COMERCIAL
-    // =====================================================
+    
 
     private void desactivarComercial(Comercial comercial) {
 
@@ -992,9 +992,9 @@ public class PanelGestionComerciales extends JPanel {
         }
     }
 
-    // =====================================================
+    
     // REACTIVAR COMERCIAL
-    // =====================================================
+    
 
     private void reactivarComercial(Comercial comercial) {
 
@@ -1038,9 +1038,9 @@ public class PanelGestionComerciales extends JPanel {
         }
     }
 
-    // =====================================================
+    
     // ESTILO DE LOS CAMPOS
-    // =====================================================
+    
 
     private void configurarCampo(JTextField campo) {
 
@@ -1059,9 +1059,9 @@ public class PanelGestionComerciales extends JPanel {
         );
     }
 
-    // =====================================================
+    
     // ESTILO DE BOTONES
-    // =====================================================
+    
 
     private void configurarBotonPrincipal(JButton boton) {
 

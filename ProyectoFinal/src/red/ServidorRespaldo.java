@@ -22,12 +22,9 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.UUID;
 
-/**
- * Servidor TCP que recibe altice.dat, verifica SHA-256 y conserva una copia.
- *
- * Solo atiende a clientes que demuestren conocer la clave compartida, y el
- * contenido llega cifrado con AES-256-GCM (ver CanalSeguro).
- */
+// Servidor TCP que recibe altice.dat, verifica SHA-256 y conserva una copia.
+// Solo atiende a clientes que demuestren conocer la clave compartida, y el contenido llega cifrado con AES-256-GCM 
+
 public class ServidorRespaldo extends Thread {
 
 	private final ServerSocket servidor;
@@ -35,25 +32,20 @@ public class ServidorRespaldo extends Thread {
 	private final byte[] maestra;
 	private volatile boolean activo = true;
 
-	/** Usa la clave de -Daltice.respaldo.clave o de la variable ALTICE_RESPALDO_CLAVE. */
-	public ServidorRespaldo(int puerto, Path carpetaRespaldo) throws IOException {
-		this(puerto, carpetaRespaldo, CanalSeguro.claveDeEntorno());
-	}
+	// Usa la clave de -Daltice.respaldo.clave o de la variable ALTICE_RESPALDO_CLAVE.
+	
+	public ServidorRespaldo(int puerto, Path carpetaRespaldo) throws IOException {this(puerto, carpetaRespaldo, CanalSeguro.claveDeEntorno());}
 
 	public ServidorRespaldo(int puerto, Path carpetaRespaldo, char[] clave) throws IOException {
 		super("Servidor-Respaldo-Altice");
-		if (puerto < 0 || puerto > 65535) {
-			throw new IllegalArgumentException("El puerto debe estar entre 0 y 65535.");
-		}
+		if (puerto < 0 || puerto > 65535) {throw new IllegalArgumentException("El puerto debe estar entre 0 y 65535.");}
 		this.maestra = CanalSeguro.derivarMaestra(clave);
 		this.carpetaRespaldo = carpetaRespaldo == null ? Paths.get("respaldo") : carpetaRespaldo;
 		this.servidor = new ServerSocket(puerto);
 		setDaemon(true);
 	}
 
-	public int getPuerto() {
-		return servidor.getLocalPort();
-	}
+	public int getPuerto() {return servidor.getLocalPort();	}
 
 	@Override
 	public void run() {
@@ -78,7 +70,7 @@ public class ServidorRespaldo extends Thread {
 			DataInputStream entrada = new DataInputStream(new BufferedInputStream(cliente.getInputStream()));
 			DataOutputStream salida = new DataOutputStream(new BufferedOutputStream(cliente.getOutputStream()));
 
-			// 1) Autenticación mutua. Si algo no coincide se cierra sin dar más datos.
+			// Autenticación mutua. Si algo no coincide se cierra sin dar más datos.
 			if (!ClienteRespaldo.PROTOCOLO.equals(entrada.readUTF())) {
 				return;
 			}
@@ -101,7 +93,7 @@ public class ServidorRespaldo extends Thread {
 			salida.writeUTF("AUTH_OK");
 			salida.flush();
 
-			// 2) Conexión autenticada: todo lo que sigue va cifrado.
+			// Conexión autenticada: todo lo que sigue va cifrado.
 			CanalSeguro canal = new CanalSeguro(maestra, nonceCliente, nonceServidor, false);
 			try {
 				DataInputStream cabecera = canal.recibir(entrada, 1024).comoEntrada();
@@ -203,7 +195,7 @@ public class ServidorRespaldo extends Thread {
 		}
 	}
 
-	/** Pide la clave por consola (o por la entrada estándar, p. ej. en Eclipse). */
+	// Pide la clave por consola (o por la entrada estándar)
 	private static char[] pedirClave() throws IOException {
 		try {
 			return CanalSeguro.claveDeEntorno();

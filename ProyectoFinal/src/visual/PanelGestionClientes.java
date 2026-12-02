@@ -77,9 +77,9 @@ public class PanelGestionClientes extends JPanel {
 		cargarClientes();
 	}
 
-	// =====================================================
+	
 	// CONSTRUIR INTERFAZ PRINCIPAL
-	// =====================================================
+	
 
 	private void construirInterfaz() {
 
@@ -242,9 +242,9 @@ public class PanelGestionClientes extends JPanel {
 		});
 	}
 
-	// =====================================================
+	
 	// CARGAR CLIENTES
-	// =====================================================
+	
 
 	private void cargarClientes() {
 
@@ -292,9 +292,9 @@ public class PanelGestionClientes extends JPanel {
 		panelTarjetas.repaint();
 	}
 
-	// =====================================================
+	
 	// FILTRAR CLIENTES
-	// =====================================================
+	
 
 	private boolean coincideBusqueda(Cliente cliente, String busqueda) {
 
@@ -317,9 +317,9 @@ public class PanelGestionClientes extends JPanel {
 		return valor.toLowerCase().contains(busqueda);
 	}
 
-	// =====================================================
+	
 	// CREAR TARJETA DE CLIENTE
-	// =====================================================
+	
 
 	private JPanel crearTarjetaCliente(Cliente cliente) {
 
@@ -453,9 +453,9 @@ public class PanelGestionClientes extends JPanel {
 		return tarjeta;
 	}
 
-	// =====================================================
+	
 	// AGREGAR DATOS A LA TARJETA
-	// =====================================================
+	
 
 	private void agregarDato(JPanel panel, String etiqueta, String valor) {
 
@@ -469,9 +469,9 @@ public class PanelGestionClientes extends JPanel {
 		panel.add(lblDato);
 	}
 
-	// =====================================================
+	
 	// MODIFICAR CLIENTE EN LA MISMA TARJETA
-	// =====================================================
+	
 
 	private void mostrarEdicion(JPanel tarjeta, Cliente cliente) {
 
@@ -583,9 +583,9 @@ public class PanelGestionClientes extends JPanel {
 		tarjeta.repaint();
 	}
 
-	// =====================================================
+	
 	// CREAR CAMPOS DEL FORMULARIO DE EDICIÓN
-	// =====================================================
+	
 
 	private JTextField crearCampoEdicion(JPanel panel, String etiqueta, String valor) {
 
@@ -606,9 +606,9 @@ public class PanelGestionClientes extends JPanel {
 		return campo;
 	}
 
-	// =====================================================
+	
 	// DESACTIVAR CLIENTE
-	// =====================================================
+	
 
 	private void desactivarCliente(Cliente cliente) {
 
@@ -637,9 +637,9 @@ public class PanelGestionClientes extends JPanel {
 		}
 	}
 
-	// =====================================================
+	
 	// REACTIVAR CLIENTE
-	// =====================================================
+	
 
 	private void reactivarCliente(Cliente cliente) {
 
@@ -667,9 +667,9 @@ public class PanelGestionClientes extends JPanel {
 		}
 	}
 
-	// =====================================================
+	
 	// ESTILO DE LOS CAMPOS
-	// =====================================================
+	
 
 	private void configurarCampo(JTextField campo) {
 
@@ -683,9 +683,9 @@ public class PanelGestionClientes extends JPanel {
 		campo.setMargin(new Insets(4, 10, 4, 10));
 	}
 
-	// =====================================================
+	
 	// ESTILO DE BOTONES
-	// =====================================================
+	
 
 	private void configurarBotonPrincipal(JButton boton) {
 

@@ -87,7 +87,7 @@ public abstract class PanelCrud extends JPanel {
 		encabezado.add(textos, BorderLayout.WEST);
 		encabezado.add(buscador, BorderLayout.EAST);
 
-		// ---- barra de acciones y filtros ----
+		// barra de acciones y filtros
 		zonaAcciones.setOpaque(false);
 		zonaFiltros.setOpaque(false);
 		JPanel barra = new JPanel(new BorderLayout());
@@ -101,7 +101,7 @@ public abstract class PanelCrud extends JPanel {
 		norte.add(barra, BorderLayout.SOUTH);
 		add(norte, BorderLayout.NORTH);
 
-		// ---- tabla ----
+		// tabla
 		modelo = new DefaultTableModel(columnas, 0) {
 			private static final long serialVersionUID = 1L;
 
@@ -169,7 +169,7 @@ public abstract class PanelCrud extends JPanel {
 		});
 	}
 
-	// ---------------- Lo que cada pantalla concreta define ----------------
+	// Lo que cada pantalla concreta define
 
 	// Filas de la tabla (la primera columna debe ser la clave unica del registro, por ejemplo su codigo)
 	protected abstract ArrayList<Object[]> cargarFilas();
@@ -179,7 +179,7 @@ public abstract class PanelCrud extends JPanel {
 		return "";
 	}
 
-	// ---------------- Servicios para las pantallas concretas ----------------
+	// Servicios para las pantallas concretas
 
 	protected BotonRedondeado agregarAccion(String texto, Estilo.TipoBoton tipo, boolean requiereSeleccion,
 			boolean modifica, Runnable accion) {
@@ -264,8 +264,8 @@ public abstract class PanelCrud extends JPanel {
 		mostrarDetalleSeleccion();
 	}
 
-	// ---------------- Internos ----------------
-
+	// Internos 
+	
 	private void filtrar() {
 		String texto = txtBuscar.getText().trim();
 		ordenador.setRowFilter(texto.isEmpty() ? null : RowFilter.regexFilter("(?i)" + Pattern.quote(texto)));

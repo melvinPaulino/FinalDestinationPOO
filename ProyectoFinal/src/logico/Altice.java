@@ -34,8 +34,7 @@ public class Altice implements Serializable {
 	private static volatile Altice instancia = null;
 	private static final Object DATOS_LOCK = new Object();
 
-	// Ubicacion del fichero de datos (relativa a la carpeta desde donde se ejecuta
-	// el programa)
+	// Ubicacion del fichero de datos (relativa a la carpeta desde donde se ejecuta el programa)
 	private static final String CARPETA_DATOS = "datos";
 	private static final String ARCHIVO_DATOS = "altice.dat";
 
@@ -209,8 +208,7 @@ public class Altice implements Serializable {
 		});
 	}
 
-	// Registra una persona solo si sus credenciales estan configuradas y son
-	// unicas.
+	// Registra una persona solo si sus credenciales estan configuradas y son unicas.
 
 	public boolean registrarPersona(Persona nueva) {
 
@@ -271,8 +269,7 @@ public class Altice implements Serializable {
 		});
 	}
 
-	// Guarda todo el sistema (esta instancia de Altice y, con ella, todos sus
-	// objetos en altice.dat
+	// Guarda todo el sistema (esta instancia de Altice y, con ella, todos sus objetos en altice.dat
 	public void guardarDatos() throws IOException {
 		synchronized (DATOS_LOCK) {
 			lock.readLock().lock();
@@ -284,8 +281,7 @@ public class Altice implements Serializable {
 				File destino = new File(carpeta, ARCHIVO_DATOS);
 				File temporal = new File(carpeta, ARCHIVO_DATOS + ".tmp");
 
-				// Se escribe primero en un archivo temporal: si algo falla a mitad, el archivo
-				// anterior queda intacto
+				// Se escribe primero en un archivo temporal: si algo falla a mitad, el archivo anterior queda intacto
 				try (ObjectOutputStream salida = new ObjectOutputStream(
 						new BufferedOutputStream(new FileOutputStream(temporal)))) {
 					salida.writeObject(this);
@@ -299,8 +295,7 @@ public class Altice implements Serializable {
 		}
 	}
 
-	// Carga el sistema desde datos/altice.dat. Si el archivo no existe (primera
-	// ejecucion) no hace nada
+	// Carga el sistema desde datos/altice.dat. Si el archivo no existe (primera ejecucion) no hace nada
 	public static void cargarDatos() throws IOException, ClassNotFoundException {
 		synchronized (DATOS_LOCK) {
 			File archivo = new File(CARPETA_DATOS, ARCHIVO_DATOS);
@@ -334,8 +329,7 @@ public class Altice implements Serializable {
 						StandardCopyOption.REPLACE_EXISTING);
 				throw e;
 
-				// Si el archivo no se puede leer se conserva una copia para no perder lo que
-				// contenga
+				// Si el archivo no se puede leer se conserva una copia para no perder lo que contenga
 
 			}
 		}
@@ -551,9 +545,7 @@ public class Altice implements Serializable {
 	}
 
 	// CRUD Clientes
-
-	// Registra un cliente verificando que no exista previamente.
-
+	
 	// Registra un cliente verificando que no exista previamente.
 	public boolean registrarCliente(Cliente cliente) {
 
@@ -1224,20 +1216,18 @@ public class Altice implements Serializable {
 		});
 	}
 
-	// ---------------------------------------------------------------------
-	// Morosidad con recargo (modelo B)
-	// ---------------------------------------------------------------------
 
-	// Un cliente se suspende cuando acumula esta cantidad de facturas consecutivas
-	// sin pagar.
+	// Morosidad con recargo 
+	
+	// Un cliente se suspende cuando acumula esta cantidad de facturas consecutivas sin pagar.
+
 	public static final int FACTURAS_CONSECUTIVAS_PARA_SUSPENDER = 3;
 
-	// Cuenta las facturas consecutivas sin pagar del cliente, empezando por la mas
-	// reciente. Las facturas se agrupan por periodo facturado (un periodo cuenta
-	// como sin pagar si alguna de sus facturas lo esta) y se cuentan solo los
-	// periodos cuya factura ya vencio: una factura recien emitida, que aun esta
-	// dentro de su plazo de pago, no cuenta todavia y no corta la cadena. Un
-	// periodo pagado corta la cadena.
+	// Cuenta las facturas consecutivas sin pagar del cliente, empezando por la mas reciente.
+	// Las facturas se agrupan por periodo facturado (un periodo cuenta como sin pagar si alguna de sus facturas lo esta) 
+	// y se cuentan solo los periodos cuya factura ya vencio: una factura recien emitida, que aun esta
+	// dentro de su plazo de pago, no cuenta todavia y no corta la cadena. Un periodo pagado corta la cadena.
+	
 	public int contarFacturasConsecutivasSinPagar(Cliente cliente, Date fechaProceso) {
 		return conLectura(() -> {
 			if (cliente == null || fechaProceso == null) {
@@ -1304,6 +1294,7 @@ public class Altice implements Serializable {
 	// Aplica el recargo por mora a todas las facturas vencidas y suspende los
 	// contratos de los clientes con 3 facturas consecutivas sin pagar. Se puede
 	// ejecutar todos los dias: el recargo se recalcula, no se acumula dos veces.
+	
 	public void aplicarMorosidad(Date fechaProceso) {
 		ejecutarConEscritura(() -> {
 			if (fechaProceso == null) {
@@ -1346,8 +1337,7 @@ public class Altice implements Serializable {
 
 	// Primer inicio de sesion
 
-	// Crea la cuenta del primer administrador con el usuario y la clave ingresados
-	// en el login.
+	// Crea la cuenta del primer administrador con el usuario y la clave ingresados en el login.
 	// Devuelve null si ya existe un administrador o si los datos no son validos.
 	public Administrativo registrarAdministradorInicial(String usuario, String clave) {
 		return conEscritura(() -> {
@@ -1419,8 +1409,7 @@ public class Altice implements Serializable {
 		});
 	}
 
-	// Los contratos viven dentro de su cliente: el id siguiente se calcula con el
-	// mayor existente
+	// Los contratos viven dentro de su cliente: el id siguiente se calcula con el mayor existente
 	private String generarIdContrato() {
 		return conLectura(() -> {
 			int mayor = 0;
@@ -1559,8 +1548,7 @@ public class Altice implements Serializable {
 		});
 	}
 
-	// Devuelve los servicios que un cliente tiene contratados (contratos activos,
-	// sin repetir).
+	// Devuelve los servicios que un cliente tiene contratados (contratos activos, sin repetir).
 	public ArrayList<Servicio> obtenerServiciosCliente(String identificador) {
 		return conLectura(() -> {
 			ArrayList<Servicio> servicios = new ArrayList<>();
@@ -1579,8 +1567,7 @@ public class Altice implements Serializable {
 		});
 	}
 
-	// Modifica el plan, el comercial y el dia de corte de un contrato que no este
-	// cancelado.
+	// Modifica el plan, el comercial y el dia de corte de un contrato que no este cancelado.
 	// El cargo mensual solo se recalcula si el plan cambia.
 	public boolean modificarContrato(String idContrato, String codigoPlan, String identificadorComercial,
 			int diaCorte) {
@@ -1639,8 +1626,7 @@ public class Altice implements Serializable {
 		});
 	}
 
-	// Reactiva un contrato suspendido, siempre que el cliente siga activo y no
-	// tenga facturas vencidas.
+	// Reactiva un contrato suspendido, siempre que el cliente siga activo y no tenga facturas vencidas.
 	public boolean reactivarContrato(String idContrato) {
 		return conEscritura(() -> {
 			Contrato contrato = buscarContrato(idContrato);
@@ -1693,10 +1679,8 @@ public class Altice implements Serializable {
 
 	// CRUD Facturas
 
-	// Crea la factura de un contrato activo para el mes que termina en
-	// fechaProceso.
-	// Devuelve null si el contrato no se puede facturar o si ese periodo ya fue
-	// facturado.
+	// Crea la factura de un contrato activo para el mes que termina en fechaProceso.
+	// Devuelve null si el contrato no se puede facturar o si ese periodo ya fue facturado.
 	public Factura facturarContrato(String idContrato, Date fechaProceso, int diasVencimiento) {
 		return conEscritura(() -> {
 			Contrato contrato = buscarContrato(idContrato);
@@ -1820,8 +1804,7 @@ public class Altice implements Serializable {
 		});
 	}
 
-	// Facturas emitidas entre dos fechas (ambas incluidas). Sirve para los reportes
-	// por periodo.
+	// Facturas emitidas entre dos fechas (ambas incluidas). Sirve para los reportes por periodo.
 	public ArrayList<Factura> obtenerFacturasPorPeriodo(Date desde, Date hasta) {
 		return conLectura(() -> {
 			ArrayList<Factura> resultado = new ArrayList<>();
@@ -1860,8 +1843,7 @@ public class Altice implements Serializable {
 		});
 	}
 
-	// Marca una factura como pagada (no se puede pagar una factura anulada ni pagar
-	// dos veces).
+	// Marca una factura como pagada (no se puede pagar una factura anulada ni pagar dos veces).
 	public boolean registrarPagoFactura(String codigo) {
 		return conEscritura(() -> {
 			Factura factura = buscarFactura(codigo);
@@ -1876,8 +1858,7 @@ public class Altice implements Serializable {
 		});
 	}
 
-	// Cambia la fecha de vencimiento y el descuento de una factura que siga
-	// pendiente.
+	// Cambia la fecha de vencimiento y el descuento de una factura que siga pendiente.
 	// El subtotal no cambia: solo se recalculan el ITBIS y el total.
 	public boolean modificarFactura(String codigo, Date nuevoVencimiento, float descuento) {
 		return conEscritura(() -> {

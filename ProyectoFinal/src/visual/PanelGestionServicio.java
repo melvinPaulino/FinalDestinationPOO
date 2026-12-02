@@ -34,9 +34,9 @@ public class PanelGestionServicio extends JPanel {
 
     private static final long serialVersionUID = 1L;
 
-    // =====================================================
+    
     // PALETA DE COLORES
-    // =====================================================
+    
 
     private final Color AZUL_OSCURO = new Color(13, 71, 161);
     private final Color AZUL = new Color(25, 118, 210);
@@ -57,9 +57,9 @@ public class PanelGestionServicio extends JPanel {
     private JPanel panelTarjetas;
     private JLabel lblCantidad;
 
-    // =====================================================
+    
     // CONSTRUCTOR
-    // =====================================================
+    
 
     public PanelGestionServicio() {
 
@@ -78,9 +78,9 @@ public class PanelGestionServicio extends JPanel {
         cargarServicios();
     }
 
-    // =====================================================
+    
     // CONSTRUIR INTERFAZ PRINCIPAL
-    // =====================================================
+    
 
     private void construirInterfaz() {
 
@@ -297,9 +297,9 @@ public class PanelGestionServicio extends JPanel {
         );
     }
 
-    // =====================================================
+    
     // CARGAR SERVICIOS
-    // =====================================================
+    
 
     private void cargarServicios() {
 
@@ -356,9 +356,9 @@ public class PanelGestionServicio extends JPanel {
         panelTarjetas.repaint();
     }
 
-    // =====================================================
+    
     // FILTRAR SERVICIOS
-    // =====================================================
+    
 
     private boolean coincideBusqueda(
             Servicio servicio,
@@ -384,9 +384,9 @@ public class PanelGestionServicio extends JPanel {
         return valor.toLowerCase().contains(busqueda);
     }
 
-    // =====================================================
+    
     // CREAR TARJETA DE SERVICIO
-    // =====================================================
+    
 
     private JPanel crearTarjetaServicio(Servicio servicio) {
 
@@ -584,9 +584,9 @@ public class PanelGestionServicio extends JPanel {
         return tarjeta;
     }
 
-    // =====================================================
+    
     // MODIFICAR SERVICIO EN LA MISMA TARJETA
-    // =====================================================
+    
 
     private void mostrarEdicion(
             JPanel tarjeta,
@@ -761,9 +761,9 @@ public class PanelGestionServicio extends JPanel {
         tarjeta.repaint();
     }
 
-    // =====================================================
+    
     // CREAR CAMPOS DEL FORMULARIO DE EDICIÓN
-    // =====================================================
+    
 
     private JTextField crearCampoEdicion(
             JPanel panel,
@@ -792,9 +792,9 @@ public class PanelGestionServicio extends JPanel {
         return campo;
     }
 
-    // =====================================================
+    
     // DESACTIVAR SERVICIO
-    // =====================================================
+    
 
     private void desactivarServicio(Servicio servicio) {
 
@@ -840,9 +840,9 @@ public class PanelGestionServicio extends JPanel {
         }
     }
 
-    // =====================================================
+    
     // REACTIVAR SERVICIO
-    // =====================================================
+    
 
     private void reactivarServicio(Servicio servicio) {
 
@@ -886,9 +886,9 @@ public class PanelGestionServicio extends JPanel {
         }
     }
 
-    // =====================================================
+    
     // ELIMINAR SERVICIO
-    // =====================================================
+    
 
     private void eliminarServicio(Servicio servicio) {
 
@@ -936,9 +936,9 @@ public class PanelGestionServicio extends JPanel {
         }
     }
 
-    // =====================================================
+    
     // AGREGAR DATOS A LA TARJETA
-    // =====================================================
+    
 
     private void agregarDato(
             JPanel panel,
@@ -965,9 +965,9 @@ public class PanelGestionServicio extends JPanel {
         panel.add(lblDato);
     }
 
-    // =====================================================
+    
     // ESTILO DE LOS CAMPOS
-    // =====================================================
+    
 
     private void configurarCampo(JTextField campo) {
 
@@ -987,9 +987,9 @@ public class PanelGestionServicio extends JPanel {
         );
     }
 
-    // =====================================================
+    
     // ESTILO DE BOTONES
-    // =====================================================
+    
 
     private void configurarBotonPrincipal(JButton boton) {
 

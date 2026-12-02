@@ -137,7 +137,7 @@ public class Login extends JFrame {
 		txtInfo.setBounds(157, 304, 426, 40);
 		contentPane.add(txtInfo);
 
-		// ---- Usuario / cedula ----
+		// Usuario / cedula
 		lblUsuario = new JLabel("Usuario o cédula");
 		lblUsuario.setFont(new Font("Segoe UI", Font.BOLD, 13));
 		lblUsuario.setForeground(TEXTO);
@@ -150,7 +150,7 @@ public class Login extends JFrame {
 		txtUsuario.setBounds(157, 372, 426, 44);
 		contentPane.add(txtUsuario);
 
-		// ---- Contrasena ----
+		// Contraseña 
 		JLabel lblClave = new JLabel("Contraseña");
 		lblClave.setFont(new Font("Segoe UI", Font.BOLD, 13));
 		lblClave.setForeground(TEXTO);
@@ -178,7 +178,7 @@ public class Login extends JFrame {
 		txtMensaje.setBounds(157, 528, 426, 36);
 		contentPane.add(txtMensaje);
 
-		// ---- Boton de inicio de sesion ----
+		// Boton de inicio de sesion 
 		btnIniciar = new BotonRedondeado("Iniciar sesión", AZUL, Color.WHITE);
 		btnIniciar.setBounds(157, 576, 426, 52);
 		btnIniciar.addActionListener(e -> iniciarSesion());
