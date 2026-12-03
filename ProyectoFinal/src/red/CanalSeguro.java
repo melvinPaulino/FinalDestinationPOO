@@ -17,17 +17,13 @@ import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.PBEKeySpec;
 import javax.crypto.spec.SecretKeySpec;
 
-/**
- * Canal seguro para el respaldo por red (protocolo ALTICE_BACKUP_V2).
- *
- * - Autenticación mutua: cliente y servidor comparten una clave y se demuestran
- *   que la conocen con HMAC-SHA256 sobre dos valores aleatorios nuevos en cada
- *   conexión (la clave nunca viaja por la red y una conexión grabada no se puede
- *   repetir).
- * - Cifrado y autenticidad de cada mensaje: AES-256-GCM con una clave distinta
- *   para cada dirección y para cada conexión. Si alguien modifica, reordena o
- *   corta los datos, el descifrado falla.
- */
+// Canal seguro para el respaldo por red (protocolo ALTICE_BACKUP_V2).
+//Autenticación mutua: cliente y servidor comparten una clave y se demuestran
+//que la conocen con HMAC-SHA256 sobre dos valores aleatorios nuevos en cada
+//conexión (la clave nunca viaja por la red y una conexión grabada no se puede repetir).
+// Cifrado y autenticidad de cada mensaje: AES-256-GCM con una clave distinta
+// para cada dirección y para cada conexión. Si alguien modifica, reordena o corta los datos, el descifrado falla.
+
 final class CanalSeguro {
 
 	static final String PROTOCOLO = "ALTICE_BACKUP_V2";
@@ -44,7 +40,7 @@ final class CanalSeguro {
 	private static final byte[] SAL = "ALTICE_BACKUP_V2/clave".getBytes(StandardCharsets.UTF_8);
 	private static final SecureRandom ALEATORIO = new SecureRandom();
 
-	/** Mensaje descifrado: bandera de "último" y contenido. */
+	// Mensaje descifrado: bandera de "último" y contenido.
 	static final class Registro {
 		final boolean ultimo;
 		final byte[] datos;
@@ -64,7 +60,7 @@ final class CanalSeguro {
 	private long contadorEnvio;
 	private long contadorRecepcion;
 
-	/** Crea el canal de una conexión ya autenticada. */
+	// Crea el canal de una conexión ya autenticada.
 	CanalSeguro(byte[] maestra, byte[] nonceCliente, byte[] nonceServidor, boolean esCliente) {
 		byte[] clienteAServidor = hmac(maestra, "c2s", nonceCliente, nonceServidor);
 		byte[] servidorACliente = hmac(maestra, "s2c", nonceCliente, nonceServidor);

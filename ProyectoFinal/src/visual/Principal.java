@@ -411,8 +411,6 @@ public class Principal extends JFrame {
 		JMenuItem menuRespaldo = new JMenuItem("Respaldo por red");
 		menuRespaldo.addActionListener(e -> mostrarPanel(new PanelRespaldo()));
 		menuBar.add(menuRespaldo);
-
-		// Aplicar el nuevo diseño visual a toda la barra de menú
 		estilizarMenuBar(menuBar);
 
 		

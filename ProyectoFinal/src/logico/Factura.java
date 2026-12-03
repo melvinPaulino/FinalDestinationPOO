@@ -193,9 +193,7 @@ public class Factura implements Serializable {
 		}
 	}
 
-	
 	// Recargo por mora
-
 
 	public synchronized float getRecargoMora() {
 		return recargoMora;

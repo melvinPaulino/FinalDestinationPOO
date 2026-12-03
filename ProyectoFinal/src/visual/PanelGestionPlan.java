@@ -34,9 +34,7 @@ public class PanelGestionPlan extends JPanel {
 
     private static final long serialVersionUID = 1L;
 
-    
     // PALETA DE COLORES
-    
 
     private final Color AZUL_OSCURO = new Color(13, 71, 161);
     private final Color AZUL = new Color(25, 118, 210);

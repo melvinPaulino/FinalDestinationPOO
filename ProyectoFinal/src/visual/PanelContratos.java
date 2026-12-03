@@ -49,9 +49,7 @@ public class PanelContratos extends JPanel {
 
     private static final long serialVersionUID = 1L;
 
-    
-    // PALETA DE COLORES
-    
+    // PALETA DE COLORES    
 
     private final Color AZUL_OSCURO = new Color(13, 71, 161);
     private final Color AZUL_PRINCIPAL = new Color(25, 118, 210);
@@ -61,10 +59,8 @@ public class PanelContratos extends JPanel {
     private final Color TEXTO = new Color(45, 55, 72);
     private final Color GRIS = new Color(110, 120, 135);
     private final Color BORDE = new Color(215, 225, 238);
-
     
-    // COMPONENTES
-    
+    // COMPONENTES    
 
     private JTextField txtDiaCorte;
 
@@ -76,9 +72,7 @@ public class PanelContratos extends JPanel {
 
     private Altice altice;
 
-    
     // CONSTRUCTOR
-    
 
     public PanelContratos() {
 
@@ -90,9 +84,7 @@ public class PanelContratos extends JPanel {
         setLayout(new BorderLayout(0, 15));
         setBackground(FONDO);
 
-        
         // ENCABEZADO
-        
 
         JPanel panelTitulo = new JPanel(null);
         panelTitulo.setPreferredSize(new Dimension(0, 75));
@@ -114,16 +106,12 @@ public class PanelContratos extends JPanel {
 
         add(panelTitulo, BorderLayout.NORTH);
 
-        
         // CONTENIDO CENTRAL
-        
 
         JPanel panelCentro = new JPanel(new BorderLayout(0, 14));
         panelCentro.setOpaque(false);
 
-        
         // TARJETA DE REGISTRO
-        
 
         JPanel panelRegistro = new JPanel(new BorderLayout(0, 8));
         panelRegistro.setBackground(BLANCO);
@@ -148,11 +136,9 @@ public class PanelContratos extends JPanel {
         lblRegistro.setPreferredSize(new Dimension(0, 28));
 
         panelRegistro.add(lblRegistro, BorderLayout.NORTH);
-
-        
+    
         // CAMPOS DEL FORMULARIO
         
-
         JPanel panelCampos = new JPanel(new GridBagLayout());
         panelCampos.setOpaque(false);
 
@@ -191,9 +177,7 @@ public class PanelContratos extends JPanel {
 
         panelRegistro.add(panelCampos, BorderLayout.CENTER);
 
-        
         // INDICACIÓN Y BOTONES
-        
 
         JPanel panelInferior = new JPanel(new BorderLayout());
         panelInferior.setOpaque(false);
@@ -226,10 +210,8 @@ public class PanelContratos extends JPanel {
 
         panelCentro.add(panelRegistro, BorderLayout.NORTH);
 
-        
         // TARJETA DE CONTRATOS REGISTRADOS
         
-
         JPanel panelListado = new JPanel(new BorderLayout(0, 8));
         panelListado.setBackground(BLANCO);
         panelListado.setBorder(
@@ -246,42 +228,26 @@ public class PanelContratos extends JPanel {
 
         panelListado.add(lblContratos, BorderLayout.NORTH);
 
-        
         // TABLA
-        
 
         JScrollPane scrollPane = new JScrollPane();
         scrollPane.setBorder(new LineBorder(BORDE, 1));
-
-        scrollPane.setHorizontalScrollBarPolicy(
-                JScrollPane.HORIZONTAL_SCROLLBAR_NEVER
-        );
-
-        scrollPane.setVerticalScrollBarPolicy(
-                JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED
-        );
-
+        scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
         tablaContratos = new JTable();
         configurarTabla(tablaContratos);
-
         scrollPane.setViewportView(tablaContratos);
-
         panelListado.add(scrollPane, BorderLayout.CENTER);
-
         panelCentro.add(panelListado, BorderLayout.CENTER);
-
         add(panelCentro, BorderLayout.CENTER);
 
         
         // CARGA INICIAL
         
-
         cargarCombos();
         cargarTabla();
 
-        
-        // EVENTO CREAR CONTRATO
-        
+        // CREAR CONTRATO
 
         btnCrear.addActionListener(new ActionListener() {
 
@@ -290,10 +256,8 @@ public class PanelContratos extends JPanel {
                 crearContrato();
             }
         });
-
         
-        // EVENTO LIMPIAR CAMPOS
-        
+        // LIMPIAR CAMPOS
 
         btnLimpiar.addActionListener(new ActionListener() {
 
@@ -306,7 +270,6 @@ public class PanelContratos extends JPanel {
 
     
     // CREAR ETIQUETAS EN GRID
-    
 
     private void agregarEtiquetaGrid(
             JPanel panel,
@@ -394,11 +357,9 @@ public class PanelContratos extends JPanel {
 
         return campo;
     }
-
     
     // RENDERER DEL COMBO DE CLIENTES
     
-
     private void configurarRendererCliente() {
 
         comboCliente.setRenderer(new DefaultListCellRenderer() {
@@ -431,11 +392,9 @@ public class PanelContratos extends JPanel {
             }
         });
     }
-
     
     // RENDERER DEL COMBO DE PLANES
     
-
     private void configurarRendererPlan() {
 
         comboPlan.setRenderer(new DefaultListCellRenderer() {
@@ -464,11 +423,9 @@ public class PanelContratos extends JPanel {
             }
         });
     }
-
     
     // RENDERER DEL COMBO DE COMERCIALES
     
-
     private void configurarRendererComercial() {
 
         comboComercial.setRenderer(new DefaultListCellRenderer() {
@@ -502,10 +459,8 @@ public class PanelContratos extends JPanel {
         });
     }
 
-    
     // BOTÓN PRINCIPAL
     
-
     private void configurarBotonPrincipal(JButton boton) {
 
         boton.setFont(new Font("SansSerif", Font.BOLD, 13));
@@ -516,11 +471,9 @@ public class PanelContratos extends JPanel {
         boton.setOpaque(true);
         boton.setCursor(new Cursor(Cursor.HAND_CURSOR));
     }
-
     
     // BOTÓN SECUNDARIO
     
-
     private void configurarBotonSecundario(JButton boton) {
 
         boton.setFont(new Font("SansSerif", Font.BOLD, 13));
@@ -532,9 +485,7 @@ public class PanelContratos extends JPanel {
         boton.setCursor(new Cursor(Cursor.HAND_CURSOR));
     }
 
-    
-    // CONFIGURAR TABLA
-    
+    // CONFIGURAR TABLA    
 
     private void configurarTabla(JTable tabla) {
 
@@ -626,11 +577,9 @@ public class PanelContratos extends JPanel {
             }
         }
     }
-
     
     // FILTRO DEL DÍA DE CORTE
     
-
     private void aplicarFiltroDiaCorte() {
 
         AbstractDocument documento =
@@ -691,9 +640,7 @@ public class PanelContratos extends JPanel {
         });
     }
 
-    
-    // CARGAR COMBOS
-    
+    // CARGAR COMBOS    
 
     private void cargarCombos() {
 
@@ -787,26 +734,15 @@ public class PanelContratos extends JPanel {
 
         // OBTENER LOS OBJETOS SELECCIONADOS
 
-        Cliente clienteSeleccionado =
-                (Cliente) comboCliente.getSelectedItem();
-
-        Plan planSeleccionado =
-                (Plan) comboPlan.getSelectedItem();
-
-        Comercial comercialSeleccionado =
-                (Comercial) comboComercial.getSelectedItem();
+        Cliente clienteSeleccionado = (Cliente) comboCliente.getSelectedItem();
+        Plan planSeleccionado = (Plan) comboPlan.getSelectedItem();
+        Comercial comercialSeleccionado = (Comercial) comboComercial.getSelectedItem();
 
         // UTILIZAR IDENTIFICADORES INTERNOS
 
-        String cedulaCliente =
-                clienteSeleccionado.getCedula();
-
-        String codigoPlan =
-                planSeleccionado.getCodigo();
-
-        String codigoComercial =
-                comercialSeleccionado.getCodigo();
-
+        String cedulaCliente = clienteSeleccionado.getCedula();
+        String codigoPlan = planSeleccionado.getCodigo();
+        String codigoComercial = comercialSeleccionado.getCodigo();
         Contrato contrato = altice.registrarContrato(
                 cedulaCliente,
                 codigoPlan,
@@ -840,10 +776,8 @@ public class PanelContratos extends JPanel {
         }
     }
 
-    
     // CARGAR TABLA
     
-
     private void cargarTabla() {
 
         DefaultTableModel modelo = new DefaultTableModel() {
@@ -892,23 +826,13 @@ public class PanelContratos extends JPanel {
         configurarTabla(tablaContratos);
     }
 
-    
-    // LIMPIAR CAMPOS
-    
+    // LIMPIAR CAMPOS    
 
     private void limpiarCampos() {
 
-        if (comboCliente.getItemCount() > 0) {
-            comboCliente.setSelectedIndex(0);
-        }
-
-        if (comboPlan.getItemCount() > 0) {
-            comboPlan.setSelectedIndex(0);
-        }
-
-        if (comboComercial.getItemCount() > 0) {
-            comboComercial.setSelectedIndex(0);
-        }
+        if (comboCliente.getItemCount() > 0) {comboCliente.setSelectedIndex(0);}
+        if (comboPlan.getItemCount() > 0) {comboPlan.setSelectedIndex(0);}
+        if (comboComercial.getItemCount() > 0) {comboComercial.setSelectedIndex(0);}
 
         txtDiaCorte.setText("");
         txtDiaCorte.requestFocus();

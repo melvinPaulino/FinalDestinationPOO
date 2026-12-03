@@ -929,16 +929,12 @@ public class PanelClientes extends JPanel {
             return;
         }
 
-       
-        // NORMALIZAR DATOS
-       
+        // NORMALIZAR DATOS       
 
         cedula = formatearCedula(cedula);
         telefono = formatearTelefono(telefono);
 
-       
         // GENERAR CÓDIGO
-       
 
         int id = Altice.getGeneradorIdPersona();
         String codigo;

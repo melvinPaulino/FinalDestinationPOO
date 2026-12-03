@@ -89,7 +89,7 @@ public abstract class Persona implements Serializable {
 		this.usuario = usuario.trim();
 	}
 
-	// La contrasena se guarda como hash con sal, nunca como texto plano.
+	// La contraseña se guarda como hash con sal, nunca como texto plano.
 	public synchronized void setClave(String clave) {
 		if (clave == null || clave.isEmpty())
 			throw new IllegalArgumentException("La clave no puede estar vacia");

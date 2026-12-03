@@ -50,9 +50,7 @@ public class PanelPlan extends JPanel {
 
 	private static final long serialVersionUID = 1L;
 
-	
 	// PALETA DE COLORES
-	
 
 	private final Color AZUL_OSCURO = new Color(13, 71, 161);
 	private final Color AZUL_PRINCIPAL = new Color(25, 118, 210);
@@ -63,9 +61,7 @@ public class PanelPlan extends JPanel {
 	private final Color GRIS = new Color(110, 120, 135);
 	private final Color BORDE = new Color(215, 225, 238);
 
-	
-	// COMPONENTES
-	
+	// COMPONENTES	
 
 	private JTextField txtNombre;
 	private JTextField txtDescripcion;
@@ -81,9 +77,7 @@ public class PanelPlan extends JPanel {
 
 	private boolean cargandoComboPlan = false;
 
-	
 	// CONSTRUCTOR
-	
 
 	public PanelPlan() {
 
@@ -95,10 +89,8 @@ public class PanelPlan extends JPanel {
 		setLayout(new BorderLayout(0, 15));
 		setBackground(FONDO);
 
-		
 		// ENCABEZADO
 		
-
 		JPanel panelTitulo = new JPanel(null);
 		panelTitulo.setPreferredSize(new Dimension(0, 75));
 		panelTitulo.setBackground(AZUL_OSCURO);
@@ -117,24 +109,14 @@ public class PanelPlan extends JPanel {
 
 		add(panelTitulo, BorderLayout.NORTH);
 
-		
-		// CONTENIDO CENTRAL
-		
 
 		JPanel panelCentro = new JPanel(new BorderLayout(0, 14));
 		panelCentro.setOpaque(false);
 
-		
-		// PANEL SUPERIOR
-		
 
 		JPanel panelSuperior = new JPanel();
 		panelSuperior.setLayout(new javax.swing.BoxLayout(panelSuperior, javax.swing.BoxLayout.Y_AXIS));
 		panelSuperior.setOpaque(false);
-
-		
-		// PANEL DEL FORMULARIO
-		
 
 		JPanel panelFormulario = new JPanel(new BorderLayout(0, 8));
 		panelFormulario.setBackground(BLANCO);
@@ -194,9 +176,6 @@ public class PanelPlan extends JPanel {
 		panelFormulario.add(panelCampos, BorderLayout.CENTER);
 
 		
-		// BOTONES DEL FORMULARIO
-		
-
 		JPanel panelBotones = new JPanel(new BorderLayout());
 		panelBotones.setOpaque(false);
 
@@ -805,9 +784,7 @@ public class PanelPlan extends JPanel {
 		}
 	}
 
-	
-	// GENERAR CÓDIGO DEL PLAN
-	
+	// GENERAR CÓDIGO DEL PLAN	
 
 	private String generarCodigoPlan() {
 
@@ -859,10 +836,8 @@ public class PanelPlan extends JPanel {
 		return codigo;
 	}
 
-	
 	// CARGAR TABLA DE PLANES
 	
-
 	private void cargarTablaPlanes() {
 
 		DefaultTableModel modelo = new DefaultTableModel() {
@@ -896,10 +871,8 @@ public class PanelPlan extends JPanel {
 		tablaPlanes.setModel(modelo);
 		configurarTabla(tablaPlanes);
 	}
-
 	
-	// CARGAR COMBO DE PLANES
-	
+	// CARGAR COMBO DE PLANES	
 
 	private void cargarCombosPlanes() {
 
@@ -941,9 +914,7 @@ public class PanelPlan extends JPanel {
 		}
 	}
 
-	
-	// AGREGAR SERVICIO AL PLAN
-	
+	// AGREGAR SERVICIO AL PLAN	
 
 	private void agregarServicio() {
 
@@ -980,9 +951,7 @@ public class PanelPlan extends JPanel {
 		}
 	}
 
-	
 	// QUITAR SERVICIO DEL PLAN
-	
 
 	private void quitarServicio() {
 
@@ -1020,9 +989,7 @@ public class PanelPlan extends JPanel {
 		}
 	}
 
-	
 	// MOSTRAR SERVICIOS ASOCIADOS AL PLAN
-	
 
 	private void cargarServiciosAsociados() {
 
@@ -1058,9 +1025,7 @@ public class PanelPlan extends JPanel {
 		configurarTabla(tablaServiciosPlan);
 	}
 
-	
 	// SELECCIONAR PLAN POR CÓDIGO
-	
 
 	private void seleccionarPlan(String codigo) {
 
@@ -1075,9 +1040,7 @@ public class PanelPlan extends JPanel {
 		}
 	}
 
-	
-	// OBTENER CÓDIGO DEL ELEMENTO SELECCIONADO
-	
+	// OBTENER CÓDIGO DEL ELEMENTO SELECCIONADO	
 
 	private String obtenerCodigoSeleccionado(JComboBox<OpcionCombo> combo) {
 
@@ -1086,9 +1049,7 @@ public class PanelPlan extends JPanel {
 		return seleccionado == null ? null : seleccionado.getCodigo();
 	}
 
-	
-	// FILTRO DE ENTRADA
-	
+	// FILTRO DE ENTRADA	
 
 	private void aplicarFiltro(JTextField campo, String expresion, int maximoCaracteres) {
 
@@ -1140,18 +1101,14 @@ public class PanelPlan extends JPanel {
 		});
 	}
 
-	
-	// MOSTRAR ERRORES
-	
+	// MOSTRAR ERRORES	
 
 	private void mostrarError(String mensaje) {
 
 		JOptionPane.showMessageDialog(this, mensaje, "Validación", JOptionPane.WARNING_MESSAGE);
 	}
 
-	
-	// LIMPIAR CAMPOS
-	
+	// LIMPIAR CAMPOS	
 
 	private void limpiarCampos() {
 
@@ -1162,9 +1119,7 @@ public class PanelPlan extends JPanel {
 		txtNombre.requestFocus();
 	}
 
-	
 	// ELEMENTO INTERNO PARA LOS COMBOBOX
-	
 
 	private class OpcionCombo {
 
